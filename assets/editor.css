@@ -1,0 +1,73 @@
+/* Keep Elementor's responsive device button visually consistent in this widget. */
+#elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
+	.elementor-control.elementor-label-inline.elementor-control-responsive-desktop
+	.elementor-control-field {
+	align-items: center;
+}
+
+#elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
+	.elementor-control.elementor-label-inline.elementor-control-responsive-desktop
+	.elementor-control-field > .elementor-control-title {
+	flex: 0 0 auto;
+	width: auto;
+	margin-inline-end: 6px;
+	white-space: nowrap;
+}
+
+#elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
+	.elementor-control.elementor-control-responsive-desktop
+	.elementor-control-responsive-switchers {
+	flex: 0 0 24px;
+	width: 24px;
+	min-width: 24px;
+	margin-inline-end: 6px;
+}
+
+#elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
+	.elementor-control.elementor-control-responsive-desktop
+	.elementor-control-responsive-switchers .elementor-responsive-switcher {
+	min-width: 22px;
+}
+
+#elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
+	.elementor-control.elementor-label-inline.elementor-control-responsive-desktop
+	.elementor-control-field > .elementor-control-input-wrapper {
+	flex: 0 1 135px;
+	min-width: 70px;
+	margin-inline-start: auto;
+}
+
+.elementor-control-ilgs-author-control .elementor-control-field {
+	display: block;
+}
+
+.ilgs-author-card {
+	display: grid;
+	gap: 4px;
+	padding: 12px;
+	border: 1px solid var(--e-a-border-color, #d5d8dc);
+	border-radius: 8px;
+	background: var(--e-a-bg-default, #fff);
+	color: var(--e-a-color-txt, #515962);
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.ilgs-author-card__eyebrow {
+	color: var(--e-a-color-txt-muted, #69727d);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.ilgs-author-card__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	align-items: center;
+}
+
+.ilgs-author-card__links a {
+	font-weight: 600;
+}
