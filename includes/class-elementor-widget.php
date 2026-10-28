@@ -41,6 +41,10 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 	}
 
 	protected function register_controls() {
+		$loop_grid_options = Plugin::instance()->get_loop_grid_options();
+		$default_loop_grid = Plugin::instance()->get_default_loop_grid_id( $loop_grid_options );
+		$loop_grid_count   = max( 0, count( $loop_grid_options ) - 1 );
+
 		$this->start_controls_section(
 			'content_section',
 			array( 'label' => esc_html__( 'Search', 'instant-loop-grid-search' ) )
@@ -66,12 +70,29 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'target_grid',
+			array(
+				'label'       => esc_html__( 'Target Loop Grid', 'instant-loop-grid-search' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'options'     => $loop_grid_options,
+				'default'     => $default_loop_grid,
+				'label_block' => true,
+				'description' => sprintf(
+					/* translators: %d: Number of Loop Grid widgets detected in the current document. */
+					esc_html__( 'Detected on this Elementor document: %d. Select Manual selector only for another document or an advanced setup.', 'instant-loop-grid-search' ),
+					$loop_grid_count
+				),
+			)
+		);
+
+		$this->add_control(
 			'target_selector',
 			array(
 				'label'       => esc_html__( 'Loop Grid CSS selector', 'instant-loop-grid-search' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '#instant-loop-grid',
 				'description' => esc_html__( 'Set the Loop Grid Advanced > CSS ID to instant-loop-grid, or enter another simple ID/class here.', 'instant-loop-grid-search' ),
+				'condition'   => array( 'target_grid' => '' ),
 			)
 		);
 
@@ -82,6 +103,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => 'instant_loop_search',
 				'description' => esc_html__( 'Used internally by the AJAX request. The Loop Grid Query ID field can stay empty.', 'instant-loop-grid-search' ),
+				'condition'   => array( 'target_grid' => '' ),
 			)
 		);
 

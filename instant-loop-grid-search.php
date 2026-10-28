@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Loop Grid Filter Suite for Elementor
- * Description: Free live search and taxonomy filtering for Elementor Pro Loop Grid, supporting posts, custom post types, and WooCommerce products.
- * Version:     1.15.1
+ * Description: Free live search, taxonomy filtering, and result counting for Elementor Pro Loop Grid, supporting posts, custom post types, and WooCommerce products.
+ * Version:     1.18.2
  * Author:      Ilya BORSHIDZE
  * Author URI:  https://t.me/borshidzee
  * Text Domain: instant-loop-grid-search
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ILGS_VERSION', '1.15.1' );
+define( 'ILGS_VERSION', '1.18.2' );
 define( 'ILGS_FILE', __FILE__ );
 define( 'ILGS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ILGS_URL', plugin_dir_url( __FILE__ ) );

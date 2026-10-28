@@ -45,6 +45,15 @@ final class Plugin {
 	/** @var array<int,array<string,mixed>> */
 	private $filter_clauses = array();
 
+	/** @var \WP_Query|null */
+	private $loop_grid_query = null;
+
+	/** @var string */
+	private $loop_grid_element_id = '';
+
+	/** @var array<int,array<string,string>> */
+	private $loop_grid_options_cache = array();
+
 	/**
 	 * Singleton accessor.
 	 *
@@ -65,6 +74,9 @@ final class Plugin {
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'enqueue_editor_styles' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_elementor_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widget' ) );
+		add_action( 'elementor/frontend/widget/before_render', array( $this, 'begin_loop_grid_capture' ) );
+		add_filter( 'elementor/widget/render_content', array( $this, 'inject_loop_grid_stats' ), 10, 2 );
+		add_action( 'elementor/frontend/widget/after_render', array( $this, 'end_loop_grid_capture' ) );
 		add_action( 'admin_notices', array( $this, 'dependency_notice' ) );
 		add_action( 'created_term', array( $this, 'clear_term_options_cache' ) );
 		add_action( 'edited_term', array( $this, 'clear_term_options_cache' ) );
@@ -177,8 +189,201 @@ final class Plugin {
 
 		require_once ILGS_PATH . 'includes/class-elementor-widget.php';
 		require_once ILGS_PATH . 'includes/class-elementor-filter-widget.php';
+		require_once ILGS_PATH . 'includes/class-elementor-counter-widget.php';
 		$widgets_manager->register( new Elementor_Widget() );
 		$widgets_manager->register( new Elementor_Filter_Widget() );
+		$widgets_manager->register( new Elementor_Counter_Widget() );
+	}
+
+	/**
+	 * Return Loop Grid widgets saved in the current Elementor document.
+	 *
+	 * The array key is the stable Elementor element ID. The empty option keeps
+	 * manual selectors available for Theme Builder and advanced configurations.
+	 *
+	 * @param int $document_id Optional Elementor document ID.
+	 * @return array<string,string>
+	 */
+	public function get_loop_grid_options( $document_id = 0 ) {
+		$document_id = absint( $document_id );
+		if ( ! $document_id && isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$document_id = absint( wp_unslash( $_GET['post'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		}
+		if ( ! $document_id ) {
+			$document_id = absint( get_the_ID() );
+		}
+
+		$options = array(
+			'' => esc_html__( 'Manual selector / another document', 'instant-loop-grid-search' ),
+		);
+
+		if ( ! $document_id || ! class_exists( '\\Elementor\\Plugin' ) || empty( \Elementor\Plugin::$instance->documents ) ) {
+			return $options;
+		}
+		if ( isset( $this->loop_grid_options_cache[ $document_id ] ) ) {
+			return $this->loop_grid_options_cache[ $document_id ];
+		}
+
+		$document = \Elementor\Plugin::$instance->documents->get( $document_id );
+		if ( ! $document ) {
+			return $options;
+		}
+
+		$elements = $document->get_elements_data();
+		$grids    = array();
+		if ( is_array( $elements ) ) {
+			$this->collect_loop_grid_options( $elements, $grids );
+		}
+
+		foreach ( $grids as $index => $grid ) {
+			$number = $index + 1;
+			if ( '' !== $grid['css_id'] ) {
+				$options[ $grid['id'] ] = sprintf(
+					/* translators: 1: Loop Grid number, 2: CSS ID. */
+					esc_html__( 'Loop Grid %1$d — CSS ID: #%2$s', 'instant-loop-grid-search' ),
+					$number,
+					$grid['css_id']
+				);
+			} else {
+				$options[ $grid['id'] ] = sprintf(
+					/* translators: 1: Loop Grid number, 2: Elementor element ID. */
+					esc_html__( 'Loop Grid %1$d — Elementor ID: %2$s', 'instant-loop-grid-search' ),
+					$number,
+					$grid['id']
+				);
+			}
+		}
+
+		$this->loop_grid_options_cache[ $document_id ] = $options;
+		return $options;
+	}
+
+	/**
+	 * Pick the first detected Loop Grid for new and existing widgets.
+	 *
+	 * @param array<string,string> $options Loop Grid control options.
+	 * @return string
+	 */
+	public function get_default_loop_grid_id( $options ) {
+		$element_ids = array_values( array_filter( array_keys( $options ) ) );
+		return 1 === count( $element_ids ) ? sanitize_key( $element_ids[0] ) : '';
+	}
+
+	/**
+	 * Resolve automatic Loop Grid selection or the legacy manual settings.
+	 *
+	 * @param array<string,mixed> $settings         Widget settings.
+	 * @param string              $default_query_id Query key used in manual mode.
+	 * @return array{selector:string,query_id:string,element_id:string}
+	 */
+	public function resolve_loop_grid_target( $settings, $default_query_id = 'instant_loop_search' ) {
+		$element_id = sanitize_key( $settings['target_grid'] ?? '' );
+		if ( $element_id && preg_match( '/^[a-z0-9_-]+$/i', $element_id ) ) {
+			return array(
+				'selector'   => '[data-id="' . $element_id . '"]',
+				'query_id'   => sanitize_key( $default_query_id ),
+				'element_id' => $element_id,
+			);
+		}
+
+		return array(
+			'selector'   => $this->sanitize_target_selector( $settings['target_selector'] ?? '' ),
+			'query_id'   => sanitize_key( $settings['query_id'] ?? $default_query_id ) ?: sanitize_key( $default_query_id ),
+			'element_id' => '',
+		);
+	}
+
+	/**
+	 * Start capturing the query used by an Elementor Loop Grid.
+	 *
+	 * The captured object receives its found_posts value after WordPress runs the
+	 * query, so the result counter can use exact totals without another request.
+	 *
+	 * @param \Elementor\Widget_Base $widget Elementor widget being rendered.
+	 */
+	public function begin_loop_grid_capture( $widget ) {
+		if ( ! is_object( $widget ) || ! method_exists( $widget, 'get_name' ) || 'loop-grid' !== $widget->get_name() ) {
+			return;
+		}
+
+		$this->loop_grid_query      = null;
+		$this->loop_grid_element_id = method_exists( $widget, 'get_id' ) ? (string) $widget->get_id() : '';
+		add_action( 'pre_get_posts', array( $this, 'capture_loop_grid_query' ), 1000 );
+	}
+
+	/**
+	 * Remember the main content query while a Loop Grid is rendering.
+	 *
+	 * @param \WP_Query $query Query about to run.
+	 */
+	public function capture_loop_grid_query( $query ) {
+		if ( '' === $this->loop_grid_element_id || $this->loop_grid_query || ! $query instanceof \WP_Query ) {
+			return;
+		}
+
+		$post_type = $query->get( 'post_type' );
+		if ( 'elementor_library' === $post_type || ( is_array( $post_type ) && in_array( 'elementor_library', $post_type, true ) ) ) {
+			return;
+		}
+
+		$this->loop_grid_query = $query;
+	}
+
+	/**
+	 * Add exact pagination totals to the rendered Loop Grid markup.
+	 *
+	 * @param string                 $content Rendered widget content.
+	 * @param \Elementor\Widget_Base $widget  Elementor widget instance.
+	 * @return string
+	 */
+	public function inject_loop_grid_stats( $content, $widget ) {
+		if (
+			! is_object( $widget ) ||
+			! method_exists( $widget, 'get_name' ) ||
+			'loop-grid' !== $widget->get_name() ||
+			! $this->loop_grid_query instanceof \WP_Query
+		) {
+			return $content;
+		}
+
+		$query    = $this->loop_grid_query;
+		$total    = max( 0, (int) $query->found_posts );
+		$count    = max( 0, (int) $query->post_count );
+		$per_page = (int) $query->get( 'posts_per_page' );
+		$page     = max( 1, (int) $query->get( 'paged' ), (int) $query->get( 'page' ) );
+
+		if ( $per_page < 1 ) {
+			$per_page = max( 1, $count, $total );
+		}
+		if ( $total < $count ) {
+			$total = $count;
+		}
+
+		$shown = min( $total, max( 0, ( ( $page - 1 ) * $per_page ) + $count ) );
+		$stats = sprintf(
+			'<span class="ilgs-grid-stats" data-ilgs-grid-stats data-total="%1$d" data-shown="%2$d" data-page="%3$d" data-per-page="%4$d" hidden></span>',
+			$total,
+			$shown,
+			$page,
+			$per_page
+		);
+
+		return $content . $stats;
+	}
+
+	/**
+	 * Stop query capture after the current Loop Grid has rendered.
+	 *
+	 * @param \Elementor\Widget_Base $widget Elementor widget being rendered.
+	 */
+	public function end_loop_grid_capture( $widget ) {
+		if ( ! is_object( $widget ) || ! method_exists( $widget, 'get_name' ) || 'loop-grid' !== $widget->get_name() ) {
+			return;
+		}
+
+		remove_action( 'pre_get_posts', array( $this, 'capture_loop_grid_query' ), 1000 );
+		$this->loop_grid_query      = null;
+		$this->loop_grid_element_id = '';
 	}
 
 	/**
@@ -264,6 +469,7 @@ final class Plugin {
 				'children_collapsible' => 'yes',
 				'children_expanded' => 'no',
 				'show_all'       => 'yes',
+				'show_child_terms' => 'yes',
 				'all_label'      => __( 'All', 'instant-loop-grid-search' ),
 				'hide_empty'     => 'yes',
 				'include_children' => 'yes',
@@ -310,11 +516,13 @@ final class Plugin {
 				$term_scope = 'all';
 			}
 		}
-		$target_selector = $this->sanitize_target_selector( $settings['target_selector'] ?? '' );
-		$query_id       = sanitize_key( $settings['query_id'] ?? 'instant_loop_filter' );
+		$target         = $this->resolve_loop_grid_target( $settings, 'instant_loop_filter' );
+		$target_selector = $target['selector'];
+		$query_id        = $target['query_id'];
 		$document_id    = absint( $settings['document_id'] ?? get_the_ID() );
 		$terms_limit    = min( 200, max( 1, absint( $settings['terms_limit'] ?? 100 ) ) );
 		$show_all       = $this->is_enabled( $settings['show_all'] ?? 'yes' );
+		$show_child_terms = $this->is_enabled( $settings['show_child_terms'] ?? 'yes' );
 		$hide_empty     = $this->is_enabled( $settings['hide_empty'] ?? 'yes' );
 		$include_children = $this->is_enabled( $settings['include_children'] ?? 'yes' );
 		$children_depth = 'all' === ( $settings['children_depth'] ?? 'direct' ) ? 'all' : 'direct';
@@ -336,6 +544,11 @@ final class Plugin {
 			);
 		if ( $parent_term ) {
 			$term_args[ 'all' === $children_depth ? 'child_of' : 'parent' ] = $parent_term->term_id;
+		} elseif ( ! $show_child_terms ) {
+			$taxonomy_object = get_taxonomy( $taxonomy );
+			if ( $taxonomy_object && $taxonomy_object->hierarchical ) {
+				$term_args['parent'] = 0;
+			}
 		}
 		$terms = get_terms( $term_args );
 		if ( is_wp_error( $terms ) ) {
@@ -371,6 +584,8 @@ final class Plugin {
 		);
 		$has_active = $show_all || (bool) $parent_term;
 		$children_id = $instance_id . '-children';
+		$closed_toggle_icon = $this->get_filter_toggle_icon_html( $settings['closed_toggle_icon'] ?? array(), 'closed' );
+		$open_toggle_icon   = $this->get_filter_toggle_icon_html( $settings['open_toggle_icon'] ?? array(), 'open' );
 
 		ob_start();
 		?>
@@ -389,7 +604,8 @@ final class Plugin {
 							</button>
 							<?php if ( $children_collapsible && $terms ) : ?>
 								<button class="ilgs-filter__toggle" type="button" data-ilgs-toggle aria-label="<?php echo esc_attr__( 'Toggle child categories', 'instant-loop-grid-search' ); ?>" aria-expanded="<?php echo $children_expanded ? 'true' : 'false'; ?>" aria-controls="<?php echo esc_attr( $children_id ); ?>">
-									<svg viewBox="0 0 20 20" focusable="false" aria-hidden="true"><path d="M5.3 7.7a1 1 0 0 1 1.4 0l3.3 3.3 3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" fill="currentColor"/></svg>
+									<span class="ilgs-filter__toggle-icon ilgs-filter__toggle-icon--closed"><?php echo $closed_toggle_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+									<span class="ilgs-filter__toggle-icon ilgs-filter__toggle-icon--open"><?php echo $open_toggle_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</button>
 							<?php endif; ?>
 						</div>
@@ -404,7 +620,14 @@ final class Plugin {
 					</div>
 				<?php else : ?>
 					<?php foreach ( $terms as $term ) : ?>
-						<button class="ilgs-filter__button<?php echo $has_active ? '' : ' is-active'; ?>" type="button" data-ilgs-term="<?php echo esc_attr( (string) $term->term_id ); ?>" aria-pressed="<?php echo $has_active ? 'false' : 'true'; ?>">
+						<?php
+						$term_depth     = count( get_ancestors( $term->term_id, $taxonomy, 'taxonomy' ) );
+						$is_child_term  = $term_depth > 0;
+						$term_classes   = 'ilgs-filter__button';
+						$term_classes  .= $is_child_term ? ' ilgs-filter__child' : '';
+						$term_classes  .= $has_active ? '' : ' is-active';
+						?>
+						<button class="<?php echo esc_attr( $term_classes ); ?>" type="button" data-ilgs-term="<?php echo esc_attr( (string) $term->term_id ); ?>"<?php echo $is_child_term ? ' data-depth="' . esc_attr( (string) $term_depth ) . '" style="--ilgs-child-depth: ' . esc_attr( (string) $term_depth ) . ';"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-pressed="<?php echo $has_active ? 'false' : 'true'; ?>">
 							<span class="ilgs-filter__label"><?php echo esc_html( $term->name ); ?></span>
 						</button>
 						<?php $has_active = true; ?>
@@ -426,8 +649,9 @@ final class Plugin {
 	public function render_search( $settings ) {
 		$this->enqueue_assets();
 
-		$target_selector = $this->sanitize_target_selector( $settings['target_selector'] ?? '' );
-		$query_id        = sanitize_key( $settings['query_id'] ?? 'instant_loop_search' );
+		$target          = $this->resolve_loop_grid_target( $settings, 'instant_loop_search' );
+		$target_selector = $target['selector'];
+		$query_id        = $target['query_id'];
 		$document_id    = absint( $settings['document_id'] ?? get_the_ID() );
 		$debounce       = min( 1500, max( 100, absint( $settings['debounce'] ?? 250 ) ) );
 		$min_chars      = min( 10, max( 0, absint( $settings['min_chars'] ?? 1 ) ) );
@@ -795,6 +1019,32 @@ final class Plugin {
 	}
 
 	/**
+	 * Collect Loop Grid IDs and optional CSS IDs recursively.
+	 *
+	 * @param array<int,array<string,mixed>>                      $elements Raw Elementor elements.
+	 * @param array<int,array{id:string,css_id:string}> $grids    Collected grids.
+	 */
+	private function collect_loop_grid_options( $elements, &$grids ) {
+		foreach ( $elements as $element ) {
+			if (
+				'widget' === ( $element['elType'] ?? '' ) &&
+				'loop-grid' === ( $element['widgetType'] ?? '' ) &&
+				! empty( $element['id'] )
+			) {
+				$settings = isset( $element['settings'] ) && is_array( $element['settings'] ) ? $element['settings'] : array();
+				$grids[]  = array(
+					'id'     => sanitize_key( $element['id'] ),
+					'css_id' => sanitize_html_class( $settings['_element_id'] ?? '' ),
+				);
+			}
+
+			if ( ! empty( $element['elements'] ) && is_array( $element['elements'] ) ) {
+				$this->collect_loop_grid_options( $element['elements'], $grids );
+			}
+		}
+	}
+
+	/**
 	 * Find raw Elementor element data recursively.
 	 *
 	 * @param array<int,array<string,mixed>> $elements   Raw elements.
@@ -910,6 +1160,9 @@ final class Plugin {
 		if ( preg_match( '/^[#.][A-Za-z][A-Za-z0-9_-]*$/', $selector ) ) {
 			return $selector;
 		}
+		if ( preg_match( '/^\[data-id="[A-Za-z0-9_-]+"\]$/', $selector ) ) {
+			return $selector;
+		}
 
 		return '#instant-loop-grid';
 	}
@@ -946,6 +1199,36 @@ final class Plugin {
 		}
 
 		return false;
+	}
+
+	/**
+	 * Render the closed or open icon used by the taxonomy dropdown toggle.
+	 *
+	 * @param mixed  $icon  Elementor icon control value.
+	 * @param string $state Toggle state: closed or open.
+	 * @return string
+	 */
+	private function get_filter_toggle_icon_html( $icon, $state ) {
+		if ( is_array( $icon ) && ! empty( $icon['value'] ) && class_exists( '\\Elementor\\Icons_Manager' ) ) {
+			ob_start();
+			\Elementor\Icons_Manager::render_icon(
+				$icon,
+				array(
+					'aria-hidden' => 'true',
+					'focusable'   => 'false',
+				)
+			);
+			$html = (string) ob_get_clean();
+			if ( '' !== trim( $html ) ) {
+				return $html;
+			}
+		}
+
+		if ( 'open' === $state ) {
+			return '<svg viewBox="0 0 20 20" focusable="false" aria-hidden="true"><path d="M14.7 12.3a1 1 0 0 1-1.4 0L10 9 6.7 12.3a1 1 0 1 1-1.4-1.4l4-4a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4Z" fill="currentColor"/></svg>';
+		}
+
+		return '<svg viewBox="0 0 20 20" focusable="false" aria-hidden="true"><path d="M5.3 7.7a1 1 0 0 1 1.4 0l3.3 3.3 3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" fill="currentColor"/></svg>';
 	}
 
 	/**

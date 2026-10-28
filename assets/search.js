@@ -4,8 +4,10 @@
 	var GLOBAL = window.ILGS_GLOBAL || {};
 	var instances = new WeakMap();
 	var filterWidgets = new WeakMap();
+	var counterWidgets = new WeakMap();
 	var activeInstances = new Set();
 	var activeFilters = new Set();
+	var activeCounters = new Set();
 	var globalListenersAttached = false;
 
 	function parseConfig(root) {
@@ -43,6 +45,12 @@
 				activeFilters.delete(instance);
 			}
 		});
+		activeCounters.forEach(function (instance) {
+			if (!instance.root || !instance.root.isConnected) {
+				instance.disconnect();
+				activeCounters.delete(instance);
+			}
+		});
 	}
 
 	var updateResponsiveInstances = debounce(function () {
@@ -53,6 +61,9 @@
 		activeFilters.forEach(function (instance) {
 			instance.updateResponsiveLabel();
 		});
+		activeCounters.forEach(function (instance) {
+			instance.updateResponsiveTemplate();
+		});
 	}, 80);
 
 	function handlePagination(event) {
@@ -61,6 +72,9 @@
 			instance.onPagination(event);
 		});
 		activeFilters.forEach(function (instance) {
+			instance.onPagination(event);
+		});
+		activeCounters.forEach(function (instance) {
 			instance.onPagination(event);
 		});
 	}
@@ -127,6 +141,20 @@
 			if (instance.root && instance.root.isConnected && targetKey(instance.config) === targetKey(config)) {
 				callback(instance);
 			}
+		});
+	}
+
+	function forEachMatchingCounter(config, callback) {
+		activeCounters.forEach(function (instance) {
+			if (instance.root && instance.root.isConnected && targetKey(instance.config) === targetKey(config)) {
+				callback(instance);
+			}
+		});
+	}
+
+	function notifyGridUpdated(config) {
+		forEachMatchingCounter(config, function (counter) {
+			counter.update();
 		});
 	}
 
@@ -421,6 +449,7 @@
 		this.target = replacement;
 		this.setEmpty(false);
 		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
 		return true;
 	};
 
@@ -436,6 +465,7 @@
 		this.target.replaceWith(replacement);
 		this.target = replacement;
 		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
 	};
 
 	Search.prototype.search = function (rawQuery, page, immediate, options) {
@@ -795,6 +825,7 @@
 		this.target.replaceWith(replacement);
 		this.target = replacement;
 		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
 		return true;
 	};
 
@@ -810,6 +841,7 @@
 		this.target.replaceWith(replacement);
 		this.target = replacement;
 		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
 	};
 
 	Filter.prototype.apply = function (page) {
@@ -935,6 +967,141 @@
 		this.target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 	};
 
+	function Counter(root) {
+		this.root = root;
+		this.config = parseConfig(root);
+		this.value = root.querySelector('.ilgs-counter__value');
+		this.target = null;
+		this.observer = null;
+		this.observerParent = null;
+		this.stats = { shown: 0, total: 0, page: 1, perPage: 0 };
+		this.init();
+	}
+
+	Counter.prototype.init = function () {
+		activeCounters.add(this);
+		ensureGlobalListeners();
+
+		if (isElementorEditMode()) {
+			this.stats = { shown: 6, total: 12, page: 1, perPage: 6 };
+			this.render();
+			return;
+		}
+
+		this.update();
+	};
+
+	Counter.prototype.disconnect = function () {
+		if (this.observer) {
+			this.observer.disconnect();
+		}
+		this.observer = null;
+		this.observerParent = null;
+	};
+
+	Counter.prototype.observeTarget = function () {
+		var self = this;
+		var parent = this.target ? this.target.parentNode : null;
+		if (!parent || parent === this.observerParent) {
+			return;
+		}
+
+		this.disconnect();
+		this.observerParent = parent;
+		this.observer = new MutationObserver(debounce(function () {
+			self.update();
+		}, 40));
+		this.observer.observe(parent, { childList: true, subtree: true });
+	};
+
+	Counter.prototype.readStats = function () {
+		if (!this.target) {
+			return { shown: 0, total: 0, page: 1, perPage: 0 };
+		}
+
+		var visible = this.target.querySelectorAll('.e-loop-item').length;
+		var marker = this.target.querySelector('[data-ilgs-grid-stats]');
+		if (marker) {
+			var total = Math.max(0, Number(marker.getAttribute('data-total')) || 0);
+			var markerShown = Math.max(0, Number(marker.getAttribute('data-shown')) || 0);
+			var loadMoreAnchor = this.target.querySelector('.e-load-more-anchor[data-page]');
+			return {
+				shown: total ? Math.min(total, Math.max(markerShown, visible)) : Math.max(markerShown, visible),
+				total: total,
+				page: Math.max(1, Number(marker.getAttribute('data-page')) || 1, loadMoreAnchor ? Number(loadMoreAnchor.getAttribute('data-page')) || 1 : 1),
+				perPage: Math.max(0, Number(marker.getAttribute('data-per-page')) || 0)
+			};
+		}
+
+		return { shown: visible, total: visible, page: 1, perPage: visible };
+	};
+
+	Counter.prototype.getTemplate = function () {
+		var templates = this.config.templates || {};
+		var desktop = String(templates.desktop || 'Showing {shown} of {total}');
+		var tablet = String(templates.tablet || desktop);
+		var mobile = String(templates.mobile || tablet);
+		var mobileBreakpoint = 767;
+		var tabletBreakpoint = 1024;
+		var responsive = window.elementorFrontend && window.elementorFrontend.config &&
+			window.elementorFrontend.config.responsive &&
+			window.elementorFrontend.config.responsive.activeBreakpoints;
+
+		if (responsive) {
+			if (responsive.mobile && Number(responsive.mobile.value)) {
+				mobileBreakpoint = Number(responsive.mobile.value);
+			}
+			if (responsive.tablet && Number(responsive.tablet.value)) {
+				tabletBreakpoint = Number(responsive.tablet.value);
+			}
+		}
+
+		return window.innerWidth <= mobileBreakpoint ? mobile :
+			(window.innerWidth <= tabletBreakpoint ? tablet : desktop);
+	};
+
+	Counter.prototype.render = function () {
+		if (!this.value) {
+			return;
+		}
+
+		var text = this.getTemplate()
+			.split('{shown}').join(String(this.stats.shown))
+			.split('{total}').join(String(this.stats.total));
+		if (this.value.textContent !== text) {
+			this.value.textContent = text;
+		}
+	};
+
+	Counter.prototype.update = function () {
+		this.target = findTarget(this.config.targetSelector || '#instant-loop-grid');
+		this.observeTarget();
+		this.stats = this.readStats();
+		this.render();
+	};
+
+	Counter.prototype.updateResponsiveTemplate = function () {
+		this.render();
+	};
+
+	Counter.prototype.onPagination = function (event) {
+		if (!this.target) {
+			return;
+		}
+
+		var link = event.target.closest('.elementor-pagination a, a.page-numbers');
+		if (!link || !this.target.contains(link)) {
+			return;
+		}
+
+		var page = extractPage(link);
+		if (this.stats.total && this.stats.perPage) {
+			this.stats.page = page;
+			this.stats.shown = Math.min(this.stats.total, page * this.stats.perPage);
+			this.render();
+		}
+	};
+
 	function boot(scope) {
 		pruneInstances();
 		(scope || document).querySelectorAll('[data-ilgs-search]').forEach(function (root) {
@@ -945,6 +1112,11 @@
 		(scope || document).querySelectorAll('[data-ilgs-filter]').forEach(function (root) {
 			if (!filterWidgets.has(root)) {
 				filterWidgets.set(root, new Filter(root));
+			}
+		});
+		(scope || document).querySelectorAll('[data-ilgs-counter]').forEach(function (root) {
+			if (!counterWidgets.has(root)) {
+				counterWidgets.set(root, new Counter(root));
 			}
 		});
 	}
@@ -963,6 +1135,9 @@
 			boot($scope[0]);
 		});
 		window.elementorFrontend.hooks.addAction('frontend/element_ready/instant-loop-grid-filter.default', function ($scope) {
+			boot($scope[0]);
+		});
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/instant-loop-grid-counter.default', function ($scope) {
 			boot($scope[0]);
 		});
 	});

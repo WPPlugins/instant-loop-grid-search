@@ -4,19 +4,20 @@ Tags: elementor, loop grid, ajax search, live search, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.15.1
+Stable tag: 1.18.2
 Donate link: https://paypal.me/BORSHIDZE
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free live search and taxonomy filters for Elementor Pro Loop Grid, supporting posts, custom post types, and WooCommerce products.
+Free live search, taxonomy filters, and result counting for Elementor Pro Loop Grid, supporting posts, custom post types, and WooCommerce products.
 
 == Description ==
 
-Loop Grid Filter Suite for Elementor adds two native Elementor widgets:
+Loop Grid Filter Suite for Elementor adds three native Elementor widgets:
 
 * Loop Grid Live Search — instant AJAX title search for posts and WooCommerce products.
 * Loop Grid Taxonomy Filter — category, tag, product category, product tag, and public taxonomy filtering.
+* Loop Grid Results Counter — a responsive “Showing 6 of 12” counter that follows pagination, search, and filters.
 
 The original Loop Grid renders every result, so your Loop Item template, responsive columns,
 pagination, query restrictions, product filters, and empty-state design remain intact. Search and
@@ -35,8 +36,8 @@ Support development: https://paypal.me/BORSHIDZE
 1. Upload the ZIP through Plugins > Add New Plugin > Upload Plugin.
 2. Activate the plugin. Elementor and Elementor Pro must already be active.
 3. Set Advanced > CSS ID on the target Loop Grid to `instant-loop-grid`.
-4. Add Loop Grid Live Search and/or Loop Grid Taxonomy Filter to the same page or template.
-5. Keep the default target selector, or enter the same simple CSS ID or class in both widgets.
+4. Add Loop Grid Live Search, Loop Grid Taxonomy Filter, and/or Loop Grid Results Counter to the same page or template.
+5. Keep the default target selector, or enter the same simple CSS ID or class in the widgets you use.
 
 == Frequently Asked Questions ==
 
@@ -70,6 +71,37 @@ Telegram and PayPal links are opened only when an administrator explicitly click
 Plugin artwork and directory assets by Ilya BORSHIDZE, licensed under GPLv2 or later.
 
 == Changelog ==
+
+= 1.18.2 =
+* Kept the nested-level indent stable for child items during Hover, Focus, Active, and pressed states.
+* Fixed Column layout alignment so Start, Center, and End retain natural item widths while Stretch fills the available width.
+
+= 1.18.1 =
+* Added separate responsive styling for child terms when All taxonomy terms is selected.
+* Child terms now support their own typography, padding, nesting indent, borders, and Normal, Hover, Active, and Focus colors.
+* Child categories are automatically identified from the taxonomy hierarchy at every nesting level.
+
+= 1.18.0 =
+* Added responsive Left, Right, and Space Between positions for the taxonomy dropdown icon.
+* Reworked the Layout alignment option so Stretch distributes filter items across the available row width.
+* Added automatic Loop Grid discovery and selection to the search, taxonomy filter, and results counter widgets.
+* Generated the internal AJAX query key automatically for a selected Loop Grid while retaining manual advanced settings.
+
+= 1.17.0 =
+* Added an option to hide child terms from the All taxonomy terms list.
+* Added separate Elementor icon selectors for the closed and open child-category toggle states.
+* Replaced the fixed toggle button size with responsive padding controls.
+* Added responsive Normal, Hover, Active, and Focus style tabs for the dropdown toggle.
+* Kept the parent category button width stable when its child container opens.
+
+= 1.16.1 =
+* Updated the results counter when Elementor Load More appends additional Loop Grid items.
+* Removed the redundant Show counter control from the Elementor widget.
+
+= 1.16.0 =
+* Added the responsive Loop Grid Results Counter Elementor widget.
+* Added exact cumulative result counts for numbered pagination without an extra AJAX request.
+* Kept the counter synchronized with live search, taxonomy filters, cached responses, restored grids, and native pagination.
 
 = 1.15.1 =
 * Sanitized the combined taxonomy-filter payload before decoding it in AJAX requests.
