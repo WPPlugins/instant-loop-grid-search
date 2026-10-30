@@ -10,3 +10,5 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_transient( 'ilgs_parent_term_options' );
+delete_transient( 'ilgs_activation_redirect' );
+delete_option( 'ilgs_onboarding_complete' );

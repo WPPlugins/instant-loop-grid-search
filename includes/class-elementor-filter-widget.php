@@ -65,6 +65,20 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'selection_mode',
+			array(
+				'label'       => esc_html__( 'Selection mode', 'instant-loop-grid-search' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'single',
+				'options'     => array(
+					'single'   => esc_html__( 'Single', 'instant-loop-grid-search' ),
+					'multiple' => esc_html__( 'Multiple', 'instant-loop-grid-search' ),
+				),
+				'description' => esc_html__( 'Multiple selection combines selected terms from this widget with OR. Separate taxonomy filter widgets continue to work together with AND.', 'instant-loop-grid-search' ),
+			)
+		);
+
+		$this->add_control(
 			'term_scope',
 			array(
 				'label'   => esc_html__( 'Terms source', 'instant-loop-grid-search' ),
@@ -250,6 +264,32 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Accessible label', 'instant-loop-grid-search' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
 				'default' => esc_html__( 'Filter content', 'instant-loop-grid-search' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'show_empty_message',
+			array(
+				'label'   => esc_html__( 'Show empty message', 'instant-loop-grid-search' ),
+				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'options' => array(
+					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--show' ),
+					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--hide' ),
+				),
+				'default' => 'yes',
+				'toggle'  => false,
+				'selectors' => array( '{{WRAPPER}} .ilgs-filter__empty' => 'display: {{VALUE}};' ),
+				'selectors_dictionary' => array( 'yes' => 'block', 'none' => 'none' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'empty_message',
+			array(
+				'label'       => esc_html__( 'Empty message text', 'instant-loop-grid-search' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Nothing found.', 'instant-loop-grid-search' ),
+				'placeholder' => esc_html__( 'Nothing found.', 'instant-loop-grid-search' ),
 			)
 		);
 
@@ -526,15 +566,15 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_tabs();
 
 		$this->add_responsive_control(
-			'filter_animation_duration',
+			'filter_animation_duration_seconds',
 			array(
-				'label'       => esc_html__( 'Animation duration (ms)', 'instant-loop-grid-search' ),
+				'label'       => esc_html__( 'Animation duration (s)', 'instant-loop-grid-search' ),
 				'type'        => \Elementor\Controls_Manager::NUMBER,
 				'min'         => 0,
-				'max'         => 2000,
-				'step'        => 10,
-				'default'     => 180,
-				'selectors'   => array( '{{WRAPPER}} .ilgs-filter' => '--ilgs-filter-duration: {{VALUE}}ms;' ),
+				'max'         => 5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'selectors'   => array( '{{WRAPPER}} .ilgs-filter' => '--ilgs-filter-duration: {{VALUE}}s;' ),
 				'description' => esc_html__( 'Use 0 for instant state changes.', 'instant-loop-grid-search' ),
 			)
 		);
@@ -809,6 +849,33 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
+			'filter_empty_message_section',
+			array(
+				'label' => esc_html__( 'Empty Message', 'instant-loop-grid-search' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			)
+		);
+		$this->add_responsive_control( 'empty_message_color', array( 'label' => esc_html__( 'Text color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#606060', 'selectors' => array( '{{WRAPPER}} .ilgs-filter__empty' => 'color: {{VALUE}};' ) ) );
+		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), array( 'name' => 'empty_message_typography', 'selector' => '{{WRAPPER}} .ilgs-filter__empty' ) );
+		$this->add_responsive_control( 'empty_message_spacing', array( 'label' => esc_html__( 'Spacing', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array( 'px', 'em', 'rem' ), 'range' => array( 'px' => array( 'min' => 0, 'max' => 100 ) ), 'default' => array( 'unit' => 'px', 'size' => 10 ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__empty' => 'margin-top: {{SIZE}}{{UNIT}};' ) ) );
+		$this->add_responsive_control(
+			'empty_message_alignment',
+			array(
+				'label' => esc_html__( 'Alignment', 'instant-loop-grid-search' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => array(
+					'left' => array( 'title' => esc_html__( 'Left', 'instant-loop-grid-search' ), 'icon' => 'eicon-text-align-left' ),
+					'center' => array( 'title' => esc_html__( 'Center', 'instant-loop-grid-search' ), 'icon' => 'eicon-text-align-center' ),
+					'right' => array( 'title' => esc_html__( 'Right', 'instant-loop-grid-search' ), 'icon' => 'eicon-text-align-right' ),
+				),
+				'default' => 'left',
+				'toggle' => false,
+				'selectors' => array( '{{WRAPPER}} .ilgs-filter__empty' => 'text-align: {{VALUE}};' ),
+			)
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'filter_toggle_section',
 			array(
 				'label'     => esc_html__( 'Dropdown Toggle', 'instant-loop-grid-search' ),
@@ -875,7 +942,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'author_section',
+			'ilgs_about_section',
 			array(
 				'label' => esc_html__( 'About', 'instant-loop-grid-search' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,

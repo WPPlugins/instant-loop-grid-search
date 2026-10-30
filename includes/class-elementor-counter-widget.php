@@ -203,7 +203,7 @@ class Elementor_Counter_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'author_section',
+			'ilgs_about_section',
 			array(
 				'label' => esc_html__( 'About', 'instant-loop-grid-search' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,

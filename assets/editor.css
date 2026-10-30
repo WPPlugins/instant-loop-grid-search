@@ -1,4 +1,8 @@
 /* Keep Elementor's responsive device button visually consistent in this widget. */
+#elementor-panel:has(.elementor-control-ilgs_about_section) .e-ai-button {
+	display: none !important;
+}
+
 #elementor-panel:is(:has(.elementor-control-icon_content_tabs), :has(.elementor-control-search_icon_style_section), :has(.elementor-control-filter_item_state_tabs), :has(.elementor-control-child_item_state_tabs), :has(.elementor-control-children_container_section), :has(.elementor-control-filter_toggle_section))
 	.elementor-control.elementor-label-inline.elementor-control-responsive-desktop
 	.elementor-control-field {
@@ -70,4 +74,133 @@
 
 .ilgs-author-card__links a {
 	font-weight: 600;
+}
+
+/* Elementor can leave responsive CHOOSE controls visually empty when the
+ * device inherits Desktop. The editor helper adds this class without saving a
+ * duplicate tablet/mobile value. */
+#elementor-panel .elementor-choices-label.ilgs-inherited-choice {
+	background: var(--e-a-bg-active-bold, #69727d);
+	color: #fff !important;
+}
+
+#elementor-panel .elementor-choices input:checked + .elementor-choices-label,
+#elementor-panel .elementor-choices input:checked + .elementor-choices-label i,
+#elementor-panel .elementor-choices input:checked + .elementor-choices-label svg,
+#elementor-panel .elementor-choices-label.ilgs-inherited-choice,
+#elementor-panel .elementor-choices-label.ilgs-inherited-choice i,
+#elementor-panel .elementor-choices-label.ilgs-inherited-choice svg {
+	color: #fff !important;
+	fill: currentColor !important;
+	stroke: currentColor !important;
+}
+
+#elementor-panel .elementor-choices input:checked + .elementor-choices-label svg *,
+#elementor-panel .elementor-choices-label.ilgs-inherited-choice svg * {
+	fill: currentColor !important;
+	stroke: currentColor !important;
+}
+
+#elementor-panel .elementor-control.ilgs-inherits-desktop .elementor-control-title::after {
+	content: "Desktop";
+	display: inline-flex;
+	margin-inline-start: 5px;
+	padding: 1px 5px;
+	border-radius: 999px;
+	background: var(--e-a-bg-active, #e6e9ec);
+	color: var(--e-a-color-txt-muted, #69727d);
+	font-size: 9px;
+	font-weight: 600;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+
+/* Stable control icons. Some Elementor releases no longer ship the older
+ * eye-slash, position, and pin glyphs, so these shapes deliberately avoid the
+ * Eicons font and keep the controls visible in every editor color scheme. */
+#elementor-panel .ilgs-choice-icon {
+	position: relative;
+	display: inline-block !important;
+	width: 16px !important;
+	height: 14px !important;
+	min-width: 16px;
+	font-family: inherit !important;
+	font-size: 0 !important;
+	line-height: 1 !important;
+	vertical-align: middle;
+}
+
+#elementor-panel .ilgs-choice-icon::before,
+#elementor-panel .ilgs-choice-icon::after {
+	content: "" !important;
+	position: absolute;
+	display: block !important;
+	box-sizing: border-box;
+	color: inherit;
+}
+
+#elementor-panel .ilgs-choice-icon--show::before,
+#elementor-panel .ilgs-choice-icon--hide::before {
+	left: 1px;
+	top: 3px;
+	width: 14px;
+	height: 8px;
+	border: 1.6px solid currentColor;
+	border-radius: 50%;
+	transform: none;
+}
+
+#elementor-panel .ilgs-choice-icon--show::after {
+	left: 6px;
+	top: 5px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+#elementor-panel .ilgs-choice-icon--hide::after {
+	left: 0;
+	top: 6px;
+	width: 17px;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	transform: rotate(42deg);
+}
+
+#elementor-panel .ilgs-choice-icon--static::before {
+	left: 1px;
+	top: 1px;
+	width: 14px;
+	height: 10px;
+	border: 1.6px solid currentColor;
+	border-radius: 2px;
+}
+
+#elementor-panel .ilgs-choice-icon--static::after {
+	left: 4px;
+	top: 12px;
+	width: 8px;
+	height: 1.6px;
+	border-radius: 2px;
+	background: currentColor;
+}
+
+#elementor-panel .ilgs-choice-icon--fixed::before {
+	left: 2px;
+	top: 1px;
+	width: 12px;
+	height: 12px;
+	border: 1.6px solid currentColor;
+	border-radius: 3px;
+}
+
+#elementor-panel .ilgs-choice-icon--fixed::after {
+	left: 6px;
+	top: 5px;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
 }

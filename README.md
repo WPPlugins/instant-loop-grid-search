@@ -1,14 +1,17 @@
 # Loop Grid Filter Suite for Elementor
 
-A free WordPress plugin for instant AJAX search, taxonomy filtering, and result counting in Elementor Pro Loop Grid. It works with regular posts, custom post types, and WooCommerce products while preserving the existing Loop Item design and query restrictions.
+A free WordPress plugin for instant AJAX search, taxonomy filtering, optional WooCommerce price filtering, result counting, and mobile filter popups in Elementor Pro Loop Grid. It works with regular posts, custom post types, and WooCommerce products while preserving the existing Loop Item design and query restrictions.
 
 ## Included widgets
 
 - **Loop Grid Live Search** searches titles as the visitor types.
 - **Loop Grid Taxonomy Filter** filters by categories, tags, product categories, product tags, or another public taxonomy.
 - **Loop Grid Results Counter** displays a responsive cumulative count such as “Showing 6 of 12”.
+- **Loop Grid Clear Filters** resets search, taxonomy selections, pagination, duplicate filters, and the counter with one customizable button.
+- **Loop Grid Filter Popup** provides a nested popup container for any Elementor widgets, headings, or content.
+- **Loop Grid Price Range** provides an optional WooCommerce dual-handle price slider with live filtering.
 
-All three widgets appear under the **Loop Grid Filter Suite** category in Elementor. They can target the same Loop Grid; the counter follows search, filter, and pagination changes automatically.
+The five general widgets appear under **Loop Grid Filter Suite**. The price slider appears in the separate **Loop Grid Filter WooCommerce** category immediately below it. All filters can target the same Loop Grid; the counter follows search, taxonomy, price, pagination, and clear actions automatically.
 
 ## Requirements
 
@@ -16,17 +19,25 @@ All three widgets appear under the **Loop Grid Filter Suite** category in Elemen
 - PHP 7.4 or newer.
 - Elementor.
 - Elementor Pro with the Loop Grid widget.
-- WooCommerce is optional and is only required for product grids.
+- WooCommerce is optional. It is required only when using **Loop Grid Price Range** or another product-specific feature; the plugin still installs and its general widgets keep working without WooCommerce.
+
+## Languages
+
+English is the source language. A complete Russian translation is bundled and loads automatically when the WordPress site language is set to **Русский**. The `languages` directory also contains the current POT template for WordPress.org and future community translations.
 
 ## Installation
 
 1. In WordPress, open **Plugins > Add New Plugin > Upload Plugin**.
-2. Select `instant-loop-grid-search-1.18.2.zip`, install it, and activate it.
+2. Select `instant-loop-grid-search-1.24.0.zip`, install it, and activate it.
 3. Open the page or template in Elementor.
 4. Set the target Loop Grid's **Advanced > CSS ID** to `instant-loop-grid`.
-5. Add **Loop Grid Live Search**, **Loop Grid Taxonomy Filter**, and/or **Loop Grid Results Counter** to the same page or template.
+5. Add the **Loop Grid Live Search**, **Loop Grid Taxonomy Filter**, **Loop Grid Results Counter**, **Loop Grid Clear Filters**, **Loop Grid Filter Popup**, and/or **Loop Grid Price Range** widgets.
 
 The default target selector is `#instant-loop-grid`. You can use another simple ID or class as long as the same selector is configured in every plugin widget targeting that grid.
+
+After the first manual activation, WordPress opens the **Loop Grid Filters** dashboard once. It contains bilingual plugin information, author contacts, descriptions of every widget, and an interactive local demo. The demo never sends an AJAX request and does not modify site content.
+
+Elementor's **Edit with AI** button is hidden only inside this plugin's widget panels; Elementor AI remains unchanged everywhere else.
 
 ## Search behavior
 
@@ -47,6 +58,7 @@ The search widget includes:
 Choose any public taxonomy, including post categories/tags and WooCommerce product categories/tags. The filter supports:
 
 - An optional **All** item.
+- **Single** or **Multiple** selection. Multiple selected terms in one widget use OR; separate taxonomy widgets continue to use AND.
 - Hidden or visible empty terms.
 - Optional child terms in the complete taxonomy list.
 - Separate responsive typography, spacing, nesting, borders, and interaction states for child terms.
@@ -58,10 +70,29 @@ Choose any public taxonomy, including post categories/tags and WooCommerce produ
 - Responsive Left, Right, and Space Between positioning for the dropdown icon.
 - A Stretch layout alignment that distributes filter items across the available row width.
 - Responsive layout plus Normal, Hover, Active, and Focus styling.
+- A responsive, customizable nothing-found message shown directly below the taxonomy widget when it initiated an empty result.
 
 ## Results counter
 
 The counter uses the Loop Grid query's exact total and the current pagination page. With six items per page it displays “Showing 6 of 12” on page one and “Showing 12 of 12” on page two. It does not run a second query or make an extra AJAX request. The text template, visibility, typography, alignment, spacing, colors, border, radius, and hover state can be configured responsively in Elementor.
+
+## WooCommerce price range
+
+The price widget is registered in the separate **Loop Grid Filter WooCommerce** Elementor category, but WooCommerce is not declared as a required plugin. Without WooCommerce, the editor shows an explanatory notice and the frontend price control stays hidden; every other suite widget remains available.
+
+With WooCommerce active, the dual-handle slider can use the catalog's automatic minimum and maximum prices or a manual range. Price text can follow the handles, stay at the left and right edges, or be hidden independently on desktop, tablet, and mobile. Currency formatting, step, debounce, URL parameters, spacing, typography, track thickness, selected fill, handles, tooltips, borders, radii, Normal, Hover, Focus states, and the follow animation are configurable in Elementor.
+
+Price conditions combine with title search and taxonomy selections, follow pagination, update duplicate price widgets, refresh the results counter, use the shared response cache, and reset through **Loop Grid Clear Filters**. Empty results are reported directly below the price widget that initiated the request, and extra space for scaled handles is calculated from the responsive handle size and Hover/Focus scale.
+
+## Clear filters
+
+The clear widget resets every search and taxonomy filter connected to the selected Loop Grid, including equivalent filters inside and outside a popup. It cancels active requests, clears matching URL parameters, restores the original grid and pagination, and refreshes the results counter without another AJAX request. Button text, icon visibility, icon choice and position, alignment, typography, spacing, borders, and Normal, Hover, and Focus states are responsive Elementor controls.
+
+## Filter popup
+
+The popup is a native nested Elementor widget. Drop headings, search fields, taxonomy filters, counters, buttons, or any other Elementor widgets into its inner container. Its trigger can stay in normal document flow or use a responsive Fixed position with configurable sides and offsets. The popup includes responsive sizing and styling, custom trigger and close icons, focus trapping, Escape and backdrop closing, and optional page-scroll locking. Every instance uses its own DOM references and dialog ID, so two or more popup widgets can safely share one page.
+
+Unset tablet and mobile values inherit Desktop throughout the suite. A device-specific value only replaces Desktop after you explicitly change it for that device.
 
 ## Shortcodes
 
@@ -74,7 +105,7 @@ Search fallback:
 Taxonomy filter fallback:
 
 ```text
-[instant_loop_filter taxonomy="category" target_selector="#instant-loop-grid"]
+[instant_loop_filter taxonomy="category" selection_mode="multiple" target_selector="#instant-loop-grid"]
 ```
 
 For Theme Builder templates, you can explicitly pass the Elementor document ID:

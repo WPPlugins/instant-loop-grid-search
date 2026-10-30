@@ -24,6 +24,9 @@ final class Plugin {
 	/** @var bool */
 	private $assets_localized = false;
 
+	/** @var string */
+	private $admin_page_hook = '';
+
 	/** @var bool */
 	private $is_rendering_search = false;
 
@@ -44,6 +47,12 @@ final class Plugin {
 
 	/** @var array<int,array<string,mixed>> */
 	private $filter_clauses = array();
+
+	/** @var float|null */
+	private $price_min = null;
+
+	/** @var float|null */
+	private $price_max = null;
 
 	/** @var \WP_Query|null */
 	private $loop_grid_query = null;
@@ -72,6 +81,10 @@ final class Plugin {
 		add_action( 'wp_ajax_ilgs_search', array( $this, 'ajax_search' ) );
 		add_action( 'wp_ajax_nopriv_ilgs_search', array( $this, 'ajax_search' ) );
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'enqueue_editor_styles' ) );
+		add_action( 'elementor/editor/after_enqueue_scripts', array( $this, 'enqueue_editor_scripts' ) );
+		add_action( 'admin_menu', array( $this, 'register_admin_page' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
+		add_action( 'admin_init', array( $this, 'maybe_activation_redirect' ) );
 		add_action( 'elementor/elements/categories_registered', array( $this, 'register_elementor_category' ) );
 		add_action( 'elementor/widgets/register', array( $this, 'register_widget' ) );
 		add_action( 'elementor/frontend/widget/before_render', array( $this, 'begin_loop_grid_capture' ) );
@@ -190,9 +203,17 @@ final class Plugin {
 		require_once ILGS_PATH . 'includes/class-elementor-widget.php';
 		require_once ILGS_PATH . 'includes/class-elementor-filter-widget.php';
 		require_once ILGS_PATH . 'includes/class-elementor-counter-widget.php';
+		require_once ILGS_PATH . 'includes/class-elementor-clear-widget.php';
+		require_once ILGS_PATH . 'includes/class-elementor-price-widget.php';
 		$widgets_manager->register( new Elementor_Widget() );
 		$widgets_manager->register( new Elementor_Filter_Widget() );
 		$widgets_manager->register( new Elementor_Counter_Widget() );
+		$widgets_manager->register( new Elementor_Clear_Widget() );
+		$widgets_manager->register( new Elementor_Price_Widget() );
+		if ( class_exists( '\\Elementor\\Modules\\NestedElements\\Base\\Widget_Nested_Base' ) ) {
+			require_once ILGS_PATH . 'includes/class-elementor-popup-widget.php';
+			$widgets_manager->register( new Elementor_Popup_Widget() );
+		}
 	}
 
 	/**
@@ -399,6 +420,13 @@ final class Plugin {
 				'icon'  => 'eicon-filter',
 			)
 		);
+		$elements_manager->add_category(
+			'ilgs-woocommerce',
+			array(
+				'title' => esc_html__( 'Loop Grid Filter WooCommerce', 'instant-loop-grid-search' ),
+				'icon'  => 'eicon-woocommerce',
+			)
+		);
 	}
 
 	/**
@@ -411,6 +439,200 @@ final class Plugin {
 			array(),
 			ILGS_VERSION
 		);
+	}
+
+	/**
+	 * Make empty tablet/mobile fields visibly inherit their desktop value.
+	 */
+	public function enqueue_editor_scripts() {
+		wp_enqueue_script(
+			'ilgs-editor',
+			ILGS_URL . 'assets/editor.js',
+			array(),
+			ILGS_VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Register a compact plugin dashboard in WordPress admin.
+	 */
+	public function register_admin_page() {
+		$this->admin_page_hook = add_menu_page(
+			__( 'Loop Grid Filter Suite', 'instant-loop-grid-search' ),
+			__( 'Loop Grid Filters', 'instant-loop-grid-search' ),
+			'manage_options',
+			'instant-loop-grid-search',
+			array( $this, 'render_admin_page' ),
+			'dashicons-filter',
+			58
+		);
+	}
+
+	/**
+	 * Load dashboard assets only on the plugin page.
+	 *
+	 * @param string $hook_suffix Current admin page hook.
+	 */
+	public function enqueue_admin_assets( $hook_suffix ) {
+		if ( ! $this->admin_page_hook || $this->admin_page_hook !== $hook_suffix ) {
+			return;
+		}
+
+		wp_enqueue_style(
+			'ilgs-admin',
+			ILGS_URL . 'assets/admin.css',
+			array( 'dashicons' ),
+			ILGS_VERSION
+		);
+		wp_enqueue_script(
+			'ilgs-admin',
+			ILGS_URL . 'assets/admin.js',
+			array(),
+			ILGS_VERSION,
+			true
+		);
+	}
+
+	/**
+	 * Open the local demo once after the first manual activation.
+	 */
+	public function maybe_activation_redirect() {
+		if ( ! get_transient( 'ilgs_activation_redirect' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		delete_transient( 'ilgs_activation_redirect' );
+		update_option( 'ilgs_onboarding_complete', '1', false );
+
+		if ( wp_doing_ajax() || is_network_admin() || isset( $_GET['activate-multi'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return;
+		}
+
+		wp_safe_redirect( admin_url( 'admin.php?page=instant-loop-grid-search#welcome' ) );
+		exit;
+	}
+
+	/**
+	 * Render the bilingual plugin overview and local interactive demo.
+	 */
+	public function render_admin_page() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to view this page.', 'instant-loop-grid-search' ) );
+		}
+
+		$widgets = array(
+			array(
+				'icon'        => 'dashicons-search',
+				'title'       => __( 'Loop Grid Live Search', 'instant-loop-grid-search' ),
+				'description' => __( 'Instantly searches Loop Grid item titles without reloading the page.', 'instant-loop-grid-search' ),
+			),
+			array(
+				'icon'        => 'dashicons-filter',
+				'title'       => __( 'Loop Grid Taxonomy Filter', 'instant-loop-grid-search' ),
+				'description' => __( 'Filters posts or products by categories, tags, and other public taxonomies, including child terms and multiple selection.', 'instant-loop-grid-search' ),
+			),
+			array(
+				'icon'        => 'dashicons-editor-ol',
+				'title'       => __( 'Loop Grid Results Counter', 'instant-loop-grid-search' ),
+				'description' => __( 'Shows the cumulative number of displayed items and the total number of matching results.', 'instant-loop-grid-search' ),
+			),
+			array(
+				'icon'        => 'dashicons-dismiss',
+				'title'       => __( 'Loop Grid Clear Filters', 'instant-loop-grid-search' ),
+				'description' => __( 'Resets search, taxonomy, price, pagination, and matching duplicate widgets with one button.', 'instant-loop-grid-search' ),
+			),
+			array(
+				'icon'        => 'dashicons-admin-page',
+				'title'       => __( 'Loop Grid Filter Popup', 'instant-loop-grid-search' ),
+				'description' => __( 'Creates a responsive nested Elementor popup for filters, headings, containers, and any other widgets.', 'instant-loop-grid-search' ),
+			),
+			array(
+				'icon'        => 'dashicons-money-alt',
+				'title'       => __( 'Loop Grid Price Range', 'instant-loop-grid-search' ),
+				'description' => __( 'Adds a customizable WooCommerce minimum and maximum price slider while keeping WooCommerce optional for the rest of the plugin.', 'instant-loop-grid-search' ),
+			),
+		);
+		?>
+		<div class="wrap ilgs-admin" id="welcome">
+			<section class="ilgs-admin__hero">
+				<div class="ilgs-admin__hero-copy">
+					<span class="ilgs-admin__version"><?php echo esc_html( sprintf( /* translators: %s: Plugin version. */ __( 'Version %s', 'instant-loop-grid-search' ), ILGS_VERSION ) ); ?></span>
+					<h1><?php echo esc_html__( 'Loop Grid Filter Suite for Elementor', 'instant-loop-grid-search' ); ?></h1>
+					<p class="ilgs-admin__lead"><?php echo esc_html__( 'Fast AJAX search, filters, counters, reset controls, and responsive popups for Elementor Pro Loop Grid.', 'instant-loop-grid-search' ); ?></p>
+					<p class="ilgs-admin__free"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><?php echo esc_html__( 'Everything is free: no paid plans, locked controls, analytics, or automatic external requests.', 'instant-loop-grid-search' ); ?></p>
+					<div class="ilgs-admin__actions">
+						<a class="button button-primary" href="https://t.me/borshidzee" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Telegram', 'instant-loop-grid-search' ); ?></a>
+						<a class="button" href="https://paypal.me/BORSHIDZE" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Support via PayPal', 'instant-loop-grid-search' ); ?></a>
+					</div>
+					<p class="ilgs-admin__language-note"><?php echo esc_html__( 'This page is available in English and Russian and follows your WordPress profile language.', 'instant-loop-grid-search' ); ?></p>
+				</div>
+				<div class="ilgs-admin__hero-mark" aria-hidden="true"><span class="dashicons dashicons-filter"></span></div>
+			</section>
+
+			<section class="ilgs-admin__section">
+				<div class="ilgs-admin__section-heading">
+					<div>
+						<h2><?php echo esc_html__( 'About the plugin', 'instant-loop-grid-search' ); ?></h2>
+						<p><?php echo esc_html__( 'The suite preserves your existing Loop Item design and works with posts, custom post types, and WooCommerce products. Filters can be combined and configured responsively in Elementor.', 'instant-loop-grid-search' ); ?></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="ilgs-admin__section">
+				<div class="ilgs-admin__section-heading"><div><h2><?php echo esc_html__( 'Included widgets', 'instant-loop-grid-search' ); ?></h2><p><?php echo esc_html__( 'Every widget includes responsive controls and is available without payment.', 'instant-loop-grid-search' ); ?></p></div></div>
+				<div class="ilgs-admin__widget-grid">
+					<?php foreach ( $widgets as $widget ) : ?>
+						<article class="ilgs-admin__widget-card">
+							<span class="dashicons <?php echo esc_attr( $widget['icon'] ); ?>" aria-hidden="true"></span>
+							<div><h3><?php echo esc_html( $widget['title'] ); ?></h3><p><?php echo esc_html( $widget['description'] ); ?></p></div>
+						</article>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<section class="ilgs-admin__section ilgs-admin__demo" data-ilgs-admin-demo data-counter-template="<?php echo esc_attr__( 'Showing {shown} of {total}', 'instant-loop-grid-search' ); ?>" data-empty-text="<?php echo esc_attr__( 'No demo items match the selected filters.', 'instant-loop-grid-search' ); ?>">
+				<div class="ilgs-admin__section-heading"><div><h2><?php echo esc_html__( 'Interactive demo', 'instant-loop-grid-search' ); ?></h2><p><?php echo esc_html__( 'Try the widgets together. This local demo changes only the example cards below and never sends a request.', 'instant-loop-grid-search' ); ?></p></div></div>
+				<div class="ilgs-admin__demo-toolbar">
+					<label class="screen-reader-text" for="ilgs-demo-search"><?php echo esc_html__( 'Search demo items', 'instant-loop-grid-search' ); ?></label>
+					<div class="ilgs-admin__demo-search"><span class="dashicons dashicons-search" aria-hidden="true"></span><input id="ilgs-demo-search" type="search" placeholder="<?php echo esc_attr__( 'Search demo items', 'instant-loop-grid-search' ); ?>" data-ilgs-demo-search></div>
+					<div class="ilgs-admin__demo-categories" role="group" aria-label="<?php echo esc_attr__( 'Demo categories', 'instant-loop-grid-search' ); ?>">
+						<button type="button" class="button is-active" data-ilgs-demo-category="all" aria-pressed="true"><?php echo esc_html__( 'All', 'instant-loop-grid-search' ); ?></button>
+						<button type="button" class="button" data-ilgs-demo-category="posts" aria-pressed="false"><?php echo esc_html__( 'Posts', 'instant-loop-grid-search' ); ?></button>
+						<button type="button" class="button" data-ilgs-demo-category="products" aria-pressed="false"><?php echo esc_html__( 'Products', 'instant-loop-grid-search' ); ?></button>
+					</div>
+					<div class="ilgs-admin__demo-price">
+						<label for="ilgs-demo-price"><?php echo esc_html__( 'Maximum demo price', 'instant-loop-grid-search' ); ?>: <output data-ilgs-demo-price-output>50</output></label>
+						<input id="ilgs-demo-price" type="range" min="10" max="50" step="5" value="50" data-ilgs-demo-price>
+					</div>
+					<div class="ilgs-admin__demo-actions">
+						<button type="button" class="button" data-ilgs-demo-clear><span class="dashicons dashicons-image-rotate" aria-hidden="true"></span><?php echo esc_html__( 'Clear filters', 'instant-loop-grid-search' ); ?></button>
+						<button type="button" class="button button-primary" data-ilgs-demo-popup-open><span class="dashicons dashicons-admin-page" aria-hidden="true"></span><?php echo esc_html__( 'Open filter popup', 'instant-loop-grid-search' ); ?></button>
+					</div>
+				</div>
+				<p class="ilgs-admin__demo-counter" data-ilgs-demo-counter aria-live="polite"></p>
+				<div class="ilgs-admin__demo-grid">
+					<article data-ilgs-demo-item data-category="posts" data-price="10" data-title="ajax search guide"><span><?php echo esc_html__( 'Post', 'instant-loop-grid-search' ); ?></span><h3><?php echo esc_html__( 'AJAX Search Guide', 'instant-loop-grid-search' ); ?></h3><strong>10</strong></article>
+					<article data-ilgs-demo-item data-category="products" data-price="25" data-title="woocommerce filter setup"><span><?php echo esc_html__( 'Product', 'instant-loop-grid-search' ); ?></span><h3><?php echo esc_html__( 'WooCommerce Filter Setup', 'instant-loop-grid-search' ); ?></h3><strong>25</strong></article>
+					<article data-ilgs-demo-item data-category="posts" data-price="35" data-title="portfolio case study"><span><?php echo esc_html__( 'Post', 'instant-loop-grid-search' ); ?></span><h3><?php echo esc_html__( 'Portfolio Case Study', 'instant-loop-grid-search' ); ?></h3><strong>35</strong></article>
+					<article data-ilgs-demo-item data-category="posts" data-price="45" data-title="popup layout tutorial"><span><?php echo esc_html__( 'Post', 'instant-loop-grid-search' ); ?></span><h3><?php echo esc_html__( 'Popup Layout Tutorial', 'instant-loop-grid-search' ); ?></h3><strong>45</strong></article>
+				</div>
+				<p class="ilgs-admin__demo-empty" data-ilgs-demo-empty hidden><?php echo esc_html__( 'No demo items match the selected filters.', 'instant-loop-grid-search' ); ?></p>
+				<div class="ilgs-admin__demo-overlay" data-ilgs-demo-popup hidden>
+					<div class="ilgs-admin__demo-dialog" role="dialog" aria-modal="true" aria-labelledby="ilgs-demo-dialog-title">
+						<button type="button" class="ilgs-admin__demo-close" data-ilgs-demo-popup-close aria-label="<?php echo esc_attr__( 'Close demo', 'instant-loop-grid-search' ); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
+						<h3 id="ilgs-demo-dialog-title"><?php echo esc_html__( 'Demo filter popup', 'instant-loop-grid-search' ); ?></h3>
+						<p><?php echo esc_html__( 'The real popup accepts any nested Elementor containers and widgets. This demo shows the opening and closing behavior.', 'instant-loop-grid-search' ); ?></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="ilgs-admin__support">
+				<div><h2><?php echo esc_html__( 'Support the project', 'instant-loop-grid-search' ); ?></h2><p><?php echo esc_html__( 'The plugin is free and maintained independently. If it saves you time, you can support future development or contact the author directly.', 'instant-loop-grid-search' ); ?></p></div>
+				<div class="ilgs-admin__actions"><a class="button button-primary" href="https://t.me/borshidzee" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Contact on Telegram', 'instant-loop-grid-search' ); ?></a><a class="button" href="https://paypal.me/BORSHIDZE" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Support via PayPal', 'instant-loop-grid-search' ); ?></a></div>
+			</section>
+		</div>
+		<?php
 	}
 
 	/**
@@ -463,6 +685,7 @@ final class Plugin {
 		$atts = shortcode_atts(
 			array(
 				'taxonomy'       => 'category',
+				'selection_mode'  => 'single',
 				'term_scope'      => 'all',
 				'parent_term'     => '',
 				'children_depth'  => 'direct',
@@ -499,6 +722,7 @@ final class Plugin {
 
 		$taxonomy       = sanitize_key( $settings['taxonomy'] ?? 'category' );
 		$taxonomy       = taxonomy_exists( $taxonomy ) ? $taxonomy : 'category';
+		$selection_mode = 'multiple' === ( $settings['selection_mode'] ?? 'single' ) ? 'multiple' : 'single';
 		$term_scope     = 'children' === ( $settings['term_scope'] ?? 'all' ) ? 'children' : 'all';
 		$parent_term    = null;
 		if ( 'children' === $term_scope ) {
@@ -534,6 +758,9 @@ final class Plugin {
 		$all_label      = sanitize_text_field( $settings['all_label'] ?? __( 'All', 'instant-loop-grid-search' ) );
 		$all_label_tablet = sanitize_text_field( $settings['all_label_tablet'] ?? '' );
 		$all_label_mobile = sanitize_text_field( $settings['all_label_mobile'] ?? '' );
+		$empty_message = sanitize_text_field( $settings['empty_message'] ?? __( 'Nothing found.', 'instant-loop-grid-search' ) );
+		$empty_message_tablet = sanitize_text_field( $settings['empty_message_tablet'] ?? '' );
+		$empty_message_mobile = sanitize_text_field( $settings['empty_message_mobile'] ?? '' );
 
 		$term_args = array(
 				'taxonomy'   => $taxonomy,
@@ -563,6 +790,7 @@ final class Plugin {
 			'queryId'         => $query_id ?: 'instant_loop_filter',
 			'documentId'      => $document_id,
 			'taxonomy'        => $taxonomy,
+			'selectionMode'   => $selection_mode,
 			'includeChildren' => $include_children,
 			'termScope'       => $term_scope,
 			'parentTerm'      => $parent_term ? (string) $parent_term->term_id : '',
@@ -574,6 +802,11 @@ final class Plugin {
 				'desktop' => $all_label,
 				'tablet'  => $all_label_tablet,
 				'mobile'  => $all_label_mobile,
+			),
+			'emptyMessages'   => array(
+				'desktop' => $empty_message,
+				'tablet'  => $empty_message_tablet,
+				'mobile'  => $empty_message_mobile,
 			),
 			'messages'        => array(
 				'loading' => __( 'Filtering…', 'instant-loop-grid-search' ),
@@ -635,6 +868,7 @@ final class Plugin {
 				<?php endif; ?>
 			</div>
 			<div class="ilgs-filter__status" id="<?php echo esc_attr( $status_id ); ?>" role="status" aria-live="polite" aria-atomic="true"></div>
+			<div class="ilgs-filter__empty" hidden><?php echo esc_html( $empty_message ); ?></div>
 		</div>
 		<?php
 		return (string) ob_get_clean();
@@ -776,6 +1010,13 @@ final class Plugin {
 				}
 			}
 		}
+		$price_min = isset( $_POST['price_min'] ) ? $this->sanitize_price_request( sanitize_text_field( wp_unslash( $_POST['price_min'] ) ) ) : null;
+		$price_max = isset( $_POST['price_max'] ) ? $this->sanitize_price_request( sanitize_text_field( wp_unslash( $_POST['price_max'] ) ) ) : null;
+		if ( null !== $price_min && null !== $price_max && $price_min > $price_max ) {
+			$price_swap = $price_min;
+			$price_min  = $price_max;
+			$price_max  = $price_swap;
+		}
 		$page        = isset( $_POST['page'] ) ? max( 1, absint( wp_unslash( $_POST['page'] ) ) ) : 1;
 
 		if ( function_exists( 'mb_substr' ) ) {
@@ -798,13 +1039,43 @@ final class Plugin {
 			wp_send_json_error( array( 'message' => __( 'The Elementor document is unavailable.', 'instant-loop-grid-search' ) ), 404 );
 		}
 
+		$render_cache_key = 'ilgs_render_' . md5(
+			(string) wp_json_encode(
+				array(
+					'version'       => ILGS_VERSION,
+					'document'      => $document_id,
+					'document_time' => $document_post->post_modified_gmt ?: $document_post->post_modified,
+					'content_time'  => get_lastpostmodified( 'gmt' ),
+					'element'       => $element_id,
+					'query_id'      => $query_id,
+					'search'        => $search_term,
+					'filters'       => $filter_clauses,
+					'price_min'     => $price_min,
+					'price_max'     => $price_max,
+					'page'          => $page,
+					'user'          => get_current_user_id(),
+					'locale'        => determine_locale(),
+				)
+			)
+		);
+		$cached_html = get_transient( $render_cache_key );
+		if ( is_string( $cached_html ) && '' !== $cached_html ) {
+			wp_send_json_success(
+				array(
+					'html'   => $cached_html,
+					'page'   => $page,
+					'query'  => $search_term,
+					'cached' => true,
+				)
+			);
+		}
+
 		$document = \Elementor\Plugin::$instance->documents->get( $document_id );
 		if ( ! $document ) {
 			wp_send_json_error( array( 'message' => __( 'The Elementor document could not be loaded.', 'instant-loop-grid-search' ) ), 404 );
 		}
 
-		$elements_data = $document->get_elements_data();
-		$element_data  = is_array( $elements_data ) ? $this->find_element_data( $elements_data, $element_id ) : null;
+		$element_data = $this->get_ajax_element_data( $document, $document_post, $element_id );
 		if ( ! $element_data || 'widget' !== ( $element_data['elType'] ?? '' ) || 'loop-grid' !== ( $element_data['widgetType'] ?? '' ) ) {
 			wp_send_json_error( array( 'message' => __( 'The target Elementor Loop Grid was not found.', 'instant-loop-grid-search' ) ), 404 );
 		}
@@ -842,6 +1113,8 @@ final class Plugin {
 		$this->filter_terms    = $term_ids;
 		$this->filter_include_children = $include_children;
 		$this->filter_clauses = $filter_clauses;
+		$this->price_min      = $price_min;
+		$this->price_max      = $price_max;
 		if ( ! $this->filter_clauses && $taxonomy && $term_ids ) {
 			$this->filter_clauses[] = array(
 				'taxonomy'         => $taxonomy,
@@ -872,6 +1145,7 @@ final class Plugin {
 		remove_action( 'pre_get_posts', array( $this, 'filter_render_query' ), 999 );
 		$this->reset_search_context();
 		$this->restore_document( $documents_manager, $switched_document );
+		set_transient( $render_cache_key, $html, MINUTE_IN_SECONDS );
 
 		wp_send_json_success(
 			array(
@@ -902,9 +1176,9 @@ final class Plugin {
 		$query->set( 'ilgs_title_terms', $title_terms );
 		$query->set( 'ilgs_search_applied', true );
 		$query->set( 'suppress_filters', false );
+		$tax_query = $query->get( 'tax_query' );
+		$tax_query = is_array( $tax_query ) ? $tax_query : array();
 		foreach ( $this->filter_clauses as $filter_clause ) {
-			$tax_query   = $query->get( 'tax_query' );
-			$tax_query   = is_array( $tax_query ) ? $tax_query : array();
 			$tax_query[] = array(
 				'taxonomy'         => $filter_clause['taxonomy'],
 				'field'            => 'term_id',
@@ -912,7 +1186,35 @@ final class Plugin {
 				'operator'         => 'IN',
 				'include_children' => $filter_clause['include_children'],
 			);
+		}
+		if ( $this->filter_clauses ) {
 			$query->set( 'tax_query', $tax_query );
+		}
+		$is_product_query = $this->query_has_post_type( $query, 'product' ) || 'product' === $this->fallback_post_type;
+		if ( $is_product_query && ( null !== $this->price_min || null !== $this->price_max ) ) {
+			$price_clause = array(
+				'key'  => '_price',
+				'type' => 'DECIMAL(20,6)',
+			);
+			if ( null !== $this->price_min && null !== $this->price_max ) {
+				$price_clause['value']   = array( $this->price_min, $this->price_max );
+				$price_clause['compare'] = 'BETWEEN';
+			} elseif ( null !== $this->price_min ) {
+				$price_clause['value']   = $this->price_min;
+				$price_clause['compare'] = '>=';
+			} else {
+				$price_clause['value']   = $this->price_max;
+				$price_clause['compare'] = '<=';
+			}
+
+			$existing_meta_query = $query->get( 'meta_query' );
+			$existing_meta_query = is_array( $existing_meta_query ) ? $existing_meta_query : array();
+			$query->set(
+				'meta_query',
+				$existing_meta_query
+					? array( 'relation' => 'AND', $existing_meta_query, $price_clause )
+					: array( $price_clause )
+			);
 		}
 		if ( '' !== $this->search_term && empty( $title_terms ) ) {
 			$query->set( 'post__in', array( 0 ) );
@@ -1069,6 +1371,49 @@ final class Plugin {
 	}
 
 	/**
+	 * Read one Loop Grid element without rebuilding the full Elementor tree on
+	 * every AJAX request. The cache key includes the document modification time,
+	 * so saving the page automatically creates a fresh entry.
+	 *
+	 * @param object   $document      Elementor document instance.
+	 * @param \WP_Post $document_post Elementor document post.
+	 * @param string   $element_id    Target Elementor element ID.
+	 * @return array<string,mixed>|null
+	 */
+	private function get_ajax_element_data( $document, $document_post, $element_id ) {
+		$modified  = $document_post->post_modified_gmt ?: $document_post->post_modified;
+		$cache_key = 'ilgs_element_' . md5( $document_post->ID . '|' . $modified . '|' . $element_id );
+		$cached    = get_transient( $cache_key );
+
+		if ( is_array( $cached ) && isset( $cached['element'] ) && is_array( $cached['element'] ) ) {
+			return $cached['element'];
+		}
+
+		$elements_data = null;
+		$raw_data      = get_post_meta( $document_post->ID, '_elementor_data', true );
+		if ( is_string( $raw_data ) && '' !== $raw_data ) {
+			$decoded = json_decode( $raw_data, true );
+			if ( is_array( $decoded ) ) {
+				$elements_data = $decoded;
+			}
+		} elseif ( is_array( $raw_data ) ) {
+			$elements_data = $raw_data;
+		}
+
+		if ( ! is_array( $elements_data ) && method_exists( $document, 'get_elements_data' ) ) {
+			$elements_data = $document->get_elements_data();
+		}
+
+		$element_data = is_array( $elements_data ) ? $this->find_element_data( $elements_data, $element_id ) : null;
+		if ( is_array( $element_data ) ) {
+			set_transient( $cache_key, array( 'element' => $element_data ), DAY_IN_SECONDS );
+			return $element_data;
+		}
+
+		return null;
+	}
+
+	/**
 	 * Return the post type that needs a query fallback for this Loop Grid skin.
 	 *
 	 * @param array<string,mixed> $element_data Raw Elementor widget data.
@@ -1100,6 +1445,26 @@ final class Plugin {
 	}
 
 	/**
+	 * Sanitize an optional decimal price from the AJAX request.
+	 *
+	 * @param mixed $value Raw request value.
+	 * @return float|null
+	 */
+	private function sanitize_price_request( $value ) {
+		$value = sanitize_text_field( (string) $value );
+		if ( '' === $value ) {
+			return null;
+		}
+
+		$value = str_replace( ',', '.', $value );
+		if ( ! is_numeric( $value ) ) {
+			return null;
+		}
+
+		return min( 999999999, max( 0, (float) $value ) );
+	}
+
+	/**
 	 * Clear the short-lived AJAX render state.
 	 */
 	private function reset_search_context() {
@@ -1110,6 +1475,8 @@ final class Plugin {
 		$this->filter_terms           = array();
 		$this->filter_include_children = true;
 		$this->filter_clauses          = array();
+		$this->price_min               = null;
+		$this->price_max               = null;
 	}
 
 	/**
@@ -1142,6 +1509,27 @@ final class Plugin {
 				array(
 					'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 					'nonce'   => wp_create_nonce( 'ilgs_search' ),
+					'i18n'    => array(
+						'requestFailed'      => __( 'Loop Grid request failed.', 'instant-loop-grid-search' ),
+						'invalidResponse'    => __( 'Invalid Loop Grid response.', 'instant-loop-grid-search' ),
+						'missingGrid'        => __( 'Loop Grid was not found.', 'instant-loop-grid-search' ),
+						'missingProductGrid' => __( 'Product Loop Grid was not found.', 'instant-loop-grid-search' ),
+						'nothingFound'       => __( 'Nothing found.', 'instant-loop-grid-search' ),
+						'all'                => __( 'All', 'instant-loop-grid-search' ),
+						'searching'          => __( 'Searching…', 'instant-loop-grid-search' ),
+						'filtering'          => __( 'Filtering…', 'instant-loop-grid-search' ),
+						'filteringPrices'    => __( 'Filtering prices…', 'instant-loop-grid-search' ),
+						'searchUpdated'      => __( 'Search results updated.', 'instant-loop-grid-search' ),
+						'filterUpdated'      => __( 'Filter results updated.', 'instant-loop-grid-search' ),
+						'priceUpdated'       => __( 'Price results updated.', 'instant-loop-grid-search' ),
+						'searchFailed'       => __( 'Search failed.', 'instant-loop-grid-search' ),
+						'filterFailed'       => __( 'Filtering failed.', 'instant-loop-grid-search' ),
+						'priceFailed'        => __( 'Price filtering failed.', 'instant-loop-grid-search' ),
+						'filtersCleared'     => __( 'All filters cleared.', 'instant-loop-grid-search' ),
+						'clearFilters'       => __( 'Clear filters', 'instant-loop-grid-search' ),
+						'counterTemplate'    => __( 'Showing {shown} of {total}', 'instant-loop-grid-search' ),
+						'filters'            => __( 'Filters', 'instant-loop-grid-search' ),
+					),
 				)
 			);
 			$this->assets_localized = true;

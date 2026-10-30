@@ -169,8 +169,8 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Show empty message', 'instant-loop-grid-search' ),
 				'type'    => \Elementor\Controls_Manager::CHOOSE,
 				'options' => array(
-					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye' ),
-					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye-slash' ),
+					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--show' ),
+					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--hide' ),
 				),
 				'default' => 'yes',
 				'toggle'  => false,
@@ -178,7 +178,6 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'selectors_dictionary' => array(
 					'yes' => 'block',
 					'none' => 'none',
-					''    => 'none',
 				),
 			)
 		);
@@ -206,8 +205,8 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Show icon', 'instant-loop-grid-search' ),
 				'type'    => \Elementor\Controls_Manager::CHOOSE,
 				'options' => array(
-					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye' ),
-					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye-slash' ),
+					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--show' ),
+					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--hide' ),
 				),
 				'default' => 'yes',
 				'toggle'  => false,
@@ -215,7 +214,6 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'selectors_dictionary' => array(
 					'yes' => 'inline-flex',
 					'none' => 'none',
-					''    => 'none',
 				),
 			)
 		);
@@ -243,8 +241,8 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Show icon', 'instant-loop-grid-search' ),
 				'type'    => \Elementor\Controls_Manager::CHOOSE,
 				'options' => array(
-					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye' ),
-					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'eicon-eye-slash' ),
+					'yes'  => array( 'title' => esc_html__( 'Show', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--show' ),
+					'none' => array( 'title' => esc_html__( 'Hide', 'instant-loop-grid-search' ), 'icon' => 'ilgs-choice-icon ilgs-choice-icon--hide' ),
 				),
 				'default' => 'yes',
 				'toggle'  => false,
@@ -255,7 +253,6 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'selectors_dictionary' => array(
 					'yes' => 'inline-flex',
 					'none' => 'none',
-					''    => 'none',
 				),
 			)
 		);
@@ -518,15 +515,15 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_tabs();
 
 		$this->add_responsive_control(
-			'animation_duration',
+			'animation_duration_seconds',
 			array(
-				'label'       => esc_html__( 'Animation duration (ms)', 'instant-loop-grid-search' ),
+				'label'       => esc_html__( 'Animation duration (s)', 'instant-loop-grid-search' ),
 				'type'        => \Elementor\Controls_Manager::NUMBER,
 				'min'         => 0,
-				'max'         => 2000,
-				'step'        => 10,
-				'default'     => 180,
-				'selectors'   => array( '{{WRAPPER}} .ilgs-search' => '--ilgs-animation-duration: {{VALUE}}ms;' ),
+				'max'         => 5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'selectors'   => array( '{{WRAPPER}} .ilgs-search' => '--ilgs-animation-duration: {{VALUE}}s;' ),
 				'description' => esc_html__( 'Use 0 for instant state changes.', 'instant-loop-grid-search' ),
 			)
 		);
@@ -720,7 +717,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'author_section',
+			'ilgs_about_section',
 			array(
 				'label' => esc_html__( 'About', 'instant-loop-grid-search' ),
 				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
