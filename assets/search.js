@@ -7,16 +7,19 @@
 	var counterWidgets = new WeakMap();
 	var clearWidgets = new WeakMap();
 	var priceWidgets = new WeakMap();
+	var sortWidgets = new WeakMap();
 	var popupWidgets = new WeakMap();
 	var activeInstances = new Set();
 	var activeFilters = new Set();
 	var activeCounters = new Set();
 	var activeClearButtons = new Set();
 	var activePriceRanges = new Set();
+	var activeSorts = new Set();
 	var activePopups = new Set();
 	var openPopups = [];
 	var globalListenersAttached = false;
 	var popupStickyFrame = null;
+	var sortPositionFrame = null;
 	var pageScrollLock = null;
 	var pageScrollLockFrame = null;
 	var sharedResponseCache = new Map();
@@ -52,6 +55,7 @@
 	function gridPayload(config, elementId, query, filterStates, page) {
 		var firstFilter = filterStates[0] || { taxonomy: '', terms: [], includeChildren: true };
 		var price = getActivePriceState(config);
+		var sort = getActiveSortState(config);
 		return new URLSearchParams({
 			action: config.action || 'ilgs_search',
 			nonce: GLOBAL.nonce || '',
@@ -65,6 +69,7 @@
 			filters: JSON.stringify(filterStates),
 			price_min: price.active ? String(price.min) : '',
 			price_max: price.active ? String(price.max) : '',
+			sort: sort.value,
 			page: String(page || 1)
 		});
 	}
@@ -220,6 +225,12 @@
 				activePriceRanges.delete(instance);
 			}
 		});
+		activeSorts.forEach(function (instance) {
+			if (!instance.root || !instance.root.isConnected) {
+				instance.close(false);
+				activeSorts.delete(instance);
+			}
+		});
 		activePopups.forEach(function (instance) {
 			if (!instance.root || !instance.root.isConnected) {
 				instance.destroy();
@@ -246,6 +257,9 @@
 			instance.updateResponsiveDisplay();
 			instance.updateVisuals();
 		});
+		activeSorts.forEach(function (instance) {
+			instance.updateResponsiveLabel();
+		});
 		activePopups.forEach(function (instance) {
 			instance.updateResponsiveText();
 			instance.updateSticky(true);
@@ -268,6 +282,29 @@
 		popupStickyFrame = window.requestAnimationFrame(updatePopupStickies);
 	}
 
+	function updateOpenSortMenus() {
+		sortPositionFrame = null;
+		activeSorts.forEach(function (instance) {
+			if (instance.opened) {
+				instance.positionMenu();
+			}
+		});
+	}
+
+	function requestOpenSortPositionUpdate(event) {
+		var target = event && event.target;
+		var isMenuScroll = target && Array.from(activeSorts).some(function (instance) {
+			return instance.opened && instance.menu && (target === instance.menu || instance.menu.contains(target));
+		});
+		if (isMenuScroll) {
+			return;
+		}
+		if (null !== sortPositionFrame) {
+			return;
+		}
+		sortPositionFrame = window.requestAnimationFrame(updateOpenSortMenus);
+	}
+
 	function handlePagination(event) {
 		pruneInstances();
 		activeInstances.forEach(function (instance) {
@@ -280,6 +317,9 @@
 			instance.onPagination(event);
 		});
 		activePriceRanges.forEach(function (instance) {
+			instance.onPagination(event);
+		});
+		activeSorts.forEach(function (instance) {
 			instance.onPagination(event);
 		});
 	}
@@ -305,6 +345,7 @@
 		window.addEventListener('resize', updateResponsiveInstances);
 		window.addEventListener('scroll', requestPopupStickyUpdate, { passive: true });
 		window.addEventListener('scroll', holdLockedPagePosition, { passive: true });
+		document.addEventListener('scroll', requestOpenSortPositionUpdate, { passive: true, capture: true });
 		document.addEventListener('wheel', preventLockedPageScroll, { passive: false, capture: true });
 		document.addEventListener('touchmove', preventLockedPageScroll, { passive: false, capture: true });
 		document.addEventListener('keydown', preventLockedPageKeys, true);
@@ -388,6 +429,14 @@
 		});
 	}
 
+	function forEachMatchingSort(config, callback) {
+		activeSorts.forEach(function (instance) {
+			if (instance.root && instance.root.isConnected && targetKey(instance.config) === targetKey(config)) {
+				callback(instance);
+			}
+		});
+	}
+
 	function forEachMatchingEmptyWidget(config, callback) {
 		activeInstances.forEach(function (instance) {
 			if (instance.root && instance.root.isConnected && targetKey(instance.config) === targetKey(config)) {
@@ -396,6 +445,7 @@
 		});
 		forEachMatchingFilter(config, callback);
 		forEachMatchingPriceRange(config, callback);
+		forEachMatchingSort(config, callback);
 	}
 
 	function clearEmptyMessages(config) {
@@ -476,6 +526,39 @@
 			maximum = minimum;
 		}
 		return { active: true, min: minimum, max: maximum };
+	}
+
+	function sortSyncKey(instance) {
+		if (!instance) {
+			return '';
+		}
+		return JSON.stringify({
+			target: targetKey(instance.config || {}),
+			queryId: String((instance.config || {}).queryId || ''),
+			values: Array.isArray((instance.config || {}).values) ? instance.config.values : []
+		});
+	}
+
+	function syncEquivalentSorts(source) {
+		var key = sortSyncKey(source);
+		if (!key) {
+			return;
+		}
+		activeSorts.forEach(function (instance) {
+			if (instance !== source && instance.root && instance.root.isConnected && sortSyncKey(instance) === key) {
+				instance.setValue(source.getValue(), false);
+			}
+		});
+	}
+
+	function getActiveSortState(config) {
+		var value = 'default';
+		forEachMatchingSort(config, function (instance) {
+			if ('default' === value && instance.getValue() !== 'default') {
+				value = instance.getValue();
+			}
+		});
+		return { active: value !== 'default', value: value };
 	}
 
 	function filterSyncKey(filter) {
@@ -825,6 +908,9 @@
 		forEachMatchingPriceRange(this.config, function (priceRange) {
 			priceRange.setExternalLoading(false);
 		});
+		forEachMatchingSort(this.config, function (sort) {
+			sort.setExternalLoading(false);
+		});
 		if (loading && filterOwner) {
 			filterOwner.setExternalLoading(true);
 		}
@@ -891,7 +977,8 @@
 		var minChars = Number(this.config.minChars) || 0;
 		var filterStates = getActiveFilterStates(this.config);
 		var priceState = getActivePriceState(this.config);
-		var hasFilter = filterStates.length > 0 || priceState.active;
+		var sortState = getActiveSortState(this.config);
+		var hasFilter = filterStates.length > 0 || priceState.active || sortState.active;
 		this.query = query;
 		this.setSearchComplete(false);
 		clearEmptyMessages(this.config);
@@ -938,7 +1025,7 @@
 		}
 
 		var serializedFilters = JSON.stringify(filterStates);
-		var cacheKey = [query, serializedFilters, priceState.min, priceState.max, page].join('::');
+		var cacheKey = [query, serializedFilters, priceState.min, priceState.max, sortState.value, page].join('::');
 		if (this.cache.has(cacheKey)) {
 			this.replaceTarget(this.cache.get(cacheKey));
 			updateEmptyMessageOwner(this.config, emptyOwner, this.isEmptyResult());
@@ -949,6 +1036,9 @@
 			});
 			forEachMatchingPriceRange(this.config, function (priceRange) {
 				priceRange.setStatus((priceRange.config.messages || {}).updated || localized('priceUpdated', 'Price results updated.'));
+			});
+			forEachMatchingSort(this.config, function (sort) {
+				sort.setStatus((sort.config.messages || {}).updated || localized('sortUpdated', 'Sort order updated.'));
 			});
 			return;
 		}
@@ -984,6 +1074,9 @@
 				forEachMatchingPriceRange(self.config, function (priceRange) {
 					priceRange.setStatus((priceRange.config.messages || {}).updated || localized('priceUpdated', 'Price results updated.'));
 				});
+				forEachMatchingSort(self.config, function (sort) {
+					sort.setStatus((sort.config.messages || {}).updated || localized('sortUpdated', 'Sort order updated.'));
+				});
 			})
 			.catch(function (error) {
 				if (error.name === 'AbortError' || currentRequest !== self.requestId) {
@@ -998,6 +1091,9 @@
 				forEachMatchingPriceRange(self.config, function (priceRange) {
 					priceRange.setStatus(error.message || (priceRange.config.messages || {}).error || localized('priceFailed', 'Price filtering failed.'));
 				});
+				forEachMatchingSort(self.config, function (sort) {
+					sort.setStatus(error.message || (sort.config.messages || {}).error || localized('sortFailed', 'Sorting failed.'));
+				});
 			})
 			.finally(function () {
 				if (currentRequest === self.requestId) {
@@ -1009,7 +1105,8 @@
 	Search.prototype.onPagination = function (event) {
 		var filterStates = getActiveFilterStates(this.config);
 		var priceState = getActivePriceState(this.config);
-		if ((!this.query && !filterStates.length && !priceState.active) || !this.target) {
+		var sortState = getActiveSortState(this.config);
+		if ((!this.query && !filterStates.length && !priceState.active && !sortState.active) || !this.target) {
 			return;
 		}
 
@@ -1438,6 +1535,7 @@
 		var self = this;
 		var filterStates = getActiveFilterStates(this.config);
 		var priceState = getActivePriceState(this.config);
+		var sortState = getActiveSortState(this.config);
 		var serializedFilters = JSON.stringify(filterStates);
 		var search = findSearchInstance(this.config);
 		clearEmptyMessages(this.config);
@@ -1456,7 +1554,7 @@
 			return;
 		}
 
-		if (!filterStates.length && !priceState.active) {
+		if (!filterStates.length && !priceState.active && !sortState.active) {
 			if (this.controller) {
 				this.controller.abort();
 			}
@@ -1473,7 +1571,7 @@
 			return;
 		}
 
-		var cacheKey = [serializedFilters, priceState.min, priceState.max, page || 1].join('::');
+		var cacheKey = [serializedFilters, priceState.min, priceState.max, sortState.value, page || 1].join('::');
 		if (this.cache.has(cacheKey)) {
 			this.replaceTarget(this.cache.get(cacheKey));
 			updateEmptyMessageOwner(this.config, this, isGridEmpty(this.target));
@@ -1830,6 +1928,7 @@
 		var self = this;
 		var filterStates = getActiveFilterStates(this.config);
 		var priceState = getActivePriceState(this.config);
+		var sortState = getActiveSortState(this.config);
 		var search = findSearchInstance(this.config);
 		clearEmptyMessages(this.config);
 		if (search) {
@@ -1844,7 +1943,7 @@
 			this.setStatus((this.config.messages || {}).missing || localized('missingProductGrid', 'Product Loop Grid was not found.'));
 			return;
 		}
-		if (!priceState.active && !filterStates.length) {
+		if (!priceState.active && !filterStates.length && !sortState.active) {
 			if (this.controller) { this.controller.abort(); }
 			this.requestId += 1;
 			this.setLoading(false);
@@ -1858,7 +1957,7 @@
 			this.setStatus((this.config.messages || {}).missing || localized('missingProductGrid', 'Product Loop Grid was not found.'));
 			return;
 		}
-		var cacheKey = [JSON.stringify(filterStates), priceState.min, priceState.max, page || 1].join('::');
+		var cacheKey = [JSON.stringify(filterStates), priceState.min, priceState.max, sortState.value, page || 1].join('::');
 		if (this.cache.has(cacheKey)) {
 			this.replaceTarget(this.cache.get(cacheKey));
 			updateEmptyMessageOwner(this.config, this, isGridEmpty(this.target));
@@ -1914,6 +2013,435 @@
 		this.target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 	};
 
+	function Sort(root) {
+		this.root = root;
+		this.config = parseConfig(root);
+		this.trigger = root.querySelector('.ilgs-sort__trigger');
+		this.value = root.querySelector('[data-ilgs-sort-value]');
+		this.menu = root.querySelector('.ilgs-sort__menu');
+		this.options = Array.prototype.slice.call(root.querySelectorAll('[data-ilgs-sort-option]'));
+		this.label = root.querySelector('[data-ilgs-sort-label]');
+		this.status = root.querySelector('.ilgs-sort__status');
+		this.empty = root.querySelector('.ilgs-sort__empty');
+		this.currentValue = 'default';
+		this.opened = false;
+		this.usesTopLayer = false;
+		this.target = null;
+		this.initialHtml = '';
+		this.controller = null;
+		this.requestId = 0;
+		this.cache = new Map();
+		this.init();
+	}
+
+	Sort.prototype.init = function () {
+		var self = this;
+		activeSorts.add(this);
+		ensureGlobalListeners();
+		this.updateResponsiveLabel();
+		if (!this.trigger || !this.menu || !this.options.length) {
+			return;
+		}
+		if (typeof this.menu.showPopover === 'function' && typeof this.menu.hidePopover === 'function') {
+			this.menu.setAttribute('popover', 'manual');
+			this.menu.classList.add('ilgs-sort__menu--top-layer');
+			this.usesTopLayer = true;
+		}
+		this.trigger.addEventListener('click', function () {
+			self.toggle();
+		});
+		this.trigger.addEventListener('keydown', function (event) {
+			self.onTriggerKeydown(event);
+		});
+		this.menu.addEventListener('keydown', function (event) {
+			self.onMenuKeydown(event);
+		});
+		this.options.forEach(function (option) {
+			option.addEventListener('click', function () {
+				self.choose(option.getAttribute('data-ilgs-sort-option') || 'default');
+			});
+		});
+		document.addEventListener('pointerdown', function (event) {
+			if (self.opened && !self.root.contains(event.target)) {
+				self.close(false);
+			}
+		});
+		this.setValue('default', false);
+		var editorMode = isElementorEditMode();
+		if (!editorMode) {
+			this.target = findTarget(this.config.targetSelector || '#instant-loop-grid');
+			if (this.target) {
+				this.initialHtml = this.target.outerHTML;
+			}
+		}
+		if (!editorMode && this.config.updateUrl && this.config.urlParam) {
+			var initial = new URL(window.location.href).searchParams.get(this.config.urlParam) || 'default';
+			if (this.isAllowed(initial) && initial !== 'default') {
+				this.setValue(initial, false);
+				syncEquivalentSorts(this);
+				this.apply(1);
+			}
+		}
+	};
+
+	Sort.prototype.open = function (focusSelected) {
+		if (this.opened || !this.menu) {
+			return;
+		}
+		this.opened = true;
+		this.root.classList.add('is-open');
+		this.menu.hidden = false;
+		if (this.usesTopLayer) {
+			try {
+				this.menu.showPopover();
+			} catch (error) {
+				this.usesTopLayer = false;
+				this.menu.removeAttribute('popover');
+				this.menu.classList.remove('ilgs-sort__menu--top-layer');
+			}
+		}
+		this.trigger.setAttribute('aria-expanded', 'true');
+		this.positionMenu();
+		if (focusSelected) {
+			var selected = this.options.find(function (option) { return option.classList.contains('is-selected'); }) || this.options[0];
+			if (selected) { selected.focus(); }
+		}
+	};
+
+	Sort.prototype.positionMenu = function () {
+		if (!this.menu || this.menu.hidden || !this.trigger) {
+			return;
+		}
+		this.root.classList.remove('is-open-up');
+		this.menu.style.removeProperty('--ilgs-sort-menu-max-height');
+		var rect = this.trigger.getBoundingClientRect();
+		var viewportGap = 12;
+		var offset = Math.max(0, parseFloat(window.getComputedStyle(this.root).getPropertyValue('--ilgs-sort-dropdown-offset')) || 0);
+		var topLayer = this.usesTopLayer && this.menu.matches(':popover-open');
+		var boundaryTop = viewportGap;
+		var boundaryBottom = window.innerHeight - viewportGap;
+		var ancestor = this.root.parentElement;
+
+		/* Modern browsers render the menu in the top layer, so popup overflow no
+		 * longer clips it. The clipping-ancestor calculation remains as a safe
+		 * fallback for older browsers without the Popover API. */
+		if (!topLayer) {
+			while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+				var ancestorStyle = window.getComputedStyle(ancestor);
+				var overflowY = ancestorStyle.overflowY || ancestorStyle.overflow;
+				if (/^(auto|scroll|hidden|clip)$/.test(overflowY)) {
+					var ancestorRect = ancestor.getBoundingClientRect();
+					boundaryTop = Math.max(boundaryTop, ancestorRect.top);
+					boundaryBottom = Math.min(boundaryBottom, ancestorRect.bottom);
+				}
+				ancestor = ancestor.parentElement;
+			}
+		}
+
+		var availableBelow = Math.max(0, boundaryBottom - rect.bottom - offset);
+		var availableAbove = Math.max(0, rect.top - boundaryTop - offset);
+		var naturalHeight = this.menu.scrollHeight;
+		var openUp = naturalHeight > availableBelow && (naturalHeight <= availableAbove || availableAbove > availableBelow);
+		var available = openUp ? availableAbove : availableBelow;
+		this.root.classList.toggle('is-open-up', openUp);
+		if (naturalHeight > available) {
+			this.menu.style.setProperty('--ilgs-sort-menu-max-height', Math.max(0, Math.floor(available)) + 'px');
+		}
+
+		if (topLayer) {
+			var width = Math.min(rect.width, Math.max(0, window.innerWidth - (viewportGap * 2)));
+			var left = Math.max(viewportGap, Math.min(rect.left, window.innerWidth - viewportGap - width));
+			this.menu.style.setProperty('--ilgs-sort-menu-left', left + 'px');
+			this.menu.style.setProperty('--ilgs-sort-menu-width', width + 'px');
+			this.menu.style.setProperty('--ilgs-sort-menu-top', (rect.bottom + offset) + 'px');
+			this.menu.style.setProperty('--ilgs-sort-menu-bottom', (window.innerHeight - rect.top + offset) + 'px');
+		}
+	};
+
+	Sort.prototype.close = function (returnFocus) {
+		if (!this.opened || !this.menu) {
+			return;
+		}
+		this.opened = false;
+		this.root.classList.remove('is-open');
+		this.root.classList.remove('is-open-up');
+		if (this.usesTopLayer && this.menu.matches(':popover-open')) {
+			this.menu.hidePopover();
+		}
+		this.menu.hidden = true;
+		this.trigger.setAttribute('aria-expanded', 'false');
+		if (returnFocus) {
+			this.trigger.focus();
+		}
+	};
+
+	Sort.prototype.toggle = function () {
+		if (this.opened) {
+			this.close(false);
+		} else {
+			this.open(false);
+		}
+	};
+
+	Sort.prototype.choose = function (value) {
+		this.setValue(value, false);
+		this.close(true);
+		if (isElementorEditMode()) {
+			return;
+		}
+		syncEquivalentSorts(this);
+		this.updateUrl();
+		this.apply(1);
+	};
+
+	Sort.prototype.focusRelativeOption = function (direction) {
+		var current = this.options.indexOf(document.activeElement);
+		if (current < 0) {
+			current = this.options.findIndex(function (option) { return option.classList.contains('is-selected'); });
+		}
+		var next = Math.max(0, Math.min(this.options.length - 1, current + direction));
+		if (this.options[next]) { this.options[next].focus(); }
+	};
+
+	Sort.prototype.onTriggerKeydown = function (event) {
+		if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+			event.preventDefault();
+			this.open(true);
+		} else if (event.key === 'Escape') {
+			this.close(false);
+		}
+	};
+
+	Sort.prototype.onMenuKeydown = function (event) {
+		if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+			event.preventDefault();
+			this.focusRelativeOption(event.key === 'ArrowDown' ? 1 : -1);
+		} else if (event.key === 'Home' || event.key === 'End') {
+			event.preventDefault();
+			var option = event.key === 'Home' ? this.options[0] : this.options[this.options.length - 1];
+			if (option) { option.focus(); }
+		} else if (event.key === 'Escape') {
+			event.preventDefault();
+			this.close(true);
+		} else if (event.key === 'Tab') {
+			this.close(false);
+		}
+	};
+
+	Sort.prototype.isAllowed = function (value) {
+		return Array.isArray(this.config.values) && this.config.values.indexOf(String(value)) !== -1;
+	};
+
+	Sort.prototype.getValue = function () {
+		var value = String(this.currentValue || 'default');
+		return this.isAllowed(value) ? value : 'default';
+	};
+
+	Sort.prototype.setValue = function (value, apply) {
+		value = this.isAllowed(value) ? String(value) : 'default';
+		this.currentValue = value;
+		var selectedOption = null;
+		this.options.forEach(function (option) {
+			var selected = String(option.getAttribute('data-ilgs-sort-option') || '') === value;
+			option.classList.toggle('is-selected', selected);
+			option.setAttribute('aria-selected', selected ? 'true' : 'false');
+			if (selected) { selectedOption = option; }
+		});
+		if (this.value && selectedOption) {
+			var text = selectedOption.querySelector('.ilgs-sort__option-text');
+			this.value.textContent = text ? text.textContent : selectedOption.textContent;
+		}
+		if (apply) {
+			this.updateUrl();
+			this.apply(1);
+		}
+	};
+
+	Sort.prototype.updateResponsiveLabel = function () {
+		if (!this.label) {
+			return;
+		}
+		var labels = this.config.labels || {};
+		var desktop = String(labels.desktop || this.label.textContent || localized('sortBy', 'Sort by'));
+		var tablet = String(labels.tablet || desktop);
+		var mobile = String(labels.mobile || tablet);
+		var device = window.innerWidth <= 767 ? 'mobile' : (window.innerWidth <= 1024 ? 'tablet' : 'desktop');
+		var responsiveLabel = device === 'mobile' ? mobile : (device === 'tablet' ? tablet : desktop);
+		this.label.textContent = responsiveLabel;
+		if (this.trigger) {
+			this.trigger.setAttribute('aria-label', responsiveLabel);
+		}
+		if (this.empty) {
+			var empty = this.config.emptyMessages || {};
+			var emptyDesktop = String(empty.desktop || this.empty.textContent || localized('nothingFound', 'Nothing found.'));
+			var emptyTablet = String(empty.tablet || emptyDesktop);
+			var emptyMobile = String(empty.mobile || emptyTablet);
+			this.empty.textContent = device === 'mobile' ? emptyMobile : (device === 'tablet' ? emptyTablet : emptyDesktop);
+		}
+		if (this.opened) {
+			this.positionMenu();
+		}
+	};
+
+	Sort.prototype.setStatus = function (message) {
+		if (this.status) {
+			this.status.textContent = message || '';
+		}
+	};
+
+	Sort.prototype.setEmpty = function (show) {
+		if (this.empty) {
+			this.empty.hidden = !show;
+		}
+	};
+
+	Sort.prototype.setExternalLoading = function (loading) {
+		this.root.classList.toggle('is-loading', loading);
+		if (this.trigger) {
+			this.trigger.setAttribute('aria-busy', loading ? 'true' : 'false');
+		}
+		if (loading) {
+			this.setStatus((this.config.messages || {}).loading || localized('sorting', 'Sorting…'));
+		}
+	};
+
+	Sort.prototype.setLoading = function (loading) {
+		this.setExternalLoading(loading);
+		if (this.target) {
+			this.target.classList.toggle('ilgs-target-loading', loading);
+		}
+	};
+
+	Sort.prototype.updateUrl = function () {
+		if (!this.config.updateUrl || !window.history || !window.history.replaceState) {
+			return;
+		}
+		var url = new URL(window.location.href);
+		var value = this.getValue();
+		if (value !== 'default') {
+			url.searchParams.set(this.config.urlParam || 'loop_sort', value);
+		} else {
+			url.searchParams.delete(this.config.urlParam || 'loop_sort');
+		}
+		window.history.replaceState({}, '', url.toString());
+	};
+
+	Sort.prototype.restore = function () {
+		if (!this.target || !this.initialHtml) {
+			return false;
+		}
+		var template = document.createElement('template');
+		template.innerHTML = this.initialHtml.trim();
+		var replacement = template.content.firstElementChild;
+		if (!replacement) {
+			return false;
+		}
+		this.target.replaceWith(replacement);
+		this.target = replacement;
+		clearEmptyMessages(this.config);
+		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
+		return true;
+	};
+
+	Sort.prototype.replaceTarget = function (html) {
+		var template = document.createElement('template');
+		template.innerHTML = String(html || '').trim();
+		var replacement = template.content.firstElementChild;
+		if (!replacement || !this.target) {
+			throw new Error(localized('invalidResponse', 'Invalid Loop Grid response.'));
+		}
+		this.target.replaceWith(replacement);
+		this.target = replacement;
+		reinitializeElementor(replacement);
+		notifyGridUpdated(this.config);
+	};
+
+	Sort.prototype.apply = function (page) {
+		var self = this;
+		var filterStates = getActiveFilterStates(this.config);
+		var priceState = getActivePriceState(this.config);
+		var sortState = getActiveSortState(this.config);
+		var search = findSearchInstance(this.config);
+		clearEmptyMessages(this.config);
+		if (search) {
+			search.search(search.input.value, page || 1, true, { filterOwner: this });
+			return;
+		}
+		if (!this.target || !this.target.isConnected) {
+			this.target = findTarget(this.config.targetSelector || '#instant-loop-grid');
+		}
+		if (!this.target) {
+			this.setStatus((this.config.messages || {}).missing || localized('missingGrid', 'Loop Grid was not found.'));
+			return;
+		}
+		if (!sortState.active && !filterStates.length && !priceState.active) {
+			if (this.controller) { this.controller.abort(); }
+			this.requestId += 1;
+			this.setLoading(false);
+			this.restore();
+			this.setStatus('');
+			return;
+		}
+		var elementId = this.target.getAttribute('data-id');
+		if (!elementId) {
+			this.setStatus((this.config.messages || {}).missing || localized('missingGrid', 'Loop Grid was not found.'));
+			return;
+		}
+		var cacheKey = [JSON.stringify(filterStates), priceState.min, priceState.max, sortState.value, page || 1].join('::');
+		if (this.cache.has(cacheKey)) {
+			this.replaceTarget(this.cache.get(cacheKey));
+			updateEmptyMessageOwner(this.config, this, isGridEmpty(this.target));
+			this.setStatus((this.config.messages || {}).updated || localized('sortUpdated', 'Sort order updated.'));
+			return;
+		}
+		if (this.controller) { this.controller.abort(); }
+		this.controller = new AbortController();
+		var currentRequest = ++this.requestId;
+		var payload = gridPayload(this.config, elementId, '', filterStates, page || 1);
+		this.setLoading(true);
+		this.setStatus((this.config.messages || {}).loading || localized('sorting', 'Sorting…'));
+		fetchGrid(payload, this.controller.signal)
+			.then(function (data) {
+				if (currentRequest !== self.requestId) { return; }
+				self.cache.set(cacheKey, data.html);
+				self.replaceTarget(data.html);
+				updateEmptyMessageOwner(self.config, self, isGridEmpty(self.target));
+				self.setStatus((self.config.messages || {}).updated || localized('sortUpdated', 'Sort order updated.'));
+			})
+			.catch(function (error) {
+				if (error.name === 'AbortError' || currentRequest !== self.requestId) { return; }
+				clearEmptyMessages(self.config);
+				self.setStatus(error.message || (self.config.messages || {}).error || localized('sortFailed', 'Sorting failed.'));
+			})
+			.finally(function () {
+				if (currentRequest === self.requestId) { self.setLoading(false); }
+			});
+	};
+
+	Sort.prototype.reset = function () {
+		if (this.controller) { this.controller.abort(); this.controller = null; }
+		this.requestId += 1;
+		this.setValue('default', false);
+		this.updateUrl();
+		this.setLoading(false);
+		this.setStatus('');
+		this.setEmpty(false);
+	};
+
+	Sort.prototype.onPagination = function (event) {
+		if (findSearchInstance(this.config) || getActiveFilterStates(this.config).length || getActivePriceState(this.config).active || !getActiveSortState(this.config).active || !this.target) {
+			return;
+		}
+		var link = event.target.closest('.elementor-pagination a, a.page-numbers');
+		if (!link || !this.target.contains(link)) {
+			return;
+		}
+		event.preventDefault();
+		this.apply(extractPage(link));
+		this.target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+	};
+
 	function clearFilterSelection(filter) {
 		if (filter.controller) {
 			filter.controller.abort();
@@ -1936,6 +2464,7 @@
 		var searches = [];
 		var filters = [];
 		var priceRanges = [];
+		var sorts = [];
 
 		activeInstances.forEach(function (search) {
 			if (search.root && search.root.isConnected && targetKey(search.config) === targetKey(config)) {
@@ -1952,9 +2481,15 @@
 				priceRanges.push(priceRange);
 			}
 		});
+		activeSorts.forEach(function (sort) {
+			if (sort.root && sort.root.isConnected && targetKey(sort.config) === targetKey(config)) {
+				sorts.push(sort);
+			}
+		});
 
 		filters.forEach(clearFilterSelection);
 		priceRanges.forEach(function (priceRange) { priceRange.reset(); });
+		sorts.forEach(function (sort) { sort.reset(); });
 		searches.forEach(function (search) {
 			search.cancelPending();
 			search.input.value = '';
@@ -1979,11 +2514,18 @@
 		if (!restored && owner && typeof owner.restore === 'function') {
 			restored = owner.restore();
 		}
+		if (!restored) {
+			sorts.some(function (sort) {
+				restored = sort.restore();
+				return restored;
+			});
+		}
 
 		var target = findTarget(config.targetSelector || '#instant-loop-grid');
 		searches.forEach(function (search) { search.target = target; });
 		filters.forEach(function (filter) { filter.target = target; });
 		priceRanges.forEach(function (priceRange) { priceRange.target = target; });
+		sorts.forEach(function (sort) { sort.target = target; });
 		activeClearButtons.forEach(function (clearButton) {
 			if (targetKey(clearButton.config) === targetKey(config)) {
 				clearButton.target = target;
@@ -2638,6 +3180,11 @@
 		}
 
 		this.closing = true;
+		activeSorts.forEach(function (sort) {
+			if (sort.opened && this.panel.contains(sort.root)) {
+				sort.close(false);
+			}
+		}, this);
 		this.restoreFocusAfterClose = restoreFocus !== false;
 		this.root.classList.remove('is-open');
 		this.root.classList.add('is-closing');
@@ -2748,6 +3295,11 @@
 				priceWidgets.set(root, new PriceRange(root));
 			}
 		});
+		(scope || document).querySelectorAll('[data-ilgs-sort]').forEach(function (root) {
+			if (!sortWidgets.has(root)) {
+				sortWidgets.set(root, new Sort(root));
+			}
+		});
 		(scope || document).querySelectorAll('[data-ilgs-popup]').forEach(function (root) {
 			if (!popupWidgets.has(root)) {
 				popupWidgets.set(root, new Popup(root));
@@ -2780,6 +3332,9 @@
 		window.elementorFrontend.hooks.addAction('frontend/element_ready/instant-loop-grid-price.default', function ($scope) {
 			boot($scope[0]);
 		});
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/instant-loop-grid-sort.default', function ($scope) {
+			boot($scope[0]);
+		});
 		window.elementorFrontend.hooks.addAction('frontend/element_ready/instant-loop-grid-popup.default', function ($scope) {
 			boot($scope[0]);
 		});
@@ -2791,7 +3346,8 @@
 		extractPage: extractPage,
 		findTarget: findTarget,
 		getActiveFilterStates: getActiveFilterStates,
-		getActivePriceState: getActivePriceState
+		getActivePriceState: getActivePriceState,
+		getActiveSortState: getActiveSortState
 	};
 })();
 

@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Loop Grid Filter Suite for Elementor 1.24.0\n"
+"Project-Id-Version: Filter Loop Grid for Elementor 1.25.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/instant-loop-grid-search/\n"
 "POT-Creation-Date: 2026-10-30 00:00+0500\n"
 "PO-Revision-Date: 2026-10-30 00:00+0500\n"
@@ -23,11 +23,11 @@ msgstr "Текст «Все»"
 msgid "A short delay keeps live dragging smooth and avoids unnecessary requests."
 msgstr "Небольшая задержка сохраняет плавность и уменьшает число запросов."
 
-#: includes/class-elementor-clear-widget.php:209 includes/class-elementor-counter-widget.php:208 includes/class-elementor-filter-widget.php:947 includes/class-elementor-popup-widget.php:463 includes/class-elementor-price-widget.php:373 includes/class-elementor-widget.php:722
+#: includes/class-elementor-clear-widget.php:209 includes/class-elementor-counter-widget.php:208 includes/class-elementor-filter-widget.php:947 includes/class-elementor-popup-widget.php:463 includes/class-elementor-price-widget.php:373 includes/class-elementor-sort-widget.php:236 includes/class-elementor-widget.php:722
 msgid "About"
 msgstr "О плагине"
 
-#: includes/class-plugin.php:576
+#: includes/class-plugin.php:595
 msgid "About the plugin"
 msgstr "О плагине"
 
@@ -43,7 +43,7 @@ msgstr "Активно"
 msgid "Add Popup Section"
 msgstr "Добавить секцию"
 
-#: includes/class-plugin.php:553
+#: includes/class-plugin.php:566
 msgid "Adds a customizable WooCommerce minimum and maximum price slider while keeping WooCommerce optional for the rest of the plugin."
 msgstr "Добавляет настраиваемый диапазон цен WooCommerce. Для остальных виджетов WooCommerce не обязателен."
 
@@ -51,15 +51,15 @@ msgstr "Добавляет настраиваемый диапазон цен Wo
 msgid "After value"
 msgstr "После значения"
 
-#: includes/class-plugin.php:615
+#: includes/class-plugin.php:635
 msgid "AJAX Search Guide"
 msgstr "Руководство по AJAX-поиску"
 
-#: includes/class-elementor-clear-widget.php:148 includes/class-elementor-counter-widget.php:113 includes/class-elementor-filter-widget.php:433 includes/class-elementor-filter-widget.php:864 includes/class-elementor-price-widget.php:359 includes/class-elementor-widget.php:704
+#: includes/class-elementor-clear-widget.php:148 includes/class-elementor-counter-widget.php:113 includes/class-elementor-filter-widget.php:433 includes/class-elementor-filter-widget.php:864 includes/class-elementor-price-widget.php:359 includes/class-elementor-sort-widget.php:159 includes/class-elementor-widget.php:704
 msgid "Alignment"
 msgstr "Выравнивание"
 
-#: includes/class-elementor-filter-widget.php:215 includes/class-elementor-filter-widget.php:216 includes/class-plugin.php:1518 includes/class-plugin.php:600 includes/class-plugin.php:696 includes/class-plugin.php:758
+#: includes/class-elementor-filter-widget.php:215 includes/class-elementor-filter-widget.php:216 includes/class-plugin.php:1643 includes/class-plugin.php:619 includes/class-plugin.php:716 includes/class-plugin.php:778
 msgid "All"
 msgstr "Все"
 
@@ -67,7 +67,7 @@ msgstr "Все"
 msgid "All descendants"
 msgstr "Все уровни"
 
-#: includes/class-plugin.php:1528
+#: includes/class-plugin.php:1656
 msgid "All filters cleared."
 msgstr "Все фильтры сброшены."
 
@@ -75,13 +75,25 @@ msgstr "Все фильтры сброшены."
 msgid "All taxonomy terms"
 msgstr "Все термины"
 
-#: includes/class-elementor-filter-widget.php:571 includes/class-elementor-popup-widget.php:383 includes/class-elementor-widget.php:520
+#: includes/class-elementor-sort-widget.php:199
+msgid "Animation"
+msgstr "Анимация"
+
+#: includes/class-elementor-filter-widget.php:571 includes/class-elementor-popup-widget.php:383 includes/class-elementor-sort-widget.php:200 includes/class-elementor-widget.php:520
 msgid "Animation duration (s)"
 msgstr "Длительность (с)"
 
-#: includes/class-elementor-popup-widget.php:397
+#: includes/class-elementor-popup-widget.php:397 includes/class-elementor-sort-widget.php:201
 msgid "Animation easing"
 msgstr "Плавность анимации"
+
+#: includes/class-elementor-sort-widget.php:173
+msgid "Arrow padding"
+msgstr "Отступы стрелки"
+
+#: includes/class-elementor-sort-widget.php:172
+msgid "Arrow size"
+msgstr "Размер стрелки"
 
 #: includes/class-elementor-price-widget.php:71
 msgid "Automatic catalog range"
@@ -91,7 +103,7 @@ msgstr "Диапазон каталога"
 msgid "Automatic mode reads the minimum and maximum product prices from the WooCommerce lookup table."
 msgstr "Автоматически берёт минимальную и максимальную цену из WooCommerce."
 
-#: includes/class-elementor-clear-widget.php:198 includes/class-elementor-counter-widget.php:185 includes/class-elementor-counter-widget.php:197 includes/class-elementor-filter-widget.php:535 includes/class-elementor-filter-widget.php:686 includes/class-elementor-filter-widget.php:843 includes/class-elementor-filter-widget.php:936 includes/class-elementor-popup-widget.php:506 includes/class-elementor-popup-widget.php:536 includes/class-elementor-price-widget.php:323 includes/class-elementor-widget.php:344 includes/class-elementor-widget.php:430 includes/class-elementor-widget.php:487
+#: includes/class-elementor-clear-widget.php:198 includes/class-elementor-counter-widget.php:185 includes/class-elementor-counter-widget.php:197 includes/class-elementor-filter-widget.php:535 includes/class-elementor-filter-widget.php:686 includes/class-elementor-filter-widget.php:843 includes/class-elementor-filter-widget.php:936 includes/class-elementor-popup-widget.php:506 includes/class-elementor-popup-widget.php:536 includes/class-elementor-price-widget.php:323 includes/class-elementor-sort-widget.php:189 includes/class-elementor-sort-widget.php:203 includes/class-elementor-sort-widget.php:229 includes/class-elementor-widget.php:344 includes/class-elementor-widget.php:430 includes/class-elementor-widget.php:487
 msgid "Background"
 msgstr "Фон"
 
@@ -99,23 +111,27 @@ msgstr "Фон"
 msgid "Before value"
 msgstr "Перед значением"
 
-#: includes/class-elementor-popup-widget.php:363
+#: includes/class-elementor-sort-widget.php:57
+msgid "Best selling (WooCommerce)"
+msgstr "Сначала популярные (WooCommerce)"
+
+#: includes/class-elementor-popup-widget.php:363 includes/class-elementor-sort-widget.php:199
 msgid "Blur Fade"
 msgstr "Размытие"
 
-#: includes/class-elementor-clear-widget.php:199 includes/class-elementor-counter-widget.php:186 includes/class-elementor-counter-widget.php:198 includes/class-elementor-filter-widget.php:545 includes/class-elementor-filter-widget.php:724 includes/class-elementor-filter-widget.php:844 includes/class-elementor-filter-widget.php:937 includes/class-elementor-popup-widget.php:507 includes/class-elementor-price-widget.php:324 includes/class-elementor-widget.php:382 includes/class-elementor-widget.php:440 includes/class-elementor-widget.php:497
+#: includes/class-elementor-clear-widget.php:199 includes/class-elementor-counter-widget.php:186 includes/class-elementor-counter-widget.php:198 includes/class-elementor-filter-widget.php:545 includes/class-elementor-filter-widget.php:724 includes/class-elementor-filter-widget.php:844 includes/class-elementor-filter-widget.php:937 includes/class-elementor-popup-widget.php:507 includes/class-elementor-price-widget.php:324 includes/class-elementor-sort-widget.php:190 includes/class-elementor-sort-widget.php:204 includes/class-elementor-widget.php:382 includes/class-elementor-widget.php:440 includes/class-elementor-widget.php:497
 msgid "Border color"
 msgstr "Цвет рамки"
 
-#: includes/class-elementor-clear-widget.php:200 includes/class-elementor-counter-widget.php:187 includes/class-elementor-counter-widget.php:199 includes/class-elementor-filter-widget.php:555 includes/class-elementor-filter-widget.php:734 includes/class-elementor-filter-widget.php:845 includes/class-elementor-filter-widget.php:938 includes/class-elementor-popup-widget.php:508 includes/class-elementor-price-widget.php:296 includes/class-elementor-price-widget.php:314 includes/class-elementor-widget.php:392 includes/class-elementor-widget.php:450 includes/class-elementor-widget.php:507
+#: includes/class-elementor-clear-widget.php:200 includes/class-elementor-counter-widget.php:187 includes/class-elementor-counter-widget.php:199 includes/class-elementor-filter-widget.php:555 includes/class-elementor-filter-widget.php:734 includes/class-elementor-filter-widget.php:845 includes/class-elementor-filter-widget.php:938 includes/class-elementor-popup-widget.php:508 includes/class-elementor-price-widget.php:296 includes/class-elementor-price-widget.php:314 includes/class-elementor-sort-widget.php:191 includes/class-elementor-sort-widget.php:206 includes/class-elementor-sort-widget.php:230 includes/class-elementor-widget.php:392 includes/class-elementor-widget.php:450 includes/class-elementor-widget.php:507
 msgid "Border radius"
 msgstr "Скругление"
 
-#: includes/class-elementor-clear-widget.php:174 includes/class-elementor-counter-widget.php:151 includes/class-elementor-filter-widget.php:485 includes/class-elementor-filter-widget.php:696 includes/class-elementor-filter-widget.php:807 includes/class-elementor-filter-widget.php:915 includes/class-elementor-widget.php:354
+#: includes/class-elementor-clear-widget.php:174 includes/class-elementor-counter-widget.php:151 includes/class-elementor-filter-widget.php:485 includes/class-elementor-filter-widget.php:696 includes/class-elementor-filter-widget.php:807 includes/class-elementor-filter-widget.php:915 includes/class-elementor-sort-widget.php:175 includes/class-elementor-widget.php:354
 msgid "Border type"
 msgstr "Тип рамки"
 
-#: includes/class-elementor-clear-widget.php:187 includes/class-elementor-counter-widget.php:168 includes/class-elementor-filter-widget.php:502 includes/class-elementor-filter-widget.php:713 includes/class-elementor-filter-widget.php:824 includes/class-elementor-filter-widget.php:916 includes/class-elementor-popup-widget.php:495 includes/class-elementor-price-widget.php:313 includes/class-elementor-widget.php:371
+#: includes/class-elementor-clear-widget.php:187 includes/class-elementor-counter-widget.php:168 includes/class-elementor-filter-widget.php:502 includes/class-elementor-filter-widget.php:713 includes/class-elementor-filter-widget.php:824 includes/class-elementor-filter-widget.php:916 includes/class-elementor-popup-widget.php:495 includes/class-elementor-price-widget.php:313 includes/class-elementor-sort-widget.php:176 includes/class-elementor-sort-widget.php:205 includes/class-elementor-widget.php:371
 msgid "Border width"
 msgstr "Толщина рамки"
 
@@ -151,7 +167,7 @@ msgstr "Размер кнопки"
 msgid "Button text"
 msgstr "Текст кнопки"
 
-#: includes/class-elementor-clear-widget.php:152 includes/class-elementor-counter-widget.php:117 includes/class-elementor-filter-widget.php:437 includes/class-elementor-filter-widget.php:868 includes/class-elementor-popup-widget.php:302 includes/class-elementor-popup-widget.php:318 includes/class-elementor-price-widget.php:363 includes/class-elementor-widget.php:708
+#: includes/class-elementor-clear-widget.php:152 includes/class-elementor-counter-widget.php:117 includes/class-elementor-filter-widget.php:437 includes/class-elementor-filter-widget.php:868 includes/class-elementor-popup-widget.php:302 includes/class-elementor-popup-widget.php:318 includes/class-elementor-price-widget.php:363 includes/class-elementor-sort-widget.php:159 includes/class-elementor-widget.php:708
 msgid "Center"
 msgstr "По центру"
 
@@ -179,7 +195,7 @@ msgstr "Выберите рубрики, метки, категории това
 msgid "Choose icon"
 msgstr "Выбрать иконку"
 
-#: includes/class-elementor-clear-widget.php:238 includes/class-elementor-clear-widget.php:58 includes/class-elementor-clear-widget.php:59 includes/class-plugin.php:1529 includes/class-plugin.php:609
+#: includes/class-elementor-clear-widget.php:238 includes/class-elementor-clear-widget.php:58 includes/class-elementor-clear-widget.php:59 includes/class-plugin.php:1657 includes/class-plugin.php:629
 msgid "Clear filters"
 msgstr "Сбросить фильтры"
 
@@ -191,7 +207,7 @@ msgstr "Сбросить фильтры"
 msgid "Clear Icon"
 msgstr "Иконка очистки"
 
-#: includes/class-plugin.php:960
+#: includes/class-plugin.php:980
 msgid "Clear search"
 msgstr "Очистить поиск"
 
@@ -203,7 +219,7 @@ msgstr "Метка кнопки закрытия"
 msgid "Close button padding"
 msgstr "Отступы кнопки закрытия"
 
-#: includes/class-plugin.php:623
+#: includes/class-plugin.php:643
 msgid "Close demo"
 msgstr "Закрыть демо"
 
@@ -243,7 +259,11 @@ msgstr "Цвет"
 msgid "Column"
 msgstr "Столбец"
 
-#: includes/class-plugin.php:632
+#: includes/class-plugin.php:652
+msgid "Contact by email"
+msgstr "Написать на почту"
+
+#: includes/class-plugin.php:652
 msgid "Contact on Telegram"
 msgstr "Написать в Telegram"
 
@@ -251,11 +271,11 @@ msgstr "Написать в Telegram"
 msgid "Counter"
 msgstr "Счётчик"
 
-#: includes/class-plugin.php:158
+#: includes/class-plugin.php:167
 msgid "Created by"
 msgstr "Автор"
 
-#: includes/class-plugin.php:548
+#: includes/class-plugin.php:561
 msgid "Creates a responsive nested Elementor popup for filters, headings, containers, and any other widgets."
 msgstr "Создаёт адаптивный вложенный попап Elementor для фильтров, заголовков, контейнеров и любых виджетов."
 
@@ -267,7 +287,7 @@ msgstr "Положение валюты"
 msgid "Currency symbol"
 msgstr "Символ валюты"
 
-#: includes/class-elementor-clear-widget.php:182 includes/class-elementor-counter-widget.php:159 includes/class-elementor-filter-widget.php:493 includes/class-elementor-filter-widget.php:704 includes/class-elementor-filter-widget.php:815 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-widget.php:362
+#: includes/class-elementor-clear-widget.php:182 includes/class-elementor-counter-widget.php:159 includes/class-elementor-filter-widget.php:493 includes/class-elementor-filter-widget.php:704 includes/class-elementor-filter-widget.php:815 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-sort-widget.php:175 includes/class-elementor-widget.php:362
 msgid "Dashed"
 msgstr "Штриховая"
 
@@ -275,15 +295,19 @@ msgstr "Штриховая"
 msgid "Decimal places"
 msgstr "Знаков после запятой"
 
+#: includes/class-elementor-sort-widget.php:278 includes/class-elementor-sort-widget.php:45 includes/class-plugin.php:623
+msgid "Default Loop Grid order"
+msgstr "Порядок Loop Grid"
+
 #: includes/class-elementor-widget.php:124
 msgid "Delay (ms)"
 msgstr "Задержка (мс)"
 
-#: includes/class-plugin.php:599
+#: includes/class-plugin.php:618
 msgid "Demo categories"
 msgstr "Категории демо"
 
-#: includes/class-plugin.php:624
+#: includes/class-plugin.php:644
 msgid "Demo filter popup"
 msgstr "Демо попапа фильтров"
 
@@ -296,6 +320,11 @@ msgstr "Найдено Loop Grid: %d. Выберите сетку товаров
 #, php-format
 msgid "Detected on this Elementor document: %d. Select Manual selector only for another document or an advanced setup."
 msgstr "Найдено Loop Grid: %d. Ручной селектор нужен только для другой страницы."
+
+#: includes/class-elementor-sort-widget.php:146
+#, php-format
+msgid "Detected on this Elementor document: %d. Select the Loop Grid to sort."
+msgstr "Найдено Loop Grid: %d. Выберите сетку для сортировки."
 
 #: includes/class-elementor-clear-widget.php:74
 #, php-format
@@ -310,29 +339,53 @@ msgstr "Только первый уровень"
 msgid "Direction"
 msgstr "Направление"
 
-#: includes/class-plugin.php:144
+#: includes/class-plugin.php:153
 msgid "Donate via PayPal"
 msgstr "Поддержать через PayPal"
 
-#: includes/class-elementor-clear-widget.php:181 includes/class-elementor-counter-widget.php:158 includes/class-elementor-filter-widget.php:492 includes/class-elementor-filter-widget.php:703 includes/class-elementor-filter-widget.php:814 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-widget.php:361
+#: includes/class-elementor-clear-widget.php:181 includes/class-elementor-counter-widget.php:158 includes/class-elementor-filter-widget.php:492 includes/class-elementor-filter-widget.php:703 includes/class-elementor-filter-widget.php:814 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-sort-widget.php:175 includes/class-elementor-widget.php:361
 msgid "Dotted"
 msgstr "Точечная"
 
-#: includes/class-elementor-clear-widget.php:180 includes/class-elementor-counter-widget.php:157 includes/class-elementor-filter-widget.php:491 includes/class-elementor-filter-widget.php:702 includes/class-elementor-filter-widget.php:813 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-widget.php:360
+#: includes/class-elementor-clear-widget.php:180 includes/class-elementor-counter-widget.php:157 includes/class-elementor-filter-widget.php:491 includes/class-elementor-filter-widget.php:702 includes/class-elementor-filter-widget.php:813 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-sort-widget.php:175 includes/class-elementor-widget.php:360
 msgid "Double"
 msgstr "Двойная"
 
-#: includes/class-elementor-filter-widget.php:601
+#: includes/class-elementor-filter-widget.php:601 includes/class-elementor-sort-widget.php:197
 msgid "Dropdown"
 msgstr "Выпадающий список"
+
+#: includes/class-elementor-sort-widget.php:198
+msgid "Dropdown offset"
+msgstr "Отступ списка"
+
+#: includes/class-elementor-sort-widget.php:210
+msgid "Dropdown Options"
+msgstr "Пункты списка"
+
+#: includes/class-elementor-sort-widget.php:202
+msgid "Dropdown padding"
+msgstr "Отступы списка"
 
 #: includes/class-elementor-filter-widget.php:881
 msgid "Dropdown Toggle"
 msgstr "Кнопка раскрытия"
 
-#: includes/class-elementor-popup-widget.php:402
+#: includes/class-elementor-popup-widget.php:402 includes/class-elementor-sort-widget.php:201
 msgid "Ease"
 msgstr "Плавно"
+
+#: includes/class-elementor-sort-widget.php:201
+msgid "Ease in"
+msgstr "Плавно в начале"
+
+#: includes/class-elementor-sort-widget.php:201
+msgid "Ease in out"
+msgstr "Плавно в начале и конце"
+
+#: includes/class-elementor-sort-widget.php:201
+msgid "Ease out"
+msgstr "Плавно в конце"
 
 #: includes/class-elementor-price-widget.php:345
 msgid "Edge text color"
@@ -346,15 +399,23 @@ msgstr "Предпросмотр попапа"
 msgid "Elementor document ID"
 msgstr "ID документа Elementor"
 
-#: includes/class-plugin.php:983
+#: includes/class-plugin.php:1003
 msgid "Elementor is not available."
 msgstr "Elementor недоступен."
+
+#: includes/class-elementor-sort-widget.php:169
+msgid "Elements gap"
+msgstr "Расстояние между элементами"
+
+#: includes/class-plugin.php:147 includes/class-plugin.php:171 includes/class-plugin.php:584
+msgid "Email"
+msgstr "Эл. почта"
 
 #: includes/class-elementor-filter-widget.php:854 includes/class-elementor-price-widget.php:352 includes/class-elementor-widget.php:666
 msgid "Empty Message"
 msgstr "Нет результатов"
 
-#: includes/class-elementor-filter-widget.php:289 includes/class-elementor-price-widget.php:215 includes/class-elementor-widget.php:188
+#: includes/class-elementor-filter-widget.php:289 includes/class-elementor-price-widget.php:215 includes/class-elementor-sort-widget.php:155 includes/class-elementor-widget.php:188
 msgid "Empty message text"
 msgstr "Текст без результатов"
 
@@ -362,11 +423,11 @@ msgstr "Текст без результатов"
 msgid "End"
 msgstr "В конце"
 
-#: includes/class-plugin.php:583
+#: includes/class-plugin.php:602
 msgid "Every widget includes responsive controls and is available without payment."
 msgstr "Каждый виджет имеет адаптивные настройки и доступен бесплатно."
 
-#: includes/class-plugin.php:563
+#: includes/class-plugin.php:581
 msgid "Everything is free: no paid plans, locked controls, analytics, or automatic external requests."
 msgstr "Всё бесплатно: без платных тарифов, закрытых настроек, аналитики и автоматических внешних запросов."
 
@@ -374,15 +435,15 @@ msgstr "Всё бесплатно: без платных тарифов, зак�
 msgid "Expand the item in Navigator and drop any Elementor widgets or containers inside it."
 msgstr "Раскройте элемент в Навигаторе и добавьте внутрь любые виджеты или контейнеры."
 
-#: includes/class-elementor-popup-widget.php:356
+#: includes/class-elementor-popup-widget.php:356 includes/class-elementor-sort-widget.php:199
 msgid "Fade"
 msgstr "Появление"
 
-#: includes/class-plugin.php:562
-msgid "Fast AJAX search, filters, counters, reset controls, and responsive popups for Elementor Pro Loop Grid."
-msgstr "Быстрый AJAX-поиск, фильтры, счётчики, сброс и адаптивные попапы для Elementor Pro Loop Grid."
+#: includes/class-plugin.php:580
+msgid "Fast AJAX search, sorting, filters, counters, reset controls, and responsive popups for Elementor Pro Loop Grid."
+msgstr "Быстрый AJAX-поиск, сортировка, фильтры, счётчики, сброс и адаптивные попапы для Elementor Pro Loop Grid."
 
-#: includes/class-elementor-widget.php:278
+#: includes/class-elementor-sort-widget.php:166 includes/class-elementor-widget.php:278
 msgid "Field"
 msgstr "Поле"
 
@@ -390,7 +451,7 @@ msgstr "Поле"
 msgid "Filter"
 msgstr "Фильтр"
 
-#: includes/class-elementor-filter-widget.php:266 includes/class-plugin.php:705 includes/class-plugin.php:757
+#: includes/class-elementor-filter-widget.php:266 includes/class-plugin.php:725 includes/class-plugin.php:777
 msgid "Filter content"
 msgstr "Фильтр контента"
 
@@ -398,35 +459,51 @@ msgstr "Фильтр контента"
 msgid "Filter delay (ms)"
 msgstr "Задержка (мс)"
 
-#: includes/class-elementor-price-widget.php:192 includes/class-elementor-price-widget.php:490
+#: includes/class-plugin.php:432 includes/class-plugin.php:475
+msgid "Filter Loop Grid"
+msgstr "Фильтры Loop Grid"
+
+#: includes/class-plugin.php:579
+msgid "Filter Loop Grid for Elementor"
+msgstr "Фильтры Loop Grid для Elementor"
+
+#: includes/class-plugin.php:119
+msgid "Filter Loop Grid for Elementor requires Elementor Pro because Loop Grid is a Pro widget."
+msgstr "Для Filter Loop Grid нужен Elementor Pro: Loop Grid входит в Pro."
+
+#: includes/class-plugin.php:117
+msgid "Filter Loop Grid for Elementor requires Elementor."
+msgstr "Для Filter Loop Grid нужен Elementor."
+
+#: includes/class-elementor-price-widget.php:192 includes/class-elementor-price-widget.php:495
 msgid "Filter products by price"
 msgstr "Фильтр по цене"
 
-#: includes/class-plugin.php:1523 includes/class-plugin.php:813
+#: includes/class-plugin.php:1648 includes/class-plugin.php:833
 msgid "Filter results updated."
 msgstr "Результаты фильтра обновлены."
 
-#: includes/class-plugin.php:1526
+#: includes/class-plugin.php:1651
 msgid "Filtering failed."
 msgstr "Не удалось применить фильтр."
 
-#: includes/class-plugin.php:814
+#: includes/class-plugin.php:834
 msgid "Filtering is temporarily unavailable. Please try again."
 msgstr "Фильтрация временно недоступна. Попробуйте ещё раз."
 
-#: includes/class-elementor-price-widget.php:484 includes/class-plugin.php:1521
+#: includes/class-elementor-price-widget.php:489 includes/class-plugin.php:1646
 msgid "Filtering prices…"
 msgstr "Фильтруем по цене…"
 
-#: includes/class-plugin.php:1520 includes/class-plugin.php:812
+#: includes/class-plugin.php:1645 includes/class-plugin.php:832
 msgid "Filtering…"
 msgstr "Фильтруем…"
 
-#: includes/class-elementor-popup-widget.php:140 includes/class-elementor-popup-widget.php:141 includes/class-elementor-popup-widget.php:151 includes/class-elementor-popup-widget.php:572 includes/class-elementor-popup-widget.php:592 includes/class-elementor-popup-widget.php:618 includes/class-plugin.php:1531
+#: includes/class-elementor-popup-widget.php:140 includes/class-elementor-popup-widget.php:141 includes/class-elementor-popup-widget.php:151 includes/class-elementor-popup-widget.php:572 includes/class-elementor-popup-widget.php:592 includes/class-elementor-popup-widget.php:618 includes/class-plugin.php:1659
 msgid "Filters"
 msgstr "Фильтры"
 
-#: includes/class-plugin.php:533
+#: includes/class-plugin.php:546
 msgid "Filters posts or products by categories, tags, and other public taxonomies, including child terms and multiple selection."
 msgstr "Фильтрует записи и товары по рубрикам, меткам и другим таксономиям, включая дочерние термины и множественный выбор."
 
@@ -434,7 +511,7 @@ msgstr "Фильтрует записи и товары по рубрикам, �
 msgid "Float Up"
 msgstr "Всплытие"
 
-#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-filter-widget.php:516 includes/class-elementor-filter-widget.php:837 includes/class-elementor-filter-widget.php:923 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:319 includes/class-elementor-widget.php:461
+#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-filter-widget.php:516 includes/class-elementor-filter-widget.php:837 includes/class-elementor-filter-widget.php:923 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:319 includes/class-elementor-sort-widget.php:179 includes/class-elementor-sort-widget.php:216 includes/class-elementor-widget.php:461
 msgid "Focus"
 msgstr "Фокус"
 
@@ -486,7 +563,7 @@ msgstr "Бегунки"
 msgid "Hidden"
 msgstr "Скрыто"
 
-#: includes/class-elementor-clear-widget.php:98 includes/class-elementor-filter-widget.php:277 includes/class-elementor-popup-widget.php:163 includes/class-elementor-price-widget.php:203 includes/class-elementor-widget.php:173 includes/class-elementor-widget.php:209 includes/class-elementor-widget.php:245
+#: includes/class-elementor-clear-widget.php:98 includes/class-elementor-filter-widget.php:277 includes/class-elementor-popup-widget.php:163 includes/class-elementor-price-widget.php:203 includes/class-elementor-sort-widget.php:126 includes/class-elementor-sort-widget.php:154 includes/class-elementor-sort-widget.php:94 includes/class-elementor-widget.php:173 includes/class-elementor-widget.php:209 includes/class-elementor-widget.php:245
 msgid "Hide"
 msgstr "Скрыть"
 
@@ -494,7 +571,7 @@ msgstr "Скрыть"
 msgid "Hide empty terms"
 msgstr "Скрывать пустые"
 
-#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-counter-widget.php:193 includes/class-elementor-filter-widget.php:514 includes/class-elementor-filter-widget.php:835 includes/class-elementor-filter-widget.php:921 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:299 includes/class-elementor-price-widget.php:318 includes/class-elementor-widget.php:404
+#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-counter-widget.php:193 includes/class-elementor-filter-widget.php:514 includes/class-elementor-filter-widget.php:835 includes/class-elementor-filter-widget.php:921 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:299 includes/class-elementor-price-widget.php:318 includes/class-elementor-sort-widget.php:179 includes/class-elementor-sort-widget.php:216 includes/class-elementor-widget.php:404
 msgid "Hover"
 msgstr "Наведение"
 
@@ -502,11 +579,11 @@ msgstr "Наведение"
 msgid "Hover scale"
 msgstr "Масштаб при наведении"
 
-#: includes/class-elementor-clear-widget.php:113
+#: includes/class-elementor-clear-widget.php:113 includes/class-elementor-sort-widget.php:134
 msgid "Icon"
 msgstr "Иконка"
 
-#: includes/class-elementor-clear-widget.php:197 includes/class-elementor-filter-widget.php:935 includes/class-elementor-popup-widget.php:505 includes/class-elementor-popup-widget.php:535
+#: includes/class-elementor-clear-widget.php:197 includes/class-elementor-filter-widget.php:935 includes/class-elementor-popup-widget.php:505 includes/class-elementor-popup-widget.php:535 includes/class-elementor-sort-widget.php:228
 msgid "Icon color"
 msgstr "Цвет иконки"
 
@@ -514,19 +591,27 @@ msgstr "Цвет иконки"
 msgid "Icon gap"
 msgstr "Отступ иконки"
 
+#: includes/class-elementor-sort-widget.php:171
+msgid "Icon padding"
+msgstr "Отступы иконки"
+
 #: includes/class-elementor-clear-widget.php:123 includes/class-elementor-filter-widget.php:898
 msgid "Icon position"
 msgstr "Положение иконки"
 
-#: includes/class-elementor-clear-widget.php:169 includes/class-elementor-filter-widget.php:893 includes/class-elementor-popup-widget.php:494 includes/class-elementor-widget.php:554 includes/class-elementor-widget.php:613
+#: includes/class-elementor-clear-widget.php:169 includes/class-elementor-filter-widget.php:893 includes/class-elementor-popup-widget.php:494 includes/class-elementor-sort-widget.php:170 includes/class-elementor-widget.php:554 includes/class-elementor-widget.php:613
 msgid "Icon size"
 msgstr "Размер иконки"
+
+#: includes/class-elementor-sort-widget.php:61
+msgid "In stock first (WooCommerce)"
+msgstr "Сначала в наличии (WooCommerce)"
 
 #: includes/class-elementor-filter-widget.php:241
 msgid "Include child terms"
 msgstr "Учитывать дочерние"
 
-#: includes/class-plugin.php:583
+#: includes/class-plugin.php:602
 msgid "Included widgets"
 msgstr "Доступные виджеты"
 
@@ -534,11 +619,11 @@ msgstr "Доступные виджеты"
 msgid "Inner padding"
 msgstr "Внутренние отступы"
 
-#: includes/class-plugin.php:528
+#: includes/class-plugin.php:541
 msgid "Instantly searches Loop Grid item titles without reloading the page."
 msgstr "Мгновенно ищет по заголовкам Loop Grid без перезагрузки страницы."
 
-#: includes/class-plugin.php:595
+#: includes/class-plugin.php:614
 msgid "Interactive demo"
 msgstr "Интерактивное демо"
 
@@ -546,11 +631,11 @@ msgstr "Интерактивное демо"
 msgid "Internal query key"
 msgstr "Ключ запроса"
 
-#: includes/class-plugin.php:1514
+#: includes/class-plugin.php:1639
 msgid "Invalid Loop Grid response."
 msgstr "Получен неверный ответ Loop Grid."
 
-#: includes/class-plugin.php:1029
+#: includes/class-plugin.php:1050
 msgid "Invalid search configuration."
 msgstr "Неверные настройки поиска."
 
@@ -558,9 +643,33 @@ msgstr "Неверные настройки поиска."
 msgid "Items"
 msgstr "Элементы"
 
-#: includes/class-elementor-filter-widget.php:372 includes/class-elementor-popup-widget.php:240 includes/class-elementor-price-widget.php:284
+#: includes/class-elementor-sort-widget.php:86
+msgid "Label"
+msgstr "Метка"
+
+#: includes/class-elementor-sort-widget.php:163
+msgid "Label color"
+msgstr "Цвет метки"
+
+#: includes/class-elementor-sort-widget.php:161
+msgid "Label gap"
+msgstr "Отступ после метки"
+
+#: includes/class-elementor-sort-widget.php:162
+msgid "Label typography"
+msgstr "Типографика метки"
+
+#: includes/class-elementor-filter-widget.php:372 includes/class-elementor-popup-widget.php:240 includes/class-elementor-price-widget.php:284 includes/class-elementor-sort-widget.php:158
 msgid "Layout"
 msgstr "Макет"
+
+#: includes/class-elementor-sort-widget.php:53
+msgid "Least commented"
+msgstr "Меньше комментариев"
+
+#: includes/class-elementor-sort-widget.php:49
+msgid "Least recently updated"
+msgstr "Давно не обновлялись"
 
 #: includes/class-elementor-filter-widget.php:341
 msgid "Leave 0 for automatic detection."
@@ -590,6 +699,10 @@ msgstr "Оставьте пустым для стандартной иконки
 msgid "Leave empty to use the default reset icon."
 msgstr "Оставьте пустым для стандартной иконки сброса."
 
+#: includes/class-elementor-sort-widget.php:134
+msgid "Leave empty to use the default sorting icon."
+msgstr "Оставьте пустым для стандартной иконки."
+
 #: includes/class-elementor-filter-widget.php:187
 msgid "Leave empty to use the default upward arrow."
 msgstr "Оставьте пустым для стандартной стрелки вверх."
@@ -598,7 +711,7 @@ msgstr "Оставьте пустым для стандартной стрелк
 msgid "Leave empty to use the original search icon."
 msgstr "Оставьте пустым для стандартной иконки поиска."
 
-#: includes/class-elementor-clear-widget.php:126 includes/class-elementor-clear-widget.php:151 includes/class-elementor-counter-widget.php:116 includes/class-elementor-filter-widget.php:867 includes/class-elementor-filter-widget.php:901 includes/class-elementor-popup-widget.php:301 includes/class-elementor-price-widget.php:362 includes/class-elementor-widget.php:707
+#: includes/class-elementor-clear-widget.php:126 includes/class-elementor-clear-widget.php:151 includes/class-elementor-counter-widget.php:116 includes/class-elementor-filter-widget.php:867 includes/class-elementor-filter-widget.php:901 includes/class-elementor-popup-widget.php:301 includes/class-elementor-price-widget.php:362 includes/class-elementor-sort-widget.php:159 includes/class-elementor-widget.php:707
 msgid "Left"
 msgstr "Слева"
 
@@ -614,89 +727,85 @@ msgstr "Слева"
 msgid "Line thickness"
 msgstr "Толщина линии"
 
-#: includes/class-elementor-popup-widget.php:406
+#: includes/class-elementor-popup-widget.php:406 includes/class-elementor-sort-widget.php:201
 msgid "Linear"
 msgstr "Линейно"
 
-#: includes/class-plugin.php:264
+#: includes/class-elementor-sort-widget.php:174
+msgid "Loading icon size"
+msgstr "Размер загрузки"
+
+#: includes/class-plugin.php:277
 #, php-format
 msgid "Loop Grid %1$d — CSS ID: #%2$s"
 msgstr "Loop Grid %1$d — CSS ID: #%2$s"
 
-#: includes/class-plugin.php:271
+#: includes/class-plugin.php:284
 #, php-format
 msgid "Loop Grid %1$d — Elementor ID: %2$s"
 msgstr "Loop Grid %1$d — ID Elementor: %2$s"
 
-#: includes/class-elementor-clear-widget.php:20 includes/class-plugin.php:542
+#: includes/class-elementor-clear-widget.php:20 includes/class-plugin.php:555
 msgid "Loop Grid Clear Filters"
 msgstr "Loop Grid: Сброс фильтров"
 
-#: includes/class-elementor-clear-widget.php:83 includes/class-elementor-counter-widget.php:84 includes/class-elementor-filter-widget.php:315 includes/class-elementor-price-widget.php:241 includes/class-elementor-widget.php:91
+#: includes/class-elementor-clear-widget.php:83 includes/class-elementor-counter-widget.php:84 includes/class-elementor-filter-widget.php:315 includes/class-elementor-price-widget.php:241 includes/class-elementor-sort-widget.php:151 includes/class-elementor-widget.php:91
 msgid "Loop Grid CSS selector"
 msgstr "CSS-селектор Loop Grid"
 
-#: includes/class-elementor-popup-widget.php:32 includes/class-plugin.php:547
+#: includes/class-elementor-popup-widget.php:32 includes/class-plugin.php:560
 msgid "Loop Grid Filter Popup"
 msgstr "Loop Grid: Попап фильтров"
 
-#: includes/class-plugin.php:419 includes/class-plugin.php:462
-msgid "Loop Grid Filter Suite"
-msgstr "Фильтры Loop Grid"
-
-#: includes/class-plugin.php:561
-msgid "Loop Grid Filter Suite for Elementor"
-msgstr "Фильтры Loop Grid для Elementor"
-
-#: includes/class-plugin.php:115
-msgid "Loop Grid Filter Suite for Elementor requires Elementor Pro because Loop Grid is a Pro widget."
-msgstr "Для Loop Grid Filter Suite нужен Elementor Pro: Loop Grid входит в Pro."
-
-#: includes/class-plugin.php:113
-msgid "Loop Grid Filter Suite for Elementor requires Elementor."
-msgstr "Для Loop Grid Filter Suite нужен Elementor."
-
-#: includes/class-plugin.php:426
+#: includes/class-plugin.php:439
 msgid "Loop Grid Filter WooCommerce"
 msgstr "Фильтры Loop Grid WooCommerce"
 
-#: includes/class-plugin.php:463
+#: includes/class-plugin.php:476
 msgid "Loop Grid Filters"
 msgstr "Фильтры Loop Grid"
 
-#: includes/class-elementor-widget.php:20 includes/class-plugin.php:527
+#: includes/class-elementor-widget.php:20 includes/class-plugin.php:540
 msgid "Loop Grid Live Search"
 msgstr "Loop Grid: Живой поиск"
 
-#: includes/class-elementor-price-widget.php:20 includes/class-plugin.php:552
+#: includes/class-elementor-price-widget.php:20 includes/class-plugin.php:565
 msgid "Loop Grid Price Range"
 msgstr "Loop Grid: Диапазон цен"
 
-#: includes/class-plugin.php:1513
+#: includes/class-plugin.php:1638
 msgid "Loop Grid request failed."
 msgstr "Ошибка запроса Loop Grid."
 
-#: includes/class-elementor-counter-widget.php:20 includes/class-plugin.php:537
+#: includes/class-elementor-counter-widget.php:20 includes/class-plugin.php:550
 msgid "Loop Grid Results Counter"
 msgstr "Loop Grid: Счётчик результатов"
 
-#: includes/class-elementor-filter-widget.php:23 includes/class-plugin.php:532
+#: includes/class-elementor-sort-widget.php:20 includes/class-plugin.php:570
+msgid "Loop Grid Sort"
+msgstr "Сортировка Loop Grid"
+
+#: includes/class-elementor-filter-widget.php:23 includes/class-plugin.php:545
 msgid "Loop Grid Taxonomy Filter"
 msgstr "Loop Grid: Фильтр таксономий"
 
-#: includes/class-plugin.php:1515
+#: includes/class-elementor-sort-widget.php:308 includes/class-plugin.php:1640
 msgid "Loop Grid was not found."
 msgstr "Loop Grid не найден."
 
-#: includes/class-plugin.php:815 includes/class-plugin.php:931
+#: includes/class-plugin.php:835 includes/class-plugin.php:951
 msgid "Loop Grid was not found. Check the target selector."
 msgstr "Loop Grid не найден. Проверьте селектор."
+
+#: includes/class-elementor-sort-widget.php:54
+msgid "Manual menu order"
+msgstr "Ручной порядок"
 
 #: includes/class-elementor-price-widget.php:72
 msgid "Manual range"
 msgstr "Ручной диапазон"
 
-#: includes/class-plugin.php:238
+#: includes/class-plugin.php:251
 msgid "Manual selector / another document"
 msgstr "Ручной селектор / другой документ"
 
@@ -704,11 +813,11 @@ msgstr "Ручной селектор / другой документ"
 msgid "Margin"
 msgstr "Внешние отступы"
 
-#: includes/class-plugin.php:605
+#: includes/class-plugin.php:625
 msgid "Maximum demo price"
 msgstr "Макс. цена в демо"
 
-#: includes/class-elementor-price-widget.php:505 includes/class-elementor-price-widget.php:93
+#: includes/class-elementor-price-widget.php:510 includes/class-elementor-price-widget.php:93
 msgid "Maximum price"
 msgstr "Максимальная цена"
 
@@ -724,13 +833,21 @@ msgstr "URL-параметр максимума"
 msgid "Minimum characters"
 msgstr "Минимум символов"
 
-#: includes/class-elementor-price-widget.php:503 includes/class-elementor-price-widget.php:81
+#: includes/class-elementor-price-widget.php:508 includes/class-elementor-price-widget.php:81
 msgid "Minimum price"
 msgstr "Минимальная цена"
 
 #: includes/class-elementor-price-widget.php:263
 msgid "Minimum URL parameter"
 msgstr "URL-параметр минимума"
+
+#: includes/class-elementor-sort-widget.php:52
+msgid "Most commented"
+msgstr "Больше комментариев"
+
+#: includes/class-elementor-sort-widget.php:59
+msgid "Most reviewed (WooCommerce)"
+msgstr "Больше отзывов (WooCommerce)"
 
 #: includes/class-elementor-filter-widget.php:75
 msgid "Multiple"
@@ -752,11 +869,15 @@ msgstr "Вложенный контент"
 msgid "Nested level indent"
 msgstr "Отступ вложенности"
 
-#: includes/class-elementor-filter-widget.php:100 includes/class-elementor-filter-widget.php:140 includes/class-elementor-filter-widget.php:153 includes/class-elementor-filter-widget.php:203 includes/class-elementor-filter-widget.php:232 includes/class-elementor-filter-widget.php:244 includes/class-elementor-filter-widget.php:351 includes/class-elementor-popup-widget.php:212 includes/class-elementor-popup-widget.php:229 includes/class-elementor-price-widget.php:157 includes/class-elementor-price-widget.php:254 includes/class-elementor-widget.php:150
+#: includes/class-elementor-sort-widget.php:105 includes/class-elementor-sort-widget.php:46
+msgid "Newest first"
+msgstr "Сначала новые"
+
+#: includes/class-elementor-filter-widget.php:100 includes/class-elementor-filter-widget.php:140 includes/class-elementor-filter-widget.php:153 includes/class-elementor-filter-widget.php:203 includes/class-elementor-filter-widget.php:232 includes/class-elementor-filter-widget.php:244 includes/class-elementor-filter-widget.php:351 includes/class-elementor-popup-widget.php:212 includes/class-elementor-popup-widget.php:229 includes/class-elementor-price-widget.php:157 includes/class-elementor-price-widget.php:254 includes/class-elementor-sort-widget.php:152 includes/class-elementor-widget.php:150
 msgid "No"
 msgstr "Нет"
 
-#: includes/class-plugin.php:594 includes/class-plugin.php:620
+#: includes/class-plugin.php:613 includes/class-plugin.php:640
 msgid "No demo items match the selected filters."
 msgstr "По выбранным фильтрам ничего не найдено."
 
@@ -764,17 +885,25 @@ msgstr "По выбранным фильтрам ничего не найден�
 msgid "No wrap"
 msgstr "Без переноса"
 
-#: includes/class-elementor-clear-widget.php:178 includes/class-elementor-counter-widget.php:155 includes/class-elementor-filter-widget.php:489 includes/class-elementor-filter-widget.php:700 includes/class-elementor-filter-widget.php:811 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:355 includes/class-elementor-popup-widget.php:524 includes/class-elementor-widget.php:358
+#: includes/class-elementor-clear-widget.php:178 includes/class-elementor-counter-widget.php:155 includes/class-elementor-filter-widget.php:489 includes/class-elementor-filter-widget.php:700 includes/class-elementor-filter-widget.php:811 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:355 includes/class-elementor-popup-widget.php:524 includes/class-elementor-sort-widget.php:175 includes/class-elementor-sort-widget.php:199 includes/class-elementor-widget.php:358
 msgid "None"
 msgstr "Нет"
 
-#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-counter-widget.php:181 includes/class-elementor-filter-widget.php:513 includes/class-elementor-filter-widget.php:834 includes/class-elementor-filter-widget.php:920 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:299 includes/class-elementor-price-widget.php:317 includes/class-elementor-widget.php:318
+#: includes/class-elementor-clear-widget.php:190 includes/class-elementor-counter-widget.php:181 includes/class-elementor-filter-widget.php:513 includes/class-elementor-filter-widget.php:834 includes/class-elementor-filter-widget.php:920 includes/class-elementor-popup-widget.php:498 includes/class-elementor-popup-widget.php:530 includes/class-elementor-price-widget.php:299 includes/class-elementor-price-widget.php:317 includes/class-elementor-sort-widget.php:179 includes/class-elementor-sort-widget.php:216 includes/class-elementor-widget.php:318
 msgid "Normal"
 msgstr "Обычное"
 
-#: includes/class-elementor-filter-widget.php:291 includes/class-elementor-filter-widget.php:292 includes/class-elementor-price-widget.php:217 includes/class-elementor-price-widget.php:218 includes/class-elementor-price-widget.php:460 includes/class-elementor-widget.php:190 includes/class-elementor-widget.php:191 includes/class-plugin.php:1517 includes/class-plugin.php:660 includes/class-plugin.php:761 includes/class-plugin.php:900
+#: includes/class-elementor-filter-widget.php:291 includes/class-elementor-filter-widget.php:292 includes/class-elementor-price-widget.php:217 includes/class-elementor-price-widget.php:218 includes/class-elementor-price-widget.php:465 includes/class-elementor-sort-widget.php:155 includes/class-elementor-sort-widget.php:283 includes/class-elementor-widget.php:190 includes/class-elementor-widget.php:191 includes/class-plugin.php:1642 includes/class-plugin.php:680 includes/class-plugin.php:781 includes/class-plugin.php:920
 msgid "Nothing found."
 msgstr "Ничего не найдено."
+
+#: includes/class-elementor-sort-widget.php:47
+msgid "Oldest first"
+msgstr "Сначала старые"
+
+#: includes/class-elementor-sort-widget.php:60
+msgid "On sale first (WooCommerce)"
+msgstr "Сначала со скидкой (WooCommerce)"
 
 #: includes/class-elementor-popup-widget.php:124
 msgid "Open"
@@ -784,7 +913,7 @@ msgstr "Открыто"
 msgid "Open by default"
 msgstr "Открывать по умолчанию"
 
-#: includes/class-plugin.php:610
+#: includes/class-plugin.php:630
 msgid "Open filter popup"
 msgstr "Открыть попап фильтров"
 
@@ -796,6 +925,22 @@ msgstr "Иконка открытого состояния"
 msgid "Open the popup only while editing its nested content. This setting does not affect visitors."
 msgstr "Открывает попап только в редакторе. На посетителей не влияет."
 
+#: includes/class-elementor-sort-widget.php:213
+msgid "Option gap"
+msgstr "Отступ элементов"
+
+#: includes/class-elementor-sort-widget.php:106
+msgid "Option icon"
+msgstr "Иконка варианта"
+
+#: includes/class-elementor-sort-widget.php:214
+msgid "Option icon size"
+msgstr "Размер иконок"
+
+#: includes/class-elementor-sort-widget.php:212
+msgid "Option padding"
+msgstr "Отступы пункта"
+
 #: includes/class-elementor-popup-widget.php:518
 msgid "Overlay and Popup"
 msgstr "Оверлей и попап"
@@ -804,7 +949,7 @@ msgstr "Оверлей и попап"
 msgid "Overlay color"
 msgstr "Цвет оверлея"
 
-#: includes/class-elementor-clear-widget.php:166 includes/class-elementor-counter-widget.php:129 includes/class-elementor-filter-widget.php:474 includes/class-elementor-filter-widget.php:663 includes/class-elementor-filter-widget.php:784 includes/class-elementor-filter-widget.php:892 includes/class-elementor-popup-widget.php:492 includes/class-elementor-price-widget.php:286
+#: includes/class-elementor-clear-widget.php:166 includes/class-elementor-counter-widget.php:129 includes/class-elementor-filter-widget.php:474 includes/class-elementor-filter-widget.php:663 includes/class-elementor-filter-widget.php:784 includes/class-elementor-filter-widget.php:892 includes/class-elementor-popup-widget.php:492 includes/class-elementor-price-widget.php:286 includes/class-elementor-sort-widget.php:168
 msgid "Padding"
 msgstr "Отступы"
 
@@ -856,7 +1001,7 @@ msgstr "Толщина рамки попапа"
 msgid "Popup Content"
 msgstr "Контент попапа"
 
-#: includes/class-plugin.php:618
+#: includes/class-plugin.php:638
 msgid "Popup Layout Tutorial"
 msgstr "Настройка макета попапа"
 
@@ -881,7 +1026,7 @@ msgstr "Секция попапа №%d"
 msgid "Popup width"
 msgstr "Ширина попапа"
 
-#: includes/class-plugin.php:617
+#: includes/class-plugin.php:637
 msgid "Portfolio Case Study"
 msgstr "Кейс портфолио"
 
@@ -889,19 +1034,19 @@ msgstr "Кейс портфолио"
 msgid "Position"
 msgstr "Положение"
 
-#: includes/class-plugin.php:615 includes/class-plugin.php:617 includes/class-plugin.php:618
+#: includes/class-plugin.php:635 includes/class-plugin.php:637 includes/class-plugin.php:638
 msgid "Post"
 msgstr "Запись"
 
-#: includes/class-plugin.php:601
+#: includes/class-plugin.php:620
 msgid "Posts"
 msgstr "Записи"
 
-#: includes/class-plugin.php:1527
+#: includes/class-plugin.php:1652
 msgid "Price filtering failed."
 msgstr "Не удалось применить фильтр цен."
 
-#: includes/class-elementor-price-widget.php:486
+#: includes/class-elementor-price-widget.php:491
 msgid "Price filtering is temporarily unavailable. Please try again."
 msgstr "Фильтр цен временно недоступен. Попробуйте ещё раз."
 
@@ -913,7 +1058,7 @@ msgstr "Границы цены"
 msgid "Price Range"
 msgstr "Диапазон цен"
 
-#: includes/class-elementor-price-widget.php:485 includes/class-plugin.php:1524
+#: includes/class-elementor-price-widget.php:490 includes/class-plugin.php:1649
 msgid "Price results updated."
 msgstr "Результаты по цене обновлены."
 
@@ -929,27 +1074,51 @@ msgstr "Текст цены"
 msgid "Price text position"
 msgstr "Положение цены"
 
-#: includes/class-plugin.php:616
+#: includes/class-plugin.php:623
+msgid "Price: high to low"
+msgstr "Цена: по убыванию"
+
+#: includes/class-elementor-sort-widget.php:56
+msgid "Price: high to low (WooCommerce)"
+msgstr "Цена: по убыванию (WooCommerce)"
+
+#: includes/class-plugin.php:623
+msgid "Price: low to high"
+msgstr "Цена: по возрастанию"
+
+#: includes/class-elementor-sort-widget.php:55
+msgid "Price: low to high (WooCommerce)"
+msgstr "Цена: по возрастанию (WooCommerce)"
+
+#: includes/class-plugin.php:636
 msgid "Product"
 msgstr "Товар"
 
-#: includes/class-plugin.php:1516
+#: includes/class-plugin.php:1641
 msgid "Product Loop Grid was not found."
 msgstr "Loop Grid товаров не найден."
 
-#: includes/class-elementor-price-widget.php:487
+#: includes/class-elementor-price-widget.php:492
 msgid "Product Loop Grid was not found. Check the target selector."
 msgstr "Loop Grid товаров не найден. Проверьте селектор."
 
-#: includes/class-plugin.php:602
+#: includes/class-plugin.php:621
 msgid "Products"
 msgstr "Товары"
 
-#: includes/class-plugin.php:543
+#: includes/class-elementor-sort-widget.php:48
+msgid "Recently updated"
+msgstr "Недавно обновлённые"
+
+#: includes/class-elementor-sort-widget.php:115
+msgid "Reorder, rename, add, or remove choices. WooCommerce choices safely fall back to the Loop Grid order on non-product grids."
+msgstr "Меняйте порядок, названия и состав вариантов. Для обычных записей WooCommerce-варианты безопасно используют порядок Loop Grid."
+
+#: includes/class-plugin.php:556
 msgid "Resets search, taxonomy, price, pagination, and matching duplicate widgets with one button."
 msgstr "Одной кнопкой сбрасывает поиск, таксономии, цену, пагинацию и связанные дубликаты виджетов."
 
-#: includes/class-elementor-clear-widget.php:127 includes/class-elementor-clear-widget.php:153 includes/class-elementor-counter-widget.php:118 includes/class-elementor-filter-widget.php:869 includes/class-elementor-filter-widget.php:902 includes/class-elementor-popup-widget.php:303 includes/class-elementor-price-widget.php:364 includes/class-elementor-widget.php:709
+#: includes/class-elementor-clear-widget.php:127 includes/class-elementor-clear-widget.php:153 includes/class-elementor-counter-widget.php:118 includes/class-elementor-filter-widget.php:869 includes/class-elementor-filter-widget.php:902 includes/class-elementor-popup-widget.php:303 includes/class-elementor-price-widget.php:364 includes/class-elementor-sort-widget.php:159 includes/class-elementor-widget.php:709
 msgid "Right"
 msgstr "Справа"
 
@@ -961,7 +1130,7 @@ msgstr "Справа"
 msgid "Row"
 msgstr "Строка"
 
-#: includes/class-elementor-price-widget.php:334
+#: includes/class-elementor-price-widget.php:334 includes/class-elementor-sort-widget.php:199
 msgid "Scale"
 msgstr "Масштаб"
 
@@ -973,11 +1142,11 @@ msgstr "Отступ от края экрана"
 msgid "Search"
 msgstr "Поиск"
 
-#: includes/class-plugin.php:597 includes/class-plugin.php:598
+#: includes/class-plugin.php:616 includes/class-plugin.php:617
 msgid "Search demo items"
 msgstr "Поиск по демо"
 
-#: includes/class-plugin.php:1525
+#: includes/class-plugin.php:1650
 msgid "Search failed."
 msgstr "Не удалось выполнить поиск."
 
@@ -985,25 +1154,29 @@ msgstr "Не удалось выполнить поиск."
 msgid "Search Icon"
 msgstr "Иконка поиска"
 
-#: includes/class-plugin.php:930
+#: includes/class-plugin.php:950
 msgid "Search is temporarily unavailable. Please try again."
 msgstr "Поиск временно недоступен. Попробуйте ещё раз."
 
-#: includes/class-elementor-widget.php:68 includes/class-plugin.php:935
+#: includes/class-elementor-widget.php:68 includes/class-plugin.php:955
 msgid "Search posts"
 msgstr "Поиск записей"
 
-#: includes/class-plugin.php:1522 includes/class-plugin.php:929
+#: includes/class-plugin.php:1647 includes/class-plugin.php:949
 msgid "Search results updated."
 msgstr "Результаты поиска обновлены."
 
-#: includes/class-plugin.php:1519 includes/class-plugin.php:928
+#: includes/class-plugin.php:1644 includes/class-plugin.php:948
 msgid "Searching…"
 msgstr "Ищем…"
 
 #: includes/class-elementor-popup-widget.php:91
 msgid "Section name"
 msgstr "Название секции"
+
+#: includes/class-elementor-sort-widget.php:216
+msgid "Selected"
+msgstr "Выбрано"
 
 #: includes/class-elementor-filter-widget.php:89
 msgid "Selected category and children"
@@ -1021,7 +1194,7 @@ msgstr "Режим выбора"
 msgid "Set the Loop Grid Advanced > CSS ID to instant-loop-grid, or enter another simple ID/class here."
 msgstr "Задайте Loop Grid → Дополнительно → CSS ID: instant-loop-grid или укажите другой ID/класс."
 
-#: includes/class-elementor-clear-widget.php:97 includes/class-elementor-filter-widget.php:276 includes/class-elementor-popup-widget.php:162 includes/class-elementor-price-widget.php:202 includes/class-elementor-widget.php:172 includes/class-elementor-widget.php:208 includes/class-elementor-widget.php:244
+#: includes/class-elementor-clear-widget.php:97 includes/class-elementor-filter-widget.php:276 includes/class-elementor-popup-widget.php:162 includes/class-elementor-price-widget.php:202 includes/class-elementor-sort-widget.php:125 includes/class-elementor-sort-widget.php:154 includes/class-elementor-sort-widget.php:93 includes/class-elementor-widget.php:172 includes/class-elementor-widget.php:208 includes/class-elementor-widget.php:244
 msgid "Show"
 msgstr "Показать"
 
@@ -1037,25 +1210,37 @@ msgstr "Показывать иконку"
 msgid "Show child terms"
 msgstr "Показывать дочерние"
 
-#: includes/class-elementor-filter-widget.php:273 includes/class-elementor-price-widget.php:199 includes/class-elementor-widget.php:169
+#: includes/class-elementor-filter-widget.php:273 includes/class-elementor-price-widget.php:199 includes/class-elementor-sort-widget.php:154 includes/class-elementor-widget.php:169
 msgid "Show empty message"
 msgstr "Сообщение без результатов"
 
-#: includes/class-elementor-clear-widget.php:94 includes/class-elementor-widget.php:205 includes/class-elementor-widget.php:241
+#: includes/class-elementor-clear-widget.php:94 includes/class-elementor-sort-widget.php:122 includes/class-elementor-widget.php:205 includes/class-elementor-widget.php:241
 msgid "Show icon"
 msgstr "Показывать иконку"
 
-#: includes/class-elementor-counter-widget.php:230 includes/class-elementor-counter-widget.php:58 includes/class-elementor-counter-widget.php:59 includes/class-plugin.php:1530 includes/class-plugin.php:594
+#: includes/class-elementor-sort-widget.php:90
+msgid "Show label"
+msgstr "Показывать метку"
+
+#: includes/class-elementor-counter-widget.php:230 includes/class-elementor-counter-widget.php:58 includes/class-elementor-counter-widget.php:59 includes/class-plugin.php:1658 includes/class-plugin.php:613
 msgid "Showing {shown} of {total}"
 msgstr "Показано {shown} из {total}"
 
-#: includes/class-plugin.php:538
+#: includes/class-plugin.php:551
 msgid "Shows the cumulative number of displayed items and the total number of matching results."
 msgstr "Показывает накопительное число выведенных элементов и общее количество результатов."
 
 #: includes/class-elementor-filter-widget.php:74
 msgid "Single"
 msgstr "Один"
+
+#: includes/class-elementor-sort-widget.php:62
+msgid "SKU: A to Z (WooCommerce)"
+msgstr "Артикул: А–Я (WooCommerce)"
+
+#: includes/class-elementor-sort-widget.php:199
+msgid "Slide"
+msgstr "Скольжение"
 
 #: includes/class-elementor-popup-widget.php:360
 msgid "Slide In From Bottom"
@@ -1089,9 +1274,41 @@ msgstr "Мягкий отскок"
 msgid "Soft Zoom"
 msgstr "Мягкое увеличение"
 
-#: includes/class-elementor-clear-widget.php:179 includes/class-elementor-counter-widget.php:156 includes/class-elementor-filter-widget.php:490 includes/class-elementor-filter-widget.php:701 includes/class-elementor-filter-widget.php:812 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-widget.php:359
+#: includes/class-elementor-clear-widget.php:179 includes/class-elementor-counter-widget.php:156 includes/class-elementor-filter-widget.php:490 includes/class-elementor-filter-widget.php:701 includes/class-elementor-filter-widget.php:812 includes/class-elementor-filter-widget.php:915 includes/class-elementor-popup-widget.php:524 includes/class-elementor-sort-widget.php:175 includes/class-elementor-widget.php:359
 msgid "Solid"
 msgstr "Сплошная"
+
+#: includes/class-elementor-sort-widget.php:280 includes/class-elementor-sort-widget.php:86 includes/class-plugin.php:623
+msgid "Sort by"
+msgstr "Сортировать"
+
+#: includes/class-elementor-sort-widget.php:110
+msgid "Sort options"
+msgstr "Варианты сортировки"
+
+#: includes/class-elementor-sort-widget.php:306 includes/class-plugin.php:1654
+msgid "Sort order updated."
+msgstr "Сортировка обновлена."
+
+#: includes/class-elementor-sort-widget.php:104
+msgid "Sort rule"
+msgstr "Правило сортировки"
+
+#: includes/class-elementor-sort-widget.php:85
+msgid "Sorting"
+msgstr "Сортировка"
+
+#: includes/class-elementor-sort-widget.php:307 includes/class-plugin.php:1655
+msgid "Sorting failed."
+msgstr "Не удалось отсортировать."
+
+#: includes/class-elementor-sort-widget.php:305 includes/class-plugin.php:1653
+msgid "Sorting…"
+msgstr "Сортируем…"
+
+#: includes/class-plugin.php:571
+msgid "Sorts posts and products by date, update time, title, comments, price, sales, rating, reviews, sale status, stock, or SKU."
+msgstr "Сортирует записи и товары по дате, обновлению, названию, комментариям, цене, продажам, рейтингу, отзывам, скидке, наличию или артикулу."
 
 #: includes/class-elementor-widget.php:568
 msgid "Space after icon"
@@ -1145,11 +1362,11 @@ msgstr "Сохранять поиск в URL"
 msgid "Stretch"
 msgstr "Растянуть"
 
-#: includes/class-plugin.php:631
+#: includes/class-plugin.php:651
 msgid "Support the project"
 msgstr "Поддержать проект"
 
-#: includes/class-plugin.php:162 includes/class-plugin.php:566 includes/class-plugin.php:632
+#: includes/class-plugin.php:173 includes/class-plugin.php:585 includes/class-plugin.php:652
 msgid "Support via PayPal"
 msgstr "Поддержать через PayPal"
 
@@ -1157,7 +1374,7 @@ msgstr "Поддержать через PayPal"
 msgid "Tabs / normal flow"
 msgstr "Табы / обычный поток"
 
-#: includes/class-elementor-clear-widget.php:67 includes/class-elementor-counter-widget.php:68 includes/class-elementor-filter-widget.php:299 includes/class-elementor-price-widget.php:225 includes/class-elementor-widget.php:75
+#: includes/class-elementor-clear-widget.php:67 includes/class-elementor-counter-widget.php:68 includes/class-elementor-filter-widget.php:299 includes/class-elementor-price-widget.php:225 includes/class-elementor-sort-widget.php:139 includes/class-elementor-widget.php:75
 msgid "Target Loop Grid"
 msgstr "Целевой Loop Grid"
 
@@ -1165,7 +1382,7 @@ msgstr "Целевой Loop Grid"
 msgid "Taxonomy"
 msgstr "Таксономия"
 
-#: includes/class-plugin.php:138 includes/class-plugin.php:160 includes/class-plugin.php:565
+#: includes/class-plugin.php:142 includes/class-plugin.php:169 includes/class-plugin.php:583
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1173,7 +1390,7 @@ msgstr "Telegram"
 msgid "Terms source"
 msgstr "Источник терминов"
 
-#: includes/class-elementor-clear-widget.php:196 includes/class-elementor-counter-widget.php:184 includes/class-elementor-counter-widget.php:196 includes/class-elementor-filter-widget.php:525 includes/class-elementor-filter-widget.php:842 includes/class-elementor-filter-widget.php:858 includes/class-elementor-popup-widget.php:504 includes/class-elementor-price-widget.php:353 includes/class-elementor-widget.php:324 includes/class-elementor-widget.php:410 includes/class-elementor-widget.php:467 includes/class-elementor-widget.php:674
+#: includes/class-elementor-clear-widget.php:196 includes/class-elementor-counter-widget.php:184 includes/class-elementor-counter-widget.php:196 includes/class-elementor-filter-widget.php:525 includes/class-elementor-filter-widget.php:842 includes/class-elementor-filter-widget.php:858 includes/class-elementor-popup-widget.php:504 includes/class-elementor-price-widget.php:353 includes/class-elementor-sort-widget.php:188 includes/class-elementor-sort-widget.php:227 includes/class-elementor-widget.php:324 includes/class-elementor-widget.php:410 includes/class-elementor-widget.php:467 includes/class-elementor-widget.php:674
 msgid "Text color"
 msgstr "Цвет текста"
 
@@ -1181,53 +1398,65 @@ msgstr "Цвет текста"
 msgid "Text template"
 msgstr "Шаблон текста"
 
-#: includes/class-plugin.php:1075
+#: includes/class-plugin.php:1097
 msgid "The Elementor document could not be loaded."
 msgstr "Не удалось загрузить документ Elementor."
 
-#: includes/class-plugin.php:1039
+#: includes/class-plugin.php:1060
 msgid "The Elementor document is unavailable."
 msgstr "Документ Elementor недоступен."
 
-#: includes/class-plugin.php:1142
+#: includes/class-plugin.php:1165
 msgid "The Loop Grid could not be rendered."
 msgstr "Не удалось отобразить Loop Grid."
 
-#: includes/class-plugin.php:631
+#: includes/class-plugin.php:651
 msgid "The plugin is free and maintained independently. If it saves you time, you can support future development or contact the author directly."
 msgstr "Плагин бесплатный и развивается независимо. Если он экономит ваше время, поддержите разработку или напишите автору."
 
-#: includes/class-plugin.php:625
+#: includes/class-plugin.php:645
 msgid "The real popup accepts any nested Elementor containers and widgets. This demo shows the opening and closing behavior."
 msgstr "В настоящий попап можно добавлять любые контейнеры и виджеты Elementor. Здесь показано его открытие и закрытие."
 
-#: includes/class-plugin.php:1034
+#: includes/class-plugin.php:1055
 msgid "The selected taxonomy is unavailable."
 msgstr "Выбранная таксономия недоступна."
 
-#: includes/class-plugin.php:577
+#: includes/class-plugin.php:596
 msgid "The suite preserves your existing Loop Item design and works with posts, custom post types, and WooCommerce products. Filters can be combined and configured responsively in Elementor."
 msgstr "Плагин сохраняет дизайн Loop Item и работает с записями, произвольными типами и товарами WooCommerce. Фильтры можно сочетать и адаптивно настраивать в Elementor."
 
-#: includes/class-plugin.php:1102 includes/class-plugin.php:1107
+#: includes/class-plugin.php:1124 includes/class-plugin.php:1129
 msgid "The target Elementor Loop Grid could not be initialized."
 msgstr "Не удалось инициализировать целевой Loop Grid."
 
-#: includes/class-plugin.php:1080
+#: includes/class-plugin.php:1102
 msgid "The target Elementor Loop Grid was not found."
 msgstr "Целевой Loop Grid не найден."
 
-#: includes/class-plugin.php:568
+#: includes/class-plugin.php:587
 msgid "This page is available in English and Russian and follows your WordPress profile language."
 msgstr "Страница доступна на русском и английском и использует язык профиля WordPress."
 
-#: includes/class-plugin.php:839
+#: includes/class-elementor-sort-widget.php:50 includes/class-plugin.php:623
+msgid "Title: A to Z"
+msgstr "Название: А–Я"
+
+#: includes/class-elementor-sort-widget.php:51
+msgid "Title: Z to A"
+msgstr "Название: Я–А"
+
+#: includes/class-plugin.php:859
 msgid "Toggle child categories"
 msgstr "Показать или скрыть дочерние категории"
 
 #: includes/class-elementor-popup-widget.php:268
 msgid "Top"
 msgstr "Сверху"
+
+#: includes/class-elementor-sort-widget.php:58
+msgid "Top rated (WooCommerce)"
+msgstr "С высоким рейтингом (WooCommerce)"
 
 #: includes/class-elementor-popup-widget.php:320
 msgid "Top sheet"
@@ -1245,7 +1474,7 @@ msgstr "Дорожка"
 msgid "Track color"
 msgstr "Цвет дорожки"
 
-#: includes/class-plugin.php:595
+#: includes/class-plugin.php:614
 msgid "Try the widgets together. This local demo changes only the example cards below and never sends a request."
 msgstr "Попробуйте виджеты вместе. Демо меняет только карточки ниже и не отправляет запросы."
 
@@ -1253,11 +1482,11 @@ msgstr "Попробуйте виджеты вместе. Демо меняет 
 msgid "Turn this off to show only top-level terms when the source is All taxonomy terms."
 msgstr "Отключите, чтобы показывать только термины верхнего уровня."
 
-#: includes/class-elementor-price-widget.php:251
+#: includes/class-elementor-price-widget.php:251 includes/class-elementor-sort-widget.php:152
 msgid "Update URL"
 msgstr "Обновлять URL"
 
-#: includes/class-elementor-filter-widget.php:360 includes/class-elementor-widget.php:159
+#: includes/class-elementor-filter-widget.php:360 includes/class-elementor-sort-widget.php:153 includes/class-elementor-widget.php:159
 msgid "URL parameter"
 msgstr "URL-параметр"
 
@@ -1297,16 +1526,20 @@ msgstr "Служебный ключ. Поле Query ID в Loop Grid можно �
 msgid "Value spacing"
 msgstr "Отступ значений"
 
-#: includes/class-plugin.php:560
+#: includes/class-plugin.php:578
 #, php-format
 msgid "Version %s"
 msgstr "Версия %s"
 
-#: includes/class-plugin.php:142
+#: includes/class-elementor-sort-widget.php:105
+msgid "Visible text"
+msgstr "Текст варианта"
+
+#: includes/class-plugin.php:151
 msgid "Want to support this free plugin?"
 msgstr "Хотите поддержать бесплатный плагин?"
 
-#: includes/class-elementor-filter-widget.php:380 includes/class-elementor-filter-widget.php:610 includes/class-elementor-price-widget.php:287 includes/class-elementor-widget.php:286
+#: includes/class-elementor-filter-widget.php:380 includes/class-elementor-filter-widget.php:610 includes/class-elementor-price-widget.php:287 includes/class-elementor-sort-widget.php:160 includes/class-elementor-widget.php:286
 msgid "Width"
 msgstr "Ширина"
 
@@ -1314,16 +1547,16 @@ msgstr "Ширина"
 msgid "With an overlay, the page is locked and a backdrop click closes the popup. Without an overlay, the page remains scrollable and interactive."
 msgstr "С оверлеем страница блокируется, а клик по фону закрывает попап. Без оверлея страница остаётся доступной."
 
-#: includes/class-plugin.php:616
+#: includes/class-plugin.php:636
 msgid "WooCommerce Filter Setup"
 msgstr "Настройка фильтра WooCommerce"
 
-#: includes/class-elementor-price-widget.php:493
+#: includes/class-elementor-price-widget.php:498
 msgid "WooCommerce is not active. The price filter is disabled; other plugin widgets are unaffected."
 msgstr "WooCommerce не активен. Фильтр цен отключён, остальные виджеты работают."
 
 #: includes/class-elementor-price-widget.php:58
-msgid "WooCommerce is not active. This widget remains editable, and the rest of Loop Grid Filter Suite continues to work normally. Price filtering will start after WooCommerce is activated."
+msgid "WooCommerce is not active. This widget remains editable, and the rest of Filter Loop Grid continues to work normally. Price filtering will start after WooCommerce is activated."
 msgstr "WooCommerce не активен. Виджет можно редактировать, остальные фильтры работают. Фильтр цен включится после активации WooCommerce."
 
 #: includes/class-elementor-price-widget.php:144
@@ -1334,11 +1567,11 @@ msgstr "Настройка WooCommerce"
 msgid "Wrap"
 msgstr "С переносом"
 
-#: includes/class-elementor-filter-widget.php:139 includes/class-elementor-filter-widget.php:152 includes/class-elementor-filter-widget.php:202 includes/class-elementor-filter-widget.php:231 includes/class-elementor-filter-widget.php:243 includes/class-elementor-filter-widget.php:350 includes/class-elementor-filter-widget.php:99 includes/class-elementor-popup-widget.php:211 includes/class-elementor-popup-widget.php:228 includes/class-elementor-price-widget.php:156 includes/class-elementor-price-widget.php:253 includes/class-elementor-widget.php:149
+#: includes/class-elementor-filter-widget.php:139 includes/class-elementor-filter-widget.php:152 includes/class-elementor-filter-widget.php:202 includes/class-elementor-filter-widget.php:231 includes/class-elementor-filter-widget.php:243 includes/class-elementor-filter-widget.php:350 includes/class-elementor-filter-widget.php:99 includes/class-elementor-popup-widget.php:211 includes/class-elementor-popup-widget.php:228 includes/class-elementor-price-widget.php:156 includes/class-elementor-price-widget.php:253 includes/class-elementor-sort-widget.php:152 includes/class-elementor-widget.php:149
 msgid "Yes"
 msgstr "Да"
 
-#: includes/class-plugin.php:521
+#: includes/class-plugin.php:534
 msgid "You do not have permission to view this page."
 msgstr "У вас нет доступа к этой странице."
 

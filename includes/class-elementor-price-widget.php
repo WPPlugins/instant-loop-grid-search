@@ -55,7 +55,7 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 				'woocommerce_notice',
 				array(
 					'type' => \Elementor\Controls_Manager::RAW_HTML,
-					'raw'  => esc_html__( 'WooCommerce is not active. This widget remains editable, and the rest of Loop Grid Filter Suite continues to work normally. Price filtering will start after WooCommerce is activated.', 'instant-loop-grid-search' ),
+					'raw'  => esc_html__( 'WooCommerce is not active. This widget remains editable, and the rest of Filter Loop Grid continues to work normally. Price filtering will start after WooCommerce is activated.', 'instant-loop-grid-search' ),
 					'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 				)
 			);
@@ -283,7 +283,7 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 			'price_layout_section',
 			array( 'label' => esc_html__( 'Layout', 'instant-loop-grid-search' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE )
 		);
-		$this->add_responsive_control( 'widget_padding', array( 'label' => esc_html__( 'Padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem', '%' ), 'default' => array( 'top' => 12, 'right' => 8, 'bottom' => 12, 'left' => 8, 'unit' => 'px', 'isLinked' => false ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'widget_padding', array( 'label' => esc_html__( 'Padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem', '%' ), 'placeholder' => array( 'top' => 12, 'right' => 8, 'bottom' => 12, 'left' => 8, 'unit' => 'px', 'isLinked' => false ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'widget_width', array( 'label' => esc_html__( 'Width', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array( 'px', '%' ), 'range' => array( 'px' => array( 'min' => 160, 'max' => 1200 ), '%' => array( 'min' => 10, 'max' => 100 ) ), 'default' => array( 'size' => 100, 'unit' => '%' ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => 'width: {{SIZE}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'value_gap', array( 'label' => esc_html__( 'Value spacing', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 80 ) ), 'default' => array( 'size' => 14, 'unit' => 'px' ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-value-gap: {{SIZE}}{{UNIT}};' ) ) );
 		$this->end_controls_section();
@@ -293,7 +293,7 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 			array( 'label' => esc_html__( 'Track', 'instant-loop-grid-search' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE )
 		);
 		$this->add_responsive_control( 'track_height', array( 'label' => esc_html__( 'Line thickness', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 1, 'max' => 30 ) ), 'default' => array( 'size' => 6, 'unit' => 'px' ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-track-height: {{SIZE}}{{UNIT}};' ) ) );
-		$this->add_responsive_control( 'track_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => 999, 'right' => 999, 'bottom' => 999, 'left' => 999, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__rail, {{WRAPPER}} .ilgs-price__fill' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'track_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => 999, 'right' => 999, 'bottom' => 999, 'left' => 999, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__rail, {{WRAPPER}} .ilgs-price__fill' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'animation_duration', array( 'label' => esc_html__( 'Follow animation (seconds)', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::NUMBER, 'min' => 0, 'max' => 2, 'step' => 0.05, 'default' => 0.18, 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-duration: {{VALUE}}s;' ) ) );
 		$this->start_controls_tabs( 'track_state_tabs' );
 		foreach ( array( 'normal' => array( esc_html__( 'Normal', 'instant-loop-grid-search' ), '' ), 'hover' => array( esc_html__( 'Hover', 'instant-loop-grid-search' ), ':hover' ) ) as $key => $state ) {
@@ -311,7 +311,7 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 		);
 		$this->add_responsive_control( 'handle_size', array( 'label' => esc_html__( 'Handle size', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 8, 'max' => 60 ) ), 'default' => array( 'size' => 22, 'unit' => 'px' ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-handle-size: {{SIZE}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'handle_border_width', array( 'label' => esc_html__( 'Border width', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 0, 'max' => 12 ) ), 'default' => array( 'size' => 0, 'unit' => 'px' ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-handle-border: {{SIZE}}{{UNIT}};' ) ) );
-		$this->add_responsive_control( 'handle_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => 50, 'right' => 50, 'bottom' => 50, 'left' => 50, 'unit' => '%', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-handle-radius: {{TOP}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'handle_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => 50, 'right' => 50, 'bottom' => 50, 'left' => 50, 'unit' => '%', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price' => '--ilgs-price-handle-radius: {{TOP}}{{UNIT}};' ) ) );
 		$this->start_controls_tabs( 'handle_state_tabs' );
 		$handle_states = array(
 			'normal' => array( esc_html__( 'Normal', 'instant-loop-grid-search' ), '', '#0E2147', '#0E2147', 1 ),
@@ -345,8 +345,8 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control( 'value_color', array( 'label' => esc_html__( 'Edge text color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#0E2147', 'selectors' => array( '{{WRAPPER}} .ilgs-price__edges .ilgs-price__value' => 'color: {{VALUE}};' ) ) );
 		$this->add_responsive_control( 'tooltip_color', array( 'label' => esc_html__( 'Following text color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#FFFFFF', 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'color: {{VALUE}};' ) ) );
 		$this->add_responsive_control( 'tooltip_background', array( 'label' => esc_html__( 'Following background', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#0E2147', 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'background-color: {{VALUE}};' ) ) );
-		$this->add_responsive_control( 'tooltip_padding', array( 'label' => esc_html__( 'Following padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem' ), 'default' => array( 'top' => 5, 'right' => 8, 'bottom' => 5, 'left' => 8, 'unit' => 'px', 'isLinked' => false ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
-		$this->add_responsive_control( 'tooltip_radius', array( 'label' => esc_html__( 'Following border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'tooltip_padding', array( 'label' => esc_html__( 'Following padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem' ), 'placeholder' => array( 'top' => 5, 'right' => 8, 'bottom' => 5, 'left' => 8, 'unit' => 'px', 'isLinked' => false ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'tooltip_radius', array( 'label' => esc_html__( 'Following border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => 8, 'right' => 8, 'bottom' => 8, 'left' => 8, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-price__tooltip' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'price_empty_message_section', array( 'label' => esc_html__( 'Empty Message', 'instant-loop-grid-search' ), 'tab' => \Elementor\Controls_Manager::TAB_STYLE ) );
@@ -405,7 +405,12 @@ class Elementor_Price_Widget extends \Elementor\Widget_Base {
 			return $fallback;
 		}
 
-		$row = $wpdb->get_row( "SELECT MIN(min_price) AS minimum_price, MAX(max_price) AS maximum_price FROM {$table} WHERE min_price IS NOT NULL AND max_price IS NOT NULL" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- The complete result is cached in ilgs_catalog_price_bounds below.
+		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- WooCommerce's lookup table is the authoritative source and the complete result is cached below.
+			$wpdb->prepare(
+				'SELECT MIN(min_price) AS minimum_price, MAX(max_price) AS maximum_price FROM %i WHERE min_price IS NOT NULL AND max_price IS NOT NULL',
+				$table
+			)
+		);
 		if ( ! $row || null === $row->minimum_price || null === $row->maximum_price ) {
 			return $fallback;
 		}

@@ -474,7 +474,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Padding', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
-				'default'    => array( 'top' => 10, 'right' => 18, 'bottom' => 10, 'left' => 18, 'unit' => 'px', 'isLinked' => false ),
+				'placeholder'    => array( 'top' => 10, 'right' => 18, 'bottom' => 10, 'left' => 18, 'unit' => 'px', 'isLinked' => false ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -502,7 +502,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border width', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
-				'default'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__button' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -555,7 +555,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 					'label'      => esc_html__( 'Border radius', 'instant-loop-grid-search' ),
 					'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 					'size_units' => array( 'px', '%' ),
-					'default'    => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ),
+					'placeholder'    => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ),
 					'selectors'  => array( $state[1] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 				)
 			);
@@ -663,7 +663,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Padding', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
-				'default'    => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__children' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -713,7 +713,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border width', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
-				'default'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__children' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -734,7 +734,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border radius', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'default'    => array( 'top' => 16, 'right' => 16, 'bottom' => 16, 'left' => 16, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 16, 'right' => 16, 'bottom' => 16, 'left' => 16, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__children' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -784,7 +784,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Padding', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
-				'default'    => array( 'top' => 8, 'right' => 14, 'bottom' => 8, 'left' => 14, 'unit' => 'px', 'isLinked' => false ),
+				'placeholder'    => array( 'top' => 8, 'right' => 14, 'bottom' => 8, 'left' => 14, 'unit' => 'px', 'isLinked' => false ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__child' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -824,7 +824,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border width', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
-				'default'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-filter__child' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -842,7 +842,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control( 'child_' . $key . '_text_color', array( 'label' => esc_html__( 'Text color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[2], 'selectors' => array( $state[1] => 'color: {{VALUE}};' ) ) );
 			$this->add_responsive_control( 'child_' . $key . '_background_color', array( 'label' => esc_html__( 'Background', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[3], 'selectors' => array( $state[1] => 'background-color: {{VALUE}};' ) ) );
 			$this->add_responsive_control( 'child_' . $key . '_border_color', array( 'label' => esc_html__( 'Border color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[4], 'selectors' => array( $state[1] => 'border-color: {{VALUE}};' ) ) );
-			$this->add_responsive_control( 'child_' . $key . '_border_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( $state[1] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+			$this->add_responsive_control( 'child_' . $key . '_border_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( $state[1] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 			$this->end_controls_tab();
 		}
 		$this->end_controls_tabs();
@@ -889,7 +889,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 			)
 		);
 
-		$this->add_responsive_control( 'toggle_padding', array( 'label' => esc_html__( 'Padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', '%' ), 'default' => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'toggle_padding', array( 'label' => esc_html__( 'Padding', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', '%' ), 'placeholder' => array( 'top' => 10, 'right' => 10, 'bottom' => 10, 'left' => 10, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 		$this->add_responsive_control( 'toggle_icon_size', array( 'label' => esc_html__( 'Icon size', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array( 'px', 'em', 'rem' ), 'range' => array( 'px' => array( 'min' => 6, 'max' => 60 ) ), 'default' => array( 'unit' => 'px', 'size' => 18 ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'font-size: {{SIZE}}{{UNIT}};', '{{WRAPPER}} .ilgs-filter__toggle svg' => 'font-size: inherit;' ) ) );
 		$this->add_responsive_control( 'toggle_gap', array( 'label' => esc_html__( 'Gap after category', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SLIDER, 'size_units' => array( 'px', 'em', 'rem' ), 'range' => array( 'px' => array( 'min' => 0, 'max' => 60 ) ), 'default' => array( 'unit' => 'px', 'size' => 6 ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__parent-row' => 'gap: {{SIZE}}{{UNIT}};' ) ) );
 		$this->add_responsive_control(
@@ -913,7 +913,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 			)
 		);
 		$this->add_responsive_control( 'toggle_border_type', array( 'label' => esc_html__( 'Border type', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::SELECT, 'default' => 'solid', 'options' => array( 'none' => esc_html__( 'None', 'instant-loop-grid-search' ), 'solid' => esc_html__( 'Solid', 'instant-loop-grid-search' ), 'double' => esc_html__( 'Double', 'instant-loop-grid-search' ), 'dotted' => esc_html__( 'Dotted', 'instant-loop-grid-search' ), 'dashed' => esc_html__( 'Dashed', 'instant-loop-grid-search' ) ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'border-style: {{VALUE}};' ) ) );
-		$this->add_responsive_control( 'toggle_border_width', array( 'label' => esc_html__( 'Border width', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem' ), 'default' => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'toggle_border_width', array( 'label' => esc_html__( 'Border width', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', 'em', 'rem' ), 'placeholder' => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-filter__toggle' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 
 		$this->start_controls_tabs( 'toggle_state_tabs' );
 		$toggle_states = array(
@@ -935,7 +935,7 @@ class Elementor_Filter_Widget extends \Elementor\Widget_Base {
 			$this->add_responsive_control( $control_names[0], array( 'label' => esc_html__( 'Icon color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[2], 'selectors' => array( $state[1] => 'color: {{VALUE}};' ) ) );
 			$this->add_responsive_control( $control_names[1], array( 'label' => esc_html__( 'Background', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[3], 'selectors' => array( $state[1] => 'background-color: {{VALUE}};' ) ) );
 			$this->add_responsive_control( $control_names[2], array( 'label' => esc_html__( 'Border color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => $state[4], 'selectors' => array( $state[1] => 'border-color: {{VALUE}};' ) ) );
-			$this->add_responsive_control( $control_names[3], array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( $state[1] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+			$this->add_responsive_control( $control_names[3], array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => $state[5], 'right' => $state[5], 'bottom' => $state[5], 'left' => $state[5], 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( $state[1] => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 			$this->end_controls_tab();
 		}
 		$this->end_controls_tabs();

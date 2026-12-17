@@ -129,7 +129,7 @@ class Elementor_Counter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Padding', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem', '%' ),
-				'default'    => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-counter__value' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -140,7 +140,7 @@ class Elementor_Counter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Margin', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem', '%' ),
-				'default'    => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-counter__value' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -168,7 +168,7 @@ class Elementor_Counter_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border width', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
-				'default'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-counter__value' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 				'condition'  => array( 'border_type!' => 'none' ),
 			)
@@ -184,7 +184,7 @@ class Elementor_Counter_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control( 'normal_text_color', array( 'label' => esc_html__( 'Text color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => '#0E2147', 'selectors' => array( '{{WRAPPER}} .ilgs-counter__value' => 'color: {{VALUE}};' ) ) );
 		$this->add_responsive_control( 'normal_background', array( 'label' => esc_html__( 'Background', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => 'rgba(255,255,255,0)', 'selectors' => array( '{{WRAPPER}} .ilgs-counter__value' => 'background-color: {{VALUE}};' ) ) );
 		$this->add_responsive_control( 'normal_border_color', array( 'label' => esc_html__( 'Border color', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::COLOR, 'default' => 'rgba(14,33,71,0.20)', 'selectors' => array( '{{WRAPPER}} .ilgs-counter__value' => 'border-color: {{VALUE}};' ) ) );
-		$this->add_responsive_control( 'normal_border_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'default' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-counter__value' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
+		$this->add_responsive_control( 'normal_border_radius', array( 'label' => esc_html__( 'Border radius', 'instant-loop-grid-search' ), 'type' => \Elementor\Controls_Manager::DIMENSIONS, 'size_units' => array( 'px', '%' ), 'placeholder' => array( 'top' => 0, 'right' => 0, 'bottom' => 0, 'left' => 0, 'unit' => 'px', 'isLinked' => true ), 'selectors' => array( '{{WRAPPER}} .ilgs-counter__value' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ) ) );
 
 		$this->end_controls_tab();
 

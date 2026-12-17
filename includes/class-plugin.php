@@ -54,6 +54,9 @@ final class Plugin {
 	/** @var float|null */
 	private $price_max = null;
 
+	/** @var string */
+	private $sort_order = 'default';
+
 	/** @var \WP_Query|null */
 	private $loop_grid_query = null;
 
@@ -95,6 +98,7 @@ final class Plugin {
 		add_action( 'edited_term', array( $this, 'clear_term_options_cache' ) );
 		add_action( 'delete_term', array( $this, 'clear_term_options_cache' ) );
 		add_filter( 'posts_where', array( $this, 'filter_title_where' ), 999, 2 );
+		add_filter( 'posts_clauses', array( $this, 'filter_sort_clauses' ), 999, 2 );
 		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
 		add_shortcode( 'instant_loop_search', array( $this, 'shortcode' ) );
 		add_shortcode( 'instant_loop_filter', array( $this, 'filter_shortcode' ) );
@@ -110,9 +114,9 @@ final class Plugin {
 
 		$message = '';
 		if ( ! did_action( 'elementor/loaded' ) ) {
-			$message = __( 'Loop Grid Filter Suite for Elementor requires Elementor.', 'instant-loop-grid-search' );
+			$message = __( 'Filter Loop Grid for Elementor requires Elementor.', 'instant-loop-grid-search' );
 		} elseif ( ! defined( 'ELEMENTOR_PRO_VERSION' ) ) {
-			$message = __( 'Loop Grid Filter Suite for Elementor requires Elementor Pro because Loop Grid is a Pro widget.', 'instant-loop-grid-search' );
+			$message = __( 'Filter Loop Grid for Elementor requires Elementor Pro because Loop Grid is a Pro widget.', 'instant-loop-grid-search' );
 		}
 
 		if ( $message ) {
@@ -138,6 +142,11 @@ final class Plugin {
 			esc_html__( 'Telegram', 'instant-loop-grid-search' )
 		);
 		$links[] = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url( 'mailto:prototip1029@gmail.com' ),
+			esc_html__( 'Email', 'instant-loop-grid-search' )
+		);
+		$links[] = sprintf(
 			'<span>%1$s <a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a></span>',
 			esc_html__( 'Want to support this free plugin?', 'instant-loop-grid-search' ),
 			esc_url( 'https://paypal.me/BORSHIDZE' ),
@@ -154,10 +163,12 @@ final class Plugin {
 	 */
 	public function get_elementor_branding_html() {
 		return sprintf(
-			'<div class="ilgs-author-card"><span class="ilgs-author-card__eyebrow">%1$s</span><strong>Ilya BORSHIDZE</strong><div class="ilgs-author-card__links"><a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a><span aria-hidden="true">&middot;</span><a href="%4$s" target="_blank" rel="noopener noreferrer">%5$s</a></div></div>',
+			'<div class="ilgs-author-card"><span class="ilgs-author-card__eyebrow">%1$s</span><strong>Ilya BORSHIDZE</strong><div class="ilgs-author-card__links"><a href="%2$s" target="_blank" rel="noopener noreferrer">%3$s</a><span aria-hidden="true">&middot;</span><a href="%4$s">%5$s</a><span aria-hidden="true">&middot;</span><a href="%6$s" target="_blank" rel="noopener noreferrer">%7$s</a></div></div>',
 			esc_html__( 'Created by', 'instant-loop-grid-search' ),
 			esc_url( 'https://t.me/borshidzee' ),
 			esc_html__( 'Telegram', 'instant-loop-grid-search' ),
+			esc_url( 'mailto:prototip1029@gmail.com' ),
+			esc_html__( 'Email', 'instant-loop-grid-search' ),
 			esc_url( 'https://paypal.me/BORSHIDZE' ),
 			esc_html__( 'Support via PayPal', 'instant-loop-grid-search' )
 		);
@@ -205,11 +216,13 @@ final class Plugin {
 		require_once ILGS_PATH . 'includes/class-elementor-counter-widget.php';
 		require_once ILGS_PATH . 'includes/class-elementor-clear-widget.php';
 		require_once ILGS_PATH . 'includes/class-elementor-price-widget.php';
+		require_once ILGS_PATH . 'includes/class-elementor-sort-widget.php';
 		$widgets_manager->register( new Elementor_Widget() );
 		$widgets_manager->register( new Elementor_Filter_Widget() );
 		$widgets_manager->register( new Elementor_Counter_Widget() );
 		$widgets_manager->register( new Elementor_Clear_Widget() );
 		$widgets_manager->register( new Elementor_Price_Widget() );
+		$widgets_manager->register( new Elementor_Sort_Widget() );
 		if ( class_exists( '\\Elementor\\Modules\\NestedElements\\Base\\Widget_Nested_Base' ) ) {
 			require_once ILGS_PATH . 'includes/class-elementor-popup-widget.php';
 			$widgets_manager->register( new Elementor_Popup_Widget() );
@@ -416,7 +429,7 @@ final class Plugin {
 		$elements_manager->add_category(
 			'ilgs-widgets',
 			array(
-				'title' => esc_html__( 'Loop Grid Filter Suite', 'instant-loop-grid-search' ),
+				'title' => esc_html__( 'Filter Loop Grid', 'instant-loop-grid-search' ),
 				'icon'  => 'eicon-filter',
 			)
 		);
@@ -459,7 +472,7 @@ final class Plugin {
 	 */
 	public function register_admin_page() {
 		$this->admin_page_hook = add_menu_page(
-			__( 'Loop Grid Filter Suite', 'instant-loop-grid-search' ),
+			__( 'Filter Loop Grid', 'instant-loop-grid-search' ),
 			__( 'Loop Grid Filters', 'instant-loop-grid-search' ),
 			'manage_options',
 			'instant-loop-grid-search',
@@ -552,17 +565,23 @@ final class Plugin {
 				'title'       => __( 'Loop Grid Price Range', 'instant-loop-grid-search' ),
 				'description' => __( 'Adds a customizable WooCommerce minimum and maximum price slider while keeping WooCommerce optional for the rest of the plugin.', 'instant-loop-grid-search' ),
 			),
+			array(
+				'icon'        => 'dashicons-sort',
+				'title'       => __( 'Loop Grid Sort', 'instant-loop-grid-search' ),
+				'description' => __( 'Sorts posts and products by date, update time, title, comments, price, sales, rating, reviews, sale status, stock, or SKU.', 'instant-loop-grid-search' ),
+			),
 		);
 		?>
 		<div class="wrap ilgs-admin" id="welcome">
 			<section class="ilgs-admin__hero">
 				<div class="ilgs-admin__hero-copy">
 					<span class="ilgs-admin__version"><?php echo esc_html( sprintf( /* translators: %s: Plugin version. */ __( 'Version %s', 'instant-loop-grid-search' ), ILGS_VERSION ) ); ?></span>
-					<h1><?php echo esc_html__( 'Loop Grid Filter Suite for Elementor', 'instant-loop-grid-search' ); ?></h1>
-					<p class="ilgs-admin__lead"><?php echo esc_html__( 'Fast AJAX search, filters, counters, reset controls, and responsive popups for Elementor Pro Loop Grid.', 'instant-loop-grid-search' ); ?></p>
+					<h1><?php echo esc_html__( 'Filter Loop Grid for Elementor', 'instant-loop-grid-search' ); ?></h1>
+					<p class="ilgs-admin__lead"><?php echo esc_html__( 'Fast AJAX search, sorting, filters, counters, reset controls, and responsive popups for Elementor Pro Loop Grid.', 'instant-loop-grid-search' ); ?></p>
 					<p class="ilgs-admin__free"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><?php echo esc_html__( 'Everything is free: no paid plans, locked controls, analytics, or automatic external requests.', 'instant-loop-grid-search' ); ?></p>
 					<div class="ilgs-admin__actions">
 						<a class="button button-primary" href="https://t.me/borshidzee" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Telegram', 'instant-loop-grid-search' ); ?></a>
+						<a class="button" href="mailto:prototip1029@gmail.com"><?php echo esc_html__( 'Email', 'instant-loop-grid-search' ); ?></a>
 						<a class="button" href="https://paypal.me/BORSHIDZE" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Support via PayPal', 'instant-loop-grid-search' ); ?></a>
 					</div>
 					<p class="ilgs-admin__language-note"><?php echo esc_html__( 'This page is available in English and Russian and follows your WordPress profile language.', 'instant-loop-grid-search' ); ?></p>
@@ -601,6 +620,7 @@ final class Plugin {
 						<button type="button" class="button" data-ilgs-demo-category="posts" aria-pressed="false"><?php echo esc_html__( 'Posts', 'instant-loop-grid-search' ); ?></button>
 						<button type="button" class="button" data-ilgs-demo-category="products" aria-pressed="false"><?php echo esc_html__( 'Products', 'instant-loop-grid-search' ); ?></button>
 					</div>
+					<label class="ilgs-admin__demo-sort"><span><?php echo esc_html__( 'Sort by', 'instant-loop-grid-search' ); ?></span><select data-ilgs-demo-sort><option value="default"><?php echo esc_html__( 'Default Loop Grid order', 'instant-loop-grid-search' ); ?></option><option value="title_asc"><?php echo esc_html__( 'Title: A to Z', 'instant-loop-grid-search' ); ?></option><option value="price_asc"><?php echo esc_html__( 'Price: low to high', 'instant-loop-grid-search' ); ?></option><option value="price_desc"><?php echo esc_html__( 'Price: high to low', 'instant-loop-grid-search' ); ?></option></select></label>
 					<div class="ilgs-admin__demo-price">
 						<label for="ilgs-demo-price"><?php echo esc_html__( 'Maximum demo price', 'instant-loop-grid-search' ); ?>: <output data-ilgs-demo-price-output>50</output></label>
 						<input id="ilgs-demo-price" type="range" min="10" max="50" step="5" value="50" data-ilgs-demo-price>
@@ -629,7 +649,7 @@ final class Plugin {
 
 			<section class="ilgs-admin__support">
 				<div><h2><?php echo esc_html__( 'Support the project', 'instant-loop-grid-search' ); ?></h2><p><?php echo esc_html__( 'The plugin is free and maintained independently. If it saves you time, you can support future development or contact the author directly.', 'instant-loop-grid-search' ); ?></p></div>
-				<div class="ilgs-admin__actions"><a class="button button-primary" href="https://t.me/borshidzee" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Contact on Telegram', 'instant-loop-grid-search' ); ?></a><a class="button" href="https://paypal.me/BORSHIDZE" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Support via PayPal', 'instant-loop-grid-search' ); ?></a></div>
+				<div class="ilgs-admin__actions"><a class="button button-primary" href="https://t.me/borshidzee" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Contact on Telegram', 'instant-loop-grid-search' ); ?></a><a class="button" href="mailto:prototip1029@gmail.com"><?php echo esc_html__( 'Contact by email', 'instant-loop-grid-search' ); ?></a><a class="button" href="https://paypal.me/BORSHIDZE" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'Support via PayPal', 'instant-loop-grid-search' ); ?></a></div>
 			</section>
 		</div>
 		<?php
@@ -1012,6 +1032,7 @@ final class Plugin {
 		}
 		$price_min = isset( $_POST['price_min'] ) ? $this->sanitize_price_request( sanitize_text_field( wp_unslash( $_POST['price_min'] ) ) ) : null;
 		$price_max = isset( $_POST['price_max'] ) ? $this->sanitize_price_request( sanitize_text_field( wp_unslash( $_POST['price_max'] ) ) ) : null;
+		$sort_order = isset( $_POST['sort'] ) ? $this->sanitize_sort_order( sanitize_key( wp_unslash( $_POST['sort'] ) ) ) : 'default';
 		if ( null !== $price_min && null !== $price_max && $price_min > $price_max ) {
 			$price_swap = $price_min;
 			$price_min  = $price_max;
@@ -1052,6 +1073,7 @@ final class Plugin {
 					'filters'       => $filter_clauses,
 					'price_min'     => $price_min,
 					'price_max'     => $price_max,
+					'sort'          => $sort_order,
 					'page'          => $page,
 					'user'          => get_current_user_id(),
 					'locale'        => determine_locale(),
@@ -1115,6 +1137,7 @@ final class Plugin {
 		$this->filter_clauses = $filter_clauses;
 		$this->price_min      = $price_min;
 		$this->price_max      = $price_max;
+		$this->sort_order     = $sort_order;
 		if ( ! $this->filter_clauses && $taxonomy && $term_ids ) {
 			$this->filter_clauses[] = array(
 				'taxonomy'         => $taxonomy,
@@ -1223,6 +1246,7 @@ final class Plugin {
 
 		// Elementor uses this argument for some paginated widgets.
 		$query->set( 'page', $this->search_page );
+		$this->apply_sort_order( $query );
 
 		/**
 		 * Allow site-specific search customization (meta fields, taxonomies, etc.).
@@ -1284,6 +1308,80 @@ final class Plugin {
 		}
 
 		return $where;
+	}
+
+	/**
+	 * Apply a validated sort mode without changing the active filters.
+	 *
+	 * Product-specific modes use WooCommerce's indexed lookup table in
+	 * filter_sort_clauses() and therefore do not require slow postmeta scans.
+	 *
+	 * @param \WP_Query $query Loop Grid query.
+	 */
+	private function apply_sort_order( $query ) {
+		$sort = $this->sort_order;
+		if ( 'default' === $sort ) {
+			return;
+		}
+
+		$standard = array(
+			'date_desc'     => array( 'date', 'DESC' ),
+			'date_asc'      => array( 'date', 'ASC' ),
+			'modified_desc' => array( 'modified', 'DESC' ),
+			'modified_asc'  => array( 'modified', 'ASC' ),
+			'title_asc'     => array( 'title', 'ASC' ),
+			'title_desc'    => array( 'title', 'DESC' ),
+			'comments_desc' => array( 'comment_count', 'DESC' ),
+			'comments_asc'  => array( 'comment_count', 'ASC' ),
+			'menu_order'    => array( 'menu_order title', 'ASC' ),
+		);
+		if ( isset( $standard[ $sort ] ) ) {
+			$query->set( 'orderby', $standard[ $sort ][0] );
+			$query->set( 'order', $standard[ $sort ][1] );
+			return;
+		}
+
+		$is_product_query = $this->query_has_post_type( $query, 'product' ) || 'product' === $this->fallback_post_type;
+		if ( $is_product_query ) {
+			$query->set( 'ilgs_wc_sort', $sort );
+		}
+	}
+
+	/**
+	 * Sort product Loop Grids with the WooCommerce product lookup table.
+	 *
+	 * @param array<string,string> $clauses SQL query clauses.
+	 * @param \WP_Query            $query   Current query.
+	 * @return array<string,string>
+	 */
+	public function filter_sort_clauses( $clauses, $query ) {
+		$sort = $query instanceof \WP_Query ? $query->get( 'ilgs_wc_sort' ) : '';
+		if ( ! is_string( $sort ) || 'default' === $sort || ! $this->is_product_sort( $sort ) ) {
+			return $clauses;
+		}
+
+		global $wpdb;
+		$lookup = $wpdb->prefix . 'wc_product_meta_lookup';
+		$alias  = 'ilgs_wc_lookup';
+		if ( false === strpos( $clauses['join'], $alias ) ) {
+			$clauses['join'] .= " LEFT JOIN {$lookup} AS {$alias} ON {$wpdb->posts}.ID = {$alias}.product_id";
+		}
+
+		$order_by = array(
+			'price_asc'    => "CASE WHEN {$alias}.min_price IS NULL THEN 1 ELSE 0 END ASC, {$alias}.min_price ASC",
+			'price_desc'   => "{$alias}.max_price DESC",
+			'sales_desc'   => "{$alias}.total_sales DESC",
+			'rating_desc'  => "{$alias}.average_rating DESC, {$alias}.rating_count DESC",
+			'reviews_desc' => "{$alias}.rating_count DESC, {$alias}.average_rating DESC",
+			'sale_first'   => "{$alias}.onsale DESC, {$wpdb->posts}.post_date DESC",
+			'stock_first'  => "CASE WHEN {$alias}.stock_status = 'instock' THEN 0 WHEN {$alias}.stock_status = 'onbackorder' THEN 1 ELSE 2 END ASC, {$wpdb->posts}.post_date DESC",
+			'sku_asc'      => "CASE WHEN {$alias}.sku IS NULL OR {$alias}.sku = '' THEN 1 ELSE 0 END ASC, {$alias}.sku ASC",
+		);
+		if ( isset( $order_by[ $sort ] ) ) {
+			$clauses['orderby'] = $order_by[ $sort ] . ", {$wpdb->posts}.ID DESC";
+		}
+
+		return $clauses;
 	}
 
 	/**
@@ -1465,6 +1563,32 @@ final class Plugin {
 	}
 
 	/**
+	 * Keep sort requests on a strict allowlist.
+	 *
+	 * @param string $value Requested sort key.
+	 * @return string
+	 */
+	private function sanitize_sort_order( $value ) {
+		$allowed = array(
+			'default', 'date_desc', 'date_asc', 'modified_desc', 'modified_asc',
+			'title_asc', 'title_desc', 'comments_desc', 'comments_asc', 'menu_order',
+			'price_asc', 'price_desc', 'sales_desc', 'rating_desc', 'reviews_desc',
+			'sale_first', 'stock_first', 'sku_asc',
+		);
+		return in_array( $value, $allowed, true ) ? $value : 'default';
+	}
+
+	/**
+	 * Identify modes that require WooCommerce catalog data.
+	 *
+	 * @param string $value Sort key.
+	 * @return bool
+	 */
+	private function is_product_sort( $value ) {
+		return in_array( $value, array( 'price_asc', 'price_desc', 'sales_desc', 'rating_desc', 'reviews_desc', 'sale_first', 'stock_first', 'sku_asc' ), true );
+	}
+
+	/**
 	 * Clear the short-lived AJAX render state.
 	 */
 	private function reset_search_context() {
@@ -1477,6 +1601,7 @@ final class Plugin {
 		$this->filter_clauses          = array();
 		$this->price_min               = null;
 		$this->price_max               = null;
+		$this->sort_order              = 'default';
 	}
 
 	/**
@@ -1525,6 +1650,9 @@ final class Plugin {
 						'searchFailed'       => __( 'Search failed.', 'instant-loop-grid-search' ),
 						'filterFailed'       => __( 'Filtering failed.', 'instant-loop-grid-search' ),
 						'priceFailed'        => __( 'Price filtering failed.', 'instant-loop-grid-search' ),
+						'sorting'            => __( 'Sorting…', 'instant-loop-grid-search' ),
+						'sortUpdated'        => __( 'Sort order updated.', 'instant-loop-grid-search' ),
+						'sortFailed'         => __( 'Sorting failed.', 'instant-loop-grid-search' ),
 						'filtersCleared'     => __( 'All filters cleared.', 'instant-loop-grid-search' ),
 						'clearFilters'       => __( 'Clear filters', 'instant-loop-grid-search' ),
 						'counterTemplate'    => __( 'Showing {shown} of {total}', 'instant-loop-grid-search' ),

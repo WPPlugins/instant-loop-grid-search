@@ -298,7 +298,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Inner padding', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', '%' ),
-				'default'    => array( 'top' => 12, 'right' => 18, 'bottom' => 12, 'left' => 19, 'unit' => 'px', 'isLinked' => false ),
+				'placeholder'    => array( 'top' => 12, 'right' => 18, 'bottom' => 12, 'left' => 19, 'unit' => 'px', 'isLinked' => false ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-search__form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -371,7 +371,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border width', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
-				'default'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 1, 'right' => 1, 'bottom' => 1, 'left' => 1, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-search__form' => 'border-width: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);
@@ -392,7 +392,7 @@ class Elementor_Widget extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Border radius', 'instant-loop-grid-search' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', '%' ),
-				'default'    => array( 'top' => 25, 'right' => 25, 'bottom' => 25, 'left' => 25, 'unit' => 'px', 'isLinked' => true ),
+				'placeholder'    => array( 'top' => 25, 'right' => 25, 'bottom' => 25, 'left' => 25, 'unit' => 'px', 'isLinked' => true ),
 				'selectors'  => array( '{{WRAPPER}} .ilgs-search__form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
 			)
 		);

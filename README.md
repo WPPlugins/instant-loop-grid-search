@@ -1,4 +1,4 @@
-# Loop Grid Filter Suite for Elementor
+# Filter Loop Grid for Elementor
 
 A free WordPress plugin for instant AJAX search, taxonomy filtering, optional WooCommerce price filtering, result counting, and mobile filter popups in Elementor Pro Loop Grid. It works with regular posts, custom post types, and WooCommerce products while preserving the existing Loop Item design and query restrictions.
 
@@ -11,7 +11,7 @@ A free WordPress plugin for instant AJAX search, taxonomy filtering, optional Wo
 - **Loop Grid Filter Popup** provides a nested popup container for any Elementor widgets, headings, or content.
 - **Loop Grid Price Range** provides an optional WooCommerce dual-handle price slider with live filtering.
 
-The five general widgets appear under **Loop Grid Filter Suite**. The price slider appears in the separate **Loop Grid Filter WooCommerce** category immediately below it. All filters can target the same Loop Grid; the counter follows search, taxonomy, price, pagination, and clear actions automatically.
+The six general widgets, including **Loop Grid Sort**, appear under **Filter Loop Grid**. The price slider appears in the separate **Loop Grid Filter WooCommerce** category immediately below it. All controls can target the same Loop Grid; the counter follows search, taxonomy, price, sorting, pagination, and clear actions automatically.
 
 ## Requirements
 
@@ -28,7 +28,7 @@ English is the source language. A complete Russian translation is bundled and lo
 ## Installation
 
 1. In WordPress, open **Plugins > Add New Plugin > Upload Plugin**.
-2. Select `instant-loop-grid-search-1.24.0.zip`, install it, and activate it.
+2. Select `instant-loop-grid-search-1.25.5.zip`, install it, and activate it.
 3. Open the page or template in Elementor.
 4. Set the target Loop Grid's **Advanced > CSS ID** to `instant-loop-grid`.
 5. Add the **Loop Grid Live Search**, **Loop Grid Taxonomy Filter**, **Loop Grid Results Counter**, **Loop Grid Clear Filters**, **Loop Grid Filter Popup**, and/or **Loop Grid Price Range** widgets.
@@ -119,6 +119,7 @@ For Theme Builder templates, you can explicitly pass the Elementor document ID:
 Created by **Ilya BORSHIDZE**.
 
 - Telegram: https://t.me/borshidzee
+- Email: prototip1029@gmail.com
 - PayPal: https://paypal.me/BORSHIDZE
 
 The plugin is completely free and has no locked features. If it saves you time, you can support future development through PayPal.

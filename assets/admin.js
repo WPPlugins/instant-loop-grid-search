@@ -7,6 +7,8 @@
 			var categories = Array.prototype.slice.call(demo.querySelectorAll('[data-ilgs-demo-category]'));
 			var price = demo.querySelector('[data-ilgs-demo-price]');
 			var priceOutput = demo.querySelector('[data-ilgs-demo-price-output]');
+			var sort = demo.querySelector('[data-ilgs-demo-sort]');
+			var grid = demo.querySelector('.ilgs-admin__demo-grid');
 			var clear = demo.querySelector('[data-ilgs-demo-clear]');
 			var counter = demo.querySelector('[data-ilgs-demo-counter]');
 			var empty = demo.querySelector('[data-ilgs-demo-empty]');
@@ -21,6 +23,20 @@
 				var query = String(search && search.value || '').trim().toLowerCase();
 				var maximum = Number(price && price.value || 50);
 				var shown = 0;
+				var sortValue = String(sort && sort.value || 'default');
+				var ordered = items.slice().sort(function (a, b) {
+					if ('title_asc' === sortValue) {
+						return String(a.getAttribute('data-title') || '').localeCompare(String(b.getAttribute('data-title') || ''));
+					}
+					if ('price_asc' === sortValue || 'price_desc' === sortValue) {
+						var difference = Number(a.getAttribute('data-price') || 0) - Number(b.getAttribute('data-price') || 0);
+						return 'price_desc' === sortValue ? -difference : difference;
+					}
+					return items.indexOf(a) - items.indexOf(b);
+				});
+				if (grid) {
+					ordered.forEach(function (item) { grid.appendChild(item); });
+				}
 
 				items.forEach(function (item) {
 					var matchesSearch = !query || String(item.getAttribute('data-title') || '').indexOf(query) !== -1;
@@ -72,6 +88,9 @@
 			if (price) {
 				price.addEventListener('input', update);
 			}
+			if (sort) {
+				sort.addEventListener('change', update);
+			}
 			categories.forEach(function (button) {
 				button.addEventListener('click', function () { setCategory(button); });
 			});
@@ -79,6 +98,7 @@
 				clear.addEventListener('click', function () {
 					if (search) { search.value = ''; }
 					if (price) { price.value = price.max || '50'; }
+					if (sort) { sort.value = 'default'; }
 					if (categories[0]) { setCategory(categories[0]); } else { update(); }
 				});
 			}

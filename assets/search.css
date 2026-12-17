@@ -1287,6 +1287,341 @@ body.ilgs-popup-scroll-lock {
 	min-width: 0;
 }
 
+/* Loop Grid sorting control. */
+.ilgs-sort {
+	--ilgs-sort-dropdown-offset: 8px;
+	--ilgs-sort-animation-duration: 0.2s;
+	--ilgs-sort-animation-easing: ease;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	width: 100%;
+}
+
+.ilgs-sort *,
+.ilgs-sort *::before,
+.ilgs-sort *::after {
+	box-sizing: border-box;
+}
+
+.ilgs-sort__control {
+	position: relative;
+	width: 320px;
+	max-width: 100%;
+}
+
+.ilgs-sort__label-text {
+	display: block;
+	margin: 0 0 8px;
+	color: #0e2147;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.ilgs-sort__field {
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+}
+
+.ilgs-sort .ilgs-sort__trigger,
+.ilgs-sort .ilgs-sort__trigger:hover,
+.ilgs-sort .ilgs-sort__trigger:focus,
+.ilgs-sort .ilgs-sort__trigger:active {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0;
+	padding: 12px 16px;
+	background-color: #fff;
+	background-image: none !important;
+	border: 1px solid #0e2147;
+	border-radius: 12px;
+	box-shadow: none !important;
+	color: #0e2147;
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: left;
+	outline: 0;
+	cursor: pointer;
+	transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, border-radius 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ilgs-sort__icon,
+.ilgs-sort__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	padding: 0;
+	color: currentColor;
+	line-height: 1;
+	transition: color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ilgs-sort__icon {
+	font-size: 20px;
+}
+
+.ilgs-sort__value {
+	min-width: 0;
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ilgs-sort__arrow {
+	width: auto;
+	min-width: 0;
+	font-size: 14px;
+	transform: rotate(0deg);
+}
+
+.ilgs-sort__icon svg,
+.ilgs-sort__icon i {
+	display: block;
+	width: 1em;
+	height: 1em;
+	font-size: inherit;
+}
+
+.ilgs-sort__arrow svg {
+	display: block;
+	width: 1em;
+	height: auto;
+}
+
+.ilgs-sort__icon svg,
+.ilgs-sort__icon svg *,
+.ilgs-sort__arrow svg,
+.ilgs-sort__arrow svg * {
+	transition: color 0.18s ease, fill 0.18s ease, stroke 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ilgs-sort__icon .e-font-icon-svg,
+.ilgs-sort__icon .e-font-icon-svg path,
+.ilgs-sort__option-icon .e-font-icon-svg,
+.ilgs-sort__option-icon .e-font-icon-svg path {
+	fill: currentColor !important;
+}
+
+.ilgs-sort.is-open .ilgs-sort__arrow {
+	transform: rotate(180deg);
+}
+
+.ilgs-sort__spinner {
+	display: none;
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: ilgs-spin 0.7s linear infinite;
+}
+
+.ilgs-sort.is-loading .ilgs-sort__spinner {
+	display: block;
+}
+
+.ilgs-sort.is-loading .ilgs-sort__arrow {
+	display: none;
+}
+
+.ilgs-sort__menu {
+	position: absolute;
+	top: calc(100% + var(--ilgs-sort-dropdown-offset));
+	left: 0;
+	z-index: 100;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-height: var(--ilgs-sort-menu-max-height, none);
+	margin: 0;
+	padding: 8px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: #fff;
+	border: 1px solid #d8dee9;
+	border-radius: 12px;
+	box-shadow: 0 14px 34px rgba(8, 18, 39, 0.14);
+	opacity: 1;
+	transform-origin: top;
+}
+
+.ilgs-sort__menu--top-layer {
+	position: fixed !important;
+	inset: auto !important;
+	top: var(--ilgs-sort-menu-top) !important;
+	left: var(--ilgs-sort-menu-left) !important;
+	width: var(--ilgs-sort-menu-width) !important;
+	margin: 0 !important;
+}
+
+.ilgs-sort.is-open-up .ilgs-sort__menu {
+	top: auto !important;
+	bottom: calc(100% + var(--ilgs-sort-dropdown-offset));
+	transform-origin: bottom;
+}
+
+.ilgs-sort.is-open-up .ilgs-sort__menu--top-layer {
+	top: auto !important;
+	bottom: var(--ilgs-sort-menu-bottom) !important;
+}
+
+.ilgs-sort__menu[hidden] {
+	display: none !important;
+}
+
+.ilgs-sort.is-open.ilgs-sort--animation-fade .ilgs-sort__menu {
+	animation: ilgs-sort-fade var(--ilgs-sort-animation-duration) var(--ilgs-sort-animation-easing) both;
+}
+
+.ilgs-sort.is-open.ilgs-sort--animation-slide .ilgs-sort__menu {
+	animation: ilgs-sort-slide var(--ilgs-sort-animation-duration) var(--ilgs-sort-animation-easing) both;
+}
+
+.ilgs-sort.is-open-up.ilgs-sort--animation-slide .ilgs-sort__menu {
+	animation-name: ilgs-sort-slide-up;
+}
+
+.ilgs-sort.is-open.ilgs-sort--animation-scale .ilgs-sort__menu {
+	animation: ilgs-sort-scale var(--ilgs-sort-animation-duration) var(--ilgs-sort-animation-easing) both;
+}
+
+.ilgs-sort.is-open.ilgs-sort--animation-blur .ilgs-sort__menu {
+	animation: ilgs-sort-blur var(--ilgs-sort-animation-duration) var(--ilgs-sort-animation-easing) both;
+}
+
+@keyframes ilgs-sort-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes ilgs-sort-slide {
+	from { opacity: 0; transform: translateY(-10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ilgs-sort-slide-up {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ilgs-sort-scale {
+	from { opacity: 0; transform: scale(0.96); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ilgs-sort-blur {
+	from { opacity: 0; filter: blur(7px); transform: translateY(-5px); }
+	to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+.ilgs-sort .ilgs-sort__option,
+.ilgs-sort .ilgs-sort__option:hover,
+.ilgs-sort .ilgs-sort__option:focus,
+.ilgs-sort .ilgs-sort__option:active {
+	-webkit-appearance: none !important;
+	appearance: none !important;
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	height: auto !important;
+	min-height: 0 !important;
+	margin: 0;
+	padding: 10px 12px;
+	background: transparent;
+	background-image: none !important;
+	border: 0 !important;
+	border-radius: 8px;
+	box-shadow: none !important;
+	color: #0e2147;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.4;
+	text-align: left;
+	outline: 0;
+	cursor: pointer;
+	transition: color 0.18s ease, background-color 0.18s ease, border-radius 0.18s ease, transform 0.18s ease;
+}
+
+.ilgs-sort .ilgs-sort__option.is-selected {
+	background-color: #eef3ff;
+}
+
+.ilgs-sort__option-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	color: currentColor;
+	font-size: 18px;
+	line-height: 1;
+	transition: color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ilgs-sort__option-icon svg,
+.ilgs-sort__option-icon i {
+	display: block;
+	width: 1em;
+	height: 1em;
+	font-size: inherit;
+}
+
+.ilgs-sort__option-icon svg,
+.ilgs-sort__option-icon svg * {
+	transition: color 0.18s ease, fill 0.18s ease, stroke 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ilgs-sort__option-text {
+	display: block;
+	min-width: 0;
+	flex: 1 1 auto;
+	line-height: inherit;
+	overflow-wrap: anywhere;
+	white-space: normal;
+}
+
+.ilgs-sort.is-open {
+	z-index: 100;
+}
+
+.ilgs-sort__status {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+.ilgs-sort__empty {
+	margin-top: 10px;
+	color: #606060;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.ilgs-sort__empty[hidden] {
+	display: none !important;
+}
+
 .elementor-editor-active .elementor-widget-instant-loop-grid-popup {
 	position: relative !important;
 	top: auto !important;
@@ -1358,6 +1693,19 @@ body.ilgs-popup-scroll-lock {
 	.ilgs-price__rail,
 	.ilgs-price__fill,
 	.ilgs-price__tooltip,
+		.ilgs-sort__trigger,
+		.ilgs-sort__icon,
+		.ilgs-sort__icon svg,
+		.ilgs-sort__icon svg *,
+		.ilgs-sort__arrow,
+		.ilgs-sort__arrow svg,
+		.ilgs-sort__arrow svg *,
+		.ilgs-sort__spinner,
+		.ilgs-sort__menu,
+		.ilgs-sort__option,
+		.ilgs-sort__option-icon,
+		.ilgs-sort__option-icon svg,
+		.ilgs-sort__option-icon svg *,
 		.ilgs-popup__trigger,
 	.ilgs-popup__trigger-icon,
 	.ilgs-popup__trigger-icon svg,
@@ -1369,6 +1717,11 @@ body.ilgs-popup-scroll-lock {
 	.ilgs-popup__close svg *,
 	.ilgs-target-loading {
 		transition: none;
+	}
+
+	.ilgs-sort__menu,
+	.ilgs-sort__spinner {
+		animation: none !important;
 	}
 
 	.ilgs-price__input::-webkit-slider-thumb {
